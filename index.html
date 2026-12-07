@@ -212,8 +212,6 @@
       border-top: 1px solid #dce5eb; background: #f6f9fa; }
     .schedule-footer output { color: #145956; font-size: 1.21cqw; font-weight: 600; }
     .schedule-footer [hidden] { display: none; }
-    .schedule-play { border: 0; padding: .38cqw 0; color: #0c607a; background: transparent;
-      font: 650 1.23cqw/1.35 "Segoe UI",sans-serif; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
     .schedule-save { margin-left: auto; border: 0; border-radius: .48cqw; padding: .65cqw 1.18cqw; cursor: pointer;
       background: #165957; color: white; font: 650 1.23cqw/1.35 "Segoe UI",sans-serif; }
     .schedule-save:hover { background: #0c4343; }
@@ -480,7 +478,6 @@
           </section>
         </div>
         <div class="schedule-footer">
-          <button type="button" class="schedule-play" id="schedule-play">Показать настройку</button>
           <output id="schedule-status" hidden>Расписание сохранено</output>
           <button type="submit" class="schedule-save" id="schedule-save">Сохранить расписание</button>
           <a class="schedule-preview-link" id="schedule-preview" href="#daily" hidden>Открыть пример сводки →</a>
@@ -742,7 +739,6 @@
     const scheduleDate = get('schedule-date');
     const scheduleTime = get('schedule-time');
     const weekdays = Array.from(scheduleForm.querySelectorAll('input[name="weekday"]'));
-    const schedulePlay = get('schedule-play');
     const scheduleSave = get('schedule-save');
     const scheduleStatus = get('schedule-status');
     const schedulePreview = get('schedule-preview');
@@ -765,7 +761,6 @@
       scheduleSave.hidden = false;
       scheduleStatus.hidden = true;
       schedulePreview.hidden = true;
-      schedulePlay.hidden = Boolean(activeScheduleDemo);
       scheduleSave.disabled = !days.size || !time || !start || !schedulePrompt.value.trim();
       if (!days.size || !time || !start) {
         next.textContent = 'Здесь появится дата первого запуска.';
@@ -788,65 +783,99 @@
     updateSchedule();
     updateDailyPreview({firstRun: new Date(sampleDate + 'T00:00:00Z'), time: sampleTime});
 
-    function stopScheduleDemo() {
-      if (!activeScheduleDemo) return;
-      activeScheduleDemo = undefined;
-      schedulePointer.hidden = true;
-      schedulePointer.classList.remove('is-pressing');
-      scheduleForm.querySelector('.demo-active')?.classList.remove('demo-active');
-      schedulePlay.hidden = !schedulePreview.hidden;
+    function nextScheduleStep() {
+      if (!schedulePrompt.value.trim()) return 'prompt';
+      if (!weekdays.some(day => day.checked)) return 'days';
+      if (!scheduleDate.value || !scheduleTime.value) return 'time';
+      return 'save';
     }
 
-    async function playScheduleDemo() {
-      if (activeScheduleDemo) return;
-      const run = Symbol();
+    function pointAtScheduleControl(target, offset = .52) {
+      const area = scheduleForm.getBoundingClientRect();
+      const bounds = target.getBoundingClientRect();
+      const heightOffset = target === schedulePrompt ? .22 : .6;
+      schedulePointer.style.setProperty('--pointer-x', ((bounds.left + bounds.width * offset - area.left) / area.width) * 100 + '%');
+      schedulePointer.style.setProperty('--pointer-y', ((bounds.top + bounds.height * heightOffset - area.top) / area.height) * 100 + '%');
+      schedulePointer.hidden = false;
+    }
+
+    function cueScheduleStep() {
+      schedulePointer.hidden = schedule.hidden || !schedulePreview.hidden;
+      if (schedulePointer.hidden || activeScheduleDemo) return;
+      switch (nextScheduleStep()) {
+        case 'prompt': pointAtScheduleControl(schedulePrompt, .06); break;
+        case 'days': pointAtScheduleControl(weekdays[0].nextElementSibling); break;
+        case 'time': pointAtScheduleControl(scheduleDate.value ? scheduleTime : scheduleDate, .35); break;
+        case 'save': pointAtScheduleControl(scheduleSave, .72); break;
+      }
+    }
+
+    function stopScheduleDemo(restore = false) {
+      if (restore) activeScheduleDemo?.restore();
+      activeScheduleDemo = undefined;
+      schedulePointer.classList.remove('is-pressing');
+      scheduleForm.querySelector('.demo-active')?.classList.remove('demo-active');
+    }
+
+    async function playScheduleStep(step) {
+      const originalPrompt = schedulePrompt.value;
+      const originalDays = weekdays.map(day => day.checked);
+      const originalDate = scheduleDate.value;
+      const originalTime = scheduleTime.value;
+      const run = { restore() {
+        if (step === 'prompt') schedulePrompt.value = originalPrompt;
+        if (step === 'days') weekdays.forEach((day, i) => { day.checked = originalDays[i]; });
+        if (step === 'time') {
+          scheduleDate.value = originalDate;
+          scheduleTime.value = originalTime;
+        }
+      } };
       activeScheduleDemo = run;
+      if (scheduleForm.contains(document.activeElement)) document.activeElement.blur();
+      syncForward();
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
       const wait = delay => new Promise(resolve => {
         setTimeout(() => resolve(activeScheduleDemo === run), reduce ? 0 : delay);
       });
-      function pointAt(target, offset) {
-        const area = scheduleForm.getBoundingClientRect();
-        const bounds = target.getBoundingClientRect();
-        schedulePointer.style.setProperty('--pointer-x', ((bounds.left + bounds.width * offset - area.left) / area.width) * 100 + '%');
-        const heightOffset = target === schedulePrompt ? .22 : .6;
-        schedulePointer.style.setProperty('--pointer-y', ((bounds.top + bounds.height * heightOffset - area.top) / area.height) * 100 + '%');
-        schedulePointer.hidden = false;
-      }
       async function tap(target, action, delay = 255, offset = .52) {
         scheduleForm.querySelector('.demo-active')?.classList.remove('demo-active');
         schedulePointer.classList.remove('is-pressing');
-        pointAt(target, offset);
+        pointAtScheduleControl(target, offset);
         if (!await wait(delay)) return false;
         target.classList.add('demo-active');
         schedulePointer.classList.add('is-pressing');
         action?.();
         return wait(155);
       }
-      scheduleForm.reset();
-      updateSchedule();
-      syncForward();
-
-      if (!await tap(schedulePrompt, null, 280, .06)) return;
-      for (let length = 2; !reduce && length < samplePrompt.length; length += 2) {
-        schedulePrompt.value = samplePrompt.slice(0, length);
-        if (!await wait(22)) return;
+      if (step === 'prompt') {
+        if (!await tap(schedulePrompt, null, 120, .06)) return;
+        for (let length = 2; !reduce && length < samplePrompt.length; length += 2) {
+          schedulePrompt.value = samplePrompt.slice(0, length);
+          if (!await wait(22)) return;
+        }
+        schedulePrompt.value = samplePrompt;
+      } else if (step === 'days') {
+        for (const day of weekdays.slice(0, 5)) {
+          if (!await tap(day.nextElementSibling, () => { day.checked = true; }, 245)) return;
+        }
+      } else {
+        if (!scheduleDate.value && !await tap(scheduleDate, () => { scheduleDate.value = sampleDate; }, 255, .35)) return;
+        if (!scheduleTime.value && !await tap(scheduleTime, () => { scheduleTime.value = sampleTime; }, 255, .35)) return;
+        updateSchedule();
+        if (!await wait(250) || !await tap(scheduleSave, null, 330, .72)) return;
       }
-      schedulePrompt.value = samplePrompt;
-      for (const day of weekdays.slice(0, 5)) {
-        if (!await tap(day.nextElementSibling, () => { day.checked = true; updateSchedule(); }, 155)) return;
-      }
-      if (!await tap(scheduleDate, () => { scheduleDate.value = sampleDate; updateSchedule(); })) return;
-      if (!await tap(scheduleTime, () => { scheduleTime.value = sampleTime; updateSchedule(); })) return;
-      if (!await wait(250) || !await tap(scheduleSave, null, 330, .72)) return;
       stopScheduleDemo();
-      scheduleForm.requestSubmit();
+      if (step === 'time') scheduleForm.requestSubmit();
+      else {
+        updateSchedule();
+        syncForward();
+      }
     }
-    schedulePlay.onclick = playScheduleDemo;
 
     scheduleForm.addEventListener('pointerdown', event => {
       if (!activeScheduleDemo || !event.target.closest('input, textarea, label')) return;
-      stopScheduleDemo();
+      stopScheduleDemo(true);
+      updateSchedule();
       syncForward();
     });
     scheduleForm.addEventListener('input', () => {
@@ -860,7 +889,6 @@
       const settings = updateSchedule();
       if (scheduleSave.disabled) return;
       updateDailyPreview(settings);
-      schedulePlay.hidden = true;
       scheduleSave.hidden = true;
       scheduleStatus.hidden = false;
       schedulePreview.hidden = false;
@@ -870,6 +898,9 @@
     const currentChat = () => chatScenarios[pages[activeSlide]] ?? chatScenarios.chat;
     const isSummary = () => pages[activeSlide] === 'summary';
     let summaryOpened = false;
+    const scheduleStepLabels = {
+      prompt: 'Ввести промпт', days: 'Выбрать дни недели', time: 'Указать дату и время', save: 'Сохранить расписание'
+    };
     function syncForward() {
       const step = chat.dataset.step;
       const chatLabels = {
@@ -880,8 +911,9 @@
       let label = chat.hidden ? 'Следующий слайд' : chatLabels[step] || 'Подождите ответа';
       if (!schedule.hidden) {
         if (!schedulePreview.hidden) label = 'Открыть пример сводки';
-        else label = scheduleSave.disabled ? 'Показать настройку' : 'Сохранить расписание';
+        else label = scheduleStepLabels[nextScheduleStep()];
       }
+      cueScheduleStep();
       forward.title = label;
       forward.setAttribute('aria-label',label);
       forward.hidden = activeSlide === pages.length - 1;
@@ -981,7 +1013,10 @@
       const returningToChat = !viewer.hidden && location.hash === '#summary';
       activeSlide = reportOpen ? pages.indexOf('summary') : Math.max(0, pages.indexOf(location.hash.slice(1)));
       const page = pages[activeSlide];
-      if (page !== 'schedule') stopScheduleDemo();
+      if (page !== 'schedule' && activeScheduleDemo) {
+        stopScheduleDemo(true);
+        updateSchedule();
+      }
       cover.hidden = page !== 'cover';
       mechanism.hidden = page !== 'mcp';
       schedule.hidden = page !== 'schedule';
@@ -1011,8 +1046,9 @@
       }
       if (!schedule.hidden && schedulePreview.hidden) {
         if (activeScheduleDemo) return;
-        if (scheduleSave.disabled) playScheduleDemo();
-        else scheduleForm.requestSubmit();
+        const step = nextScheduleStep();
+        if (step === 'save') scheduleForm.requestSubmit();
+        else playScheduleStep(step);
         return;
       }
       if (activeSlide + 1 < pages.length) location.hash = pages[activeSlide + 1];
@@ -1024,13 +1060,25 @@
     forward.onclick = advance;
     action.onclick = advance;
     deck.addEventListener('click', event => {
-      if (event.target.closest('nav, button, a, .report-viewer, .schedule-slide') || window.getSelection()?.toString()) return;
+      if (event.target.closest('nav, button, a, .report-viewer') || window.getSelection()?.toString()) return;
+      if (!schedule.hidden && scheduleForm.contains(event.target)) {
+        if (activeScheduleDemo || !schedulePreview.hidden) return;
+        const step = nextScheduleStep();
+        const target = event.target;
+        const isCue = (step === 'prompt' && target === schedulePrompt)
+          || (step === 'days' && target.closest('label') === weekdays[0].parentElement)
+          || (step === 'time' && (target === scheduleTime || (target === scheduleDate && !scheduleDate.value)));
+        if (!isCue) return;
+        // Keep native form interaction for the other controls.
+        event.preventDefault();
+      }
       advance();
     });
     document.addEventListener('keydown', event => {
       if (event.altKey || event.ctrlKey || event.metaKey) return;
       if (event.key === 'Escape' && activeScheduleDemo) {
-        stopScheduleDemo();
+        stopScheduleDemo(true);
+        updateSchedule();
         syncForward();
         return;
       }
