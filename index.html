@@ -187,39 +187,58 @@
     .summary-link, .report-source, .report-toolbar a { color: #0c607a; text-underline-offset: .2em; }
     .summary-link:hover, .report-source:hover, .report-toolbar a:hover { color: #063e65; }
     .report-viewer[hidden] { display: none; }
-    .report-viewer { position: absolute; inset: .7cqw 4cqw 5.3cqw; }
-    .report-toolbar { height: 3.3cqw; display: flex; align-items: center; }
-    .report-toolbar a { font-size: 1.16cqw; font-weight: 600; }
-    .report-paper { color: #182f43; background: white; border: 1px solid #d5dfe6; border-radius: .75cqw; padding: 1.6cqw 2.4cqw 1.05cqw; }
-    .report-period { color: #38606a; font-size: 1.18cqw; font-weight: 650; }
-    .report-paper h2 { margin: .28cqw 0 .45cqw; font-size: 3.05cqw; line-height: 1.12; letter-spacing: -.042em; }
+    body:has(.deck[data-page="report"]) { display: block; background: #cbd4da; }
+    :root:fullscreen:has(.deck[data-page="report"]) { overflow-y: auto; }
+    .deck[data-page="report"] { width: 100%; aspect-ratio: auto; overflow: visible; container-type: normal; background: #cbd4da; }
+    .report-viewer { --paper-width: min(91%, 1480px); --gutter: clamp(24px, 4vw, 74px);
+      color: #172f40; font-size: clamp(17px, 1.4vw, 23px); padding-bottom: 3em; }
+    .report-toolbar { position: sticky; top: 0; z-index: 1; background: #cbd4da; height: 48px;
+      display: flex; align-items: center; padding-inline: max(4.5%, calc((100% - 1480px)/2)); }
+    .report-toolbar a { font-size: 15px; font-weight: 600; }
+    .deck[data-page="report"] .navigation { position: fixed; top: 7px; bottom: auto; right: max(4.5%, calc((100% - 1480px)/2)); gap: 8px; }
+    .deck[data-page="report"] .navigation #back { display: none; }
+    .deck[data-page="report"] .navigation button { width: 34px; height: 34px; }
+    .report-paper { width: var(--paper-width); margin: 0 auto; padding: 0 var(--gutter); background: white;
+      border-radius: 6px; border: 1px solid #b6c4cc; box-shadow: 0 6px 25px #18354818; }
+    .report-header { padding: clamp(28px, 3.1vw, 60px) 0 1.65em; border-bottom: 1px solid #cad7dc; }
+    .report-period { color: #14696b; font-size: .86em; font-weight: 650; }
+    .report-paper h2 { margin: .25em 0; font-size: clamp(34px, 3.55vw, 68px); font-weight: 700; line-height: 1.09; letter-spacing: -.047em; }
     #report-title:focus { outline: none; }
-    .report-paper p { margin: 0; max-width: none; color: #344f63; font-size: 1.33cqw; line-height: 1.38; }
-    .report-paper .lead { font-size: 1.56cqw; }
-    .report-analysis, .report-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 2.8cqw; }
-    .report-analysis { margin-top: 1.35cqw; padding: 1.18cqw 0 1.15cqw; border-top: 1px solid #d7e1e6; }
-    .report-paper h3 { margin: 0 0 .35cqw; font-size: 1.68cqw; letter-spacing: -.026em; line-height: 1.22; }
-    .report-evidence { margin: .68cqw 0 0; display: grid; grid-template-columns: repeat(var(--columns),1fr); gap: .45cqw; }
-    .report-evidence div { border-left: .14cqw solid #ccdbe1; padding-left: .52cqw; }
-    .report-evidence dt { color: #526977; font-size: 1.02cqw; line-height: 1.25; }
-    .report-evidence dd { margin: .1cqw 0 0; font-size: 1.38cqw; line-height: 1.2; font-weight: 650; font-variant-numeric: tabular-nums; }
-    .report-evidence .below { color: #9c4145; }
-    .report-evidence .above { color: #15695f; }
-    #channel-evidence dd { position: relative; padding-bottom: .48cqw; }
-    #channel-evidence dd::after { content: ''; position: absolute; bottom: 0; height: .22cqw; width: var(--extent); background: currentColor; }
-    #channel-evidence .below::after { right: 50%; }
-    #channel-evidence .above::after { left: 50%; }
-    #channel-evidence dd::before { content: ''; position: absolute; bottom: -.08cqw; left: 50%; height: .4cqw; border-left: 1px solid #83949d; }
-    .evidence-label { margin-top: .8cqw; font-size: 1.04cqw; color: #526977; }
-    .report-decision { border-top: .15cqw solid #99babb; padding: 1cqw 1.25cqw 1.1cqw; background: #f0f6f5; }
-    .report-decision h3 { margin-bottom: .65cqw; }
-    .report-actions h4 { margin: 0 0 .22cqw; font-size: 1.37cqw; font-weight: 650; color: #164c4b; }
-    .report-foot { display: flex; justify-content: space-between; align-items: center; margin-top: .85cqw; font-size: 1.06cqw; color: #576c7b; }
+    .report-paper p { margin: 0; max-width: none; color: #344f63; font-size: 1em; line-height: 1.48; text-wrap: pretty; }
+    .report-paper .lead { max-width: 62ch; font-size: 1.14em; }
+    .report-metrics { display: flex; flex-wrap: wrap; gap: 1.0em 2.4em; margin: 1.15em 0 0; }
+    .report-metrics dt { color: #506675; font-size: .82em; }
+    .report-metrics dd { margin: .14em 0 0; font-size: 1.35em; font-weight: 650; font-variant-numeric: tabular-nums; }
+    .report-section { display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1.2fr); align-items: center;
+      gap: var(--gutter); padding: 1.95em 0; border-bottom: 1px solid #d5e0e5; }
+    .report-paper h3 { margin: 0 0 .45em; font-size: 1.52em; line-height: 1.16; letter-spacing: -.034em; }
+    .report-section p + p { margin-top: .6em; }
+    .report-section figure { margin: 0; min-width: 0; }
+    .report-section figcaption { color: #3d5868; font-size: .84em; font-weight: 600; }
+    .report-chart { display: block; width: 100%; height: auto; margin-top: .3em; }
+    .report-chart text { font: 15px "Segoe UI",sans-serif; fill: #4a6374; }
+    .report-chart .value { font-size: 18px; font-weight: 650; fill: #173c4a; paint-order: stroke; stroke: white; stroke-width: 4px; stroke-linejoin: round; }
+    .report-decision { padding: 1.85em 0 1.55em; }
+    .report-actions { margin: .75em 0 0; padding: 0; list-style: none; counter-reset: action; }
+    .report-actions li { display: grid; grid-template-columns: 2em minmax(0,1fr); column-gap: .85em; counter-increment: action; }
+    .report-actions li + li { margin-top: .95em; }
+    .report-actions li::before { content: counter(action); grid-row: span 2; align-self: start;
+      width: 1.9em; height: 1.9em; display: grid; place-items: center; border-radius: 50%; background: #e6f2ef; color: #195e59; font-weight: 650; }
+    .report-actions h4 { margin: 0 0 .17em; font-size: 1.1em; color: #183f49; }
+    .report-actions p { max-width: 76ch; }
+    .report-foot { display: flex; flex-wrap: wrap; gap: .75em; justify-content: space-between; align-items: center;
+      border-top: 1px solid #d5e0e5; padding: 1.15em 0 1.45em; color: #576c7b; font-size: .84em; }
+    @media (max-width: 760px) {
+      .report-viewer { --gutter: 19px; --paper-width: 95%; }
+      .report-section { grid-template-columns: 1fr; gap: 1em; }
+      .report-metrics { column-gap: 1.1em; }
+    }
     @media print {
-      body:has(.report-viewer:not([hidden])), body:has(.report-viewer:not([hidden])) .deck { display: block; width: auto; height: auto; min-height: 0; aspect-ratio: auto; }
-      .report-viewer:not([hidden]) { position: static; }
-      .report-viewer:not([hidden]) ~ nav, .report-toolbar { display: none; }
-      .report-paper { border: 0; print-color-adjust: exact; }
+      .deck[data-page="report"] { background: white; }
+      .deck[data-page="report"] .navigation, .report-toolbar { display: none; }
+      .report-viewer { font-size: 11pt; padding: 0; }
+      .report-paper { width: 100%; padding: 0; box-shadow: none; border: 0; }
+      .report-section, .report-actions li { break-inside: avoid; }
     }
   </style>
 </head>
@@ -295,33 +314,46 @@
     <section class="report-viewer" id="report-viewer" aria-label="Сводка за июнь 2026 года" hidden>
       <div class="report-toolbar"><a id="close-report" href="#summary">← К диалогу</a></div>
       <article class="report-paper" aria-labelledby="report-title">
-        <header>
+        <header class="report-header">
           <div class="report-period">Выручка за июнь 2026 года</div>
           <h2 id="report-title" tabindex="-1">До плана не хватило <span id="report-gap"></span> тыс. BYN</h2>
-          <p class="lead" id="report-totals"></p>
+          <p class="lead">Основное отставание пришлось на торговые сети. Опт и онлайн вместе компенсировали три четверти недобора, поэтому общий результат оказался близок к плану.</p>
+          <dl class="report-metrics">
+            <div><dt>План на июнь</dt><dd id="metric-plan"></dd></div>
+            <div><dt>Фактическая выручка</dt><dd id="metric-actual"></dd></div>
+            <div><dt>Выполнение плана</dt><dd id="metric-percent"></dd></div>
+          </dl>
         </header>
-        <div class="report-analysis">
-          <section aria-labelledby="period-heading">
-            <h3 id="period-heading">Когда сократилось отставание</h3>
-            <p>Первую неделю завершили с опережением. К 21 июня выручка отставала от плана на 65 тыс. BYN. За оставшиеся девять дней разрыв сократился на 55 тыс. BYN.</p>
-            <div class="evidence-label">Отклонение от плана с начала месяца, тыс. BYN</div>
-            <dl class="report-evidence" id="period-evidence" style="--columns: 4"></dl>
-          </section>
-          <section aria-labelledby="channel-heading">
-            <h3 id="channel-heading">Как каналы повлияли на итог</h3>
-            <p>Сети принесли 420 тыс. BYN при плане 460 тыс. Опт и онлайн вместе заработали на 30 тыс. BYN сверх плана и покрыли три четверти отставания сетей.</p>
-            <div class="evidence-label">Отклонение от плана за месяц, тыс. BYN</div>
-            <dl class="report-evidence" id="channel-evidence" style="--columns: 3"></dl>
-          </section>
-        </div>
+        <section class="report-section" aria-labelledby="period-heading">
+          <div>
+            <h3 id="period-heading">Когда сократилось отставание?</h3>
+            <p>7 июня выручка опережала план на 10 тыс. BYN. Через неделю она уже была ниже плана, а к 21 июня разрыв достиг 65 тыс. BYN.</p>
+            <p>С 22 по 30 июня продажи принесли 325 тыс. BYN при плане 270 тыс. За эти девять дней отставание сократилось на <strong>55 тыс. BYN</strong>.</p>
+          </div>
+          <figure>
+            <figcaption>Отклонение от плана с начала месяца, тыс. BYN</figcaption>
+            <svg id="trend-chart" class="report-chart" viewBox="0 0 540 208" role="img" aria-labelledby="trend-title trend-desc"><title id="trend-title">Отклонение накопленной выручки от плана</title><desc id="trend-desc"></desc></svg>
+          </figure>
+        </section>
+        <section class="report-section" aria-labelledby="channel-heading">
+          <div>
+            <h3 id="channel-heading">Где возник недобор?</h3>
+            <p>Продажи торговым сетям принесли 420 тыс. BYN при плане 460 тыс. На этот канал пришёлся весь недобор в <strong>40 тыс. BYN</strong>.</p>
+            <p>Опт превысил план на 20 тыс. BYN, онлайн добавил ещё 10 тыс. Именно поэтому в общем результате видна только четверть отставания сетей.</p>
+          </div>
+          <figure>
+            <figcaption>Вклад каналов в отклонение за июнь, тыс. BYN</figcaption>
+            <svg id="channel-chart" class="report-chart" viewBox="0 0 540 200" role="img" aria-labelledby="channel-title channel-desc"><title id="channel-title">Отклонения от плана по каналам</title><desc id="channel-desc"></desc></svg>
+          </figure>
+        </section>
         <section class="report-decision" aria-labelledby="actions-heading">
           <h3 id="actions-heading">Что проверить в Superset</h3>
-          <div class="report-actions">
-            <div><h4>На каких клиентах сосредоточиться?</h4>
-              <p>Выберите канал «Сети» и сравните отставание по клиентам. Начните разбор с тех, на кого приходится основная часть недостающих 40 тыс. BYN, затем проверьте продажи по товарам.</p></div>
-            <div><h4>Можно ли ожидать такого же темпа в июле?</h4>
-              <p>Сравните продажи по клиентам с 22 по 30 июня. Если разрыв сократился за счёт одного крупного заказа, проверьте, ожидается ли повторный заказ в июле.</p></div>
-          </div>
+          <ol class="report-actions">
+            <li><h4>Найти клиентов, на которых пришёлся недобор</h4>
+              <p>В «План-Факте» выберите июнь и канал «Сети». Сравните отклонения по клиентам. У сетей с наибольшим отставанием разберите продажи по товарам, чтобы определить, с каких позиций начать работу.</p></li>
+            <li><h4>Проверить, можно ли рассчитывать на темп конца июня</h4>
+              <p>За период с 22 по 30 июня сравните вклад клиентов в превышение плана на 55 тыс. BYN. Если большую часть дала одна сделка, уточните у ответственного менеджера, ожидается ли повторный заказ в июле.</p></li>
+          </ol>
         </section>
         <footer class="report-foot"><span>Демонстрационные данные</span>
           <a class="report-source" href="https://superset-mcp.jukola.local/superset/dashboard/plan_fact_analysis/" target="_blank" rel="noopener noreferrer">Открыть «План-Факт» в Superset</a>
@@ -445,26 +477,56 @@
       'Сети отстали от плана на 40 тыс. BYN. Опт и онлайн вместе компенсировали 30 тыс. BYN.'
     ];
     get('report-gap').textContent = june.plan - june.actual;
-    get('report-totals').textContent = 'Выручка составила ' + june.actual + ' тыс. BYN при плане ' + june.plan
-      + ' тыс. BYN. Это ' + attainment + ' месячного плана.';
+    get('metric-plan').textContent = june.plan + ' тыс. BYN';
+    get('metric-actual').textContent = june.actual + ' тыс. BYN';
+    get('metric-percent').textContent = attainment;
 
-    function showVariances(container, rows) {
-      const largest = Math.max(...rows.map(row => Math.abs(row.actual - row.plan)));
-      for (const row of rows) {
-        const group = document.createElement('div');
-        const label = document.createElement('dt');
-        const amount = document.createElement('dd');
-        label.textContent = row.label ?? row.day + ' июня';
-        const delta = row.actual - row.plan;
-        amount.textContent = (delta > 0 ? '+' : '') + fmt.format(delta);
-        amount.className = delta < 0 ? 'below' : 'above';
-        amount.style.setProperty('--extent', Math.abs(delta) / (largest || 1) * 47 + '%');
-        group.append(label, amount);
-        container.append(group);
-      }
+    function chartMark(svg, tag, attributes, content) {
+      const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
+      if (content !== undefined) node.textContent = content;
+      svg.append(node);
     }
-    showVariances(get('period-evidence'), checkpoints);
-    showVariances(get('channel-evidence'), channels);
+    const signed = value => value < 0 ? '−' + fmt.format(-value) : value > 0 ? '+' + fmt.format(value) : '0';
+
+    function drawTrend() {
+      const svg = get('trend-chart');
+      const x = day => 65 + (day - 7) * 437 / 23;
+      const y = delta => 48 - delta * 1.65;
+      const deltas = checkpoints.map(p => p.actual - p.plan);
+      for (const value of [0, -30, -60]) {
+        chartMark(svg, 'line', {x1: 48, x2: 524, y1: y(value), y2: y(value), stroke: value ? '#dce4e8' : '#8298a1', 'stroke-dasharray': value ? 'none' : '5 4'});
+        chartMark(svg, 'text', {x: 39, y: y(value) + 5, 'text-anchor': 'end'}, signed(value));
+      }
+      chartMark(svg, 'polyline', {points: checkpoints.map((p,i) => x(p.day) + ',' + y(deltas[i])).join(' '), fill: 'none', stroke: '#146d78', 'stroke-width': 3.5, 'stroke-linejoin': 'round'});
+      checkpoints.forEach((p, i) => {
+        const posX = x(p.day), posY = y(deltas[i]);
+        chartMark(svg, 'circle', {cx: posX, cy: posY, r: 5.3, fill: '#146d78', stroke: 'white', 'stroke-width': 2});
+        chartMark(svg, 'text', {x: posX, y: posY + (deltas[i] === Math.min(...deltas) ? 24 : -12), 'text-anchor': 'middle', class: 'value'}, signed(deltas[i]));
+        chartMark(svg, 'text', {x: posX, y: 203, 'text-anchor': 'middle'}, p.day + ' июня');
+      });
+      get('trend-desc').textContent = checkpoints.map((p, i) => p.day + ' июня ' + signed(deltas[i]) + ' тыс. BYN').join('. ');
+    }
+
+    function drawChannels() {
+      const svg = get('channel-chart');
+      const rows = [...channels, {label: 'Итого', ...june}];
+      const zero = 350, scale = 4.65;
+      chartMark(svg, 'line', {x1: zero, x2: zero, y1: 10, y2: 175, stroke: '#8298a1'});
+      chartMark(svg, 'line', {x1: 5, x2: 524, y1: 129, y2: 129, stroke: '#dce4e8'});
+      rows.forEach((row, i) => {
+        const delta = row.actual - row.plan;
+        const total = i === rows.length - 1;
+        const top = 14 + i * 40 + (total ? 9 : 0), end = zero + delta * scale;
+        chartMark(svg, 'text', {x: 6, y: top + 18, class: total ? 'value' : ''}, row.label);
+        chartMark(svg, 'rect', {x: Math.min(zero,end), y: top, width: Math.abs(end - zero), height: 24, rx: 2, fill: total ? '#435d72' : delta < 0 ? '#b6534c' : '#22847a'});
+        chartMark(svg, 'text', {x: end + (delta < 0 ? -8 : 8), y: top + 18, 'text-anchor': delta < 0 ? 'end' : 'start', class: 'value'}, signed(delta));
+      });
+      chartMark(svg, 'text', {x: zero, y: 195, 'text-anchor': 'middle'}, '0');
+      get('channel-desc').textContent = rows.map(r => r.label + ' ' + signed(r.actual - r.plan) + ' тыс. BYN').join('. ');
+    }
+    drawTrend();
+    drawChannels();
     for (const month of revenue) {
       const bar = document.createElement('i');
       bar.style.setProperty('--value', (month.value / 10) + '%');
@@ -587,7 +649,8 @@
       mechanism.hidden = page !== 'mcp';
       chat.hidden = reportOpen || (page !== 'chat' && !isSummary());
       viewer.hidden = !reportOpen;
-      deck.dataset.page = page;
+      deck.dataset.page = reportOpen ? 'report' : page;
+      window.scrollTo(0, 0);
       back.disabled = activeSlide === 0;
       document.querySelector('.count').textContent = (activeSlide + 1) + ' / ' + pages.length;
       resetChat();
@@ -622,11 +685,19 @@
     action.onclick = advance;
     deck.addEventListener('click', event => { if (!event.target.closest('nav, button, a, .report-viewer') && !window.getSelection()?.toString()) advance(); });
     document.addEventListener('keydown', event => {
-      if (event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
-      if (event.key === 'Escape' && !viewer.hidden) {
-        event.preventDefault();
-        location.hash = 'summary';
-      } else if (['ArrowLeft','PageUp','Home'].includes(event.key)) {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (!viewer.hidden) {
+        if (event.key === 'Escape' || event.key === 'ArrowLeft') {
+          event.preventDefault();
+          location.hash = 'summary';
+        } else if (event.key === 'ArrowRight' && !event.repeat) {
+          event.preventDefault();
+          window.scrollBy({top: window.innerHeight * .8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+        }
+        return;
+      }
+      if (event.repeat) return;
+      if (['ArrowLeft','PageUp','Home'].includes(event.key)) {
         event.preventDefault();
         if (event.key === 'Home') location.hash = 'cover';
         else back.click();
