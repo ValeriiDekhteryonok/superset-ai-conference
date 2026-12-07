@@ -170,7 +170,7 @@
     .chat-slide:is([data-step="ready"],[data-step="thinking"]) .guide-cursor { left: calc(100% - 2.04cqw); bottom: 2.12cqw; }
     .chat-window button:focus-visible { outline: 2px solid #137fab; outline-offset: 3px; }
     @media (prefers-reduced-motion: no-preference) {
-      [data-step="ready"] .guide-cursor { transition: left 1s cubic-bezier(.36,.05,.22,1), bottom 1s ease, opacity .22s ease .72s; }
+      [data-step="ready"]:not([data-instant]) .guide-cursor { transition: left 1s cubic-bezier(.36,.05,.22,1), bottom 1s ease, opacity .22s ease .72s; }
       [data-step="thinking"] .guide-cursor { transition: left .32s ease-out, bottom .32s ease-out, opacity .22s ease .35s; }
       [data-step="clicking"] .guide-cursor svg, .schedule-pointer.is-dismissing svg { animation: pointer-dismiss .24s ease both; }
       [data-step="thinking"] .guide-cursor svg { animation: pointer-press .24s ease; }
@@ -823,12 +823,22 @@
       scheduleForm.querySelector('.demo-active')?.classList.remove('demo-active');
     }
 
+    function finishScheduleStep(step) {
+      stopScheduleDemo();
+      if (step === 'time') {
+        scheduleForm.requestSubmit();
+      } else {
+        updateSchedule();
+        cueScheduleStep();
+      }
+    }
+
     async function playScheduleStep(step) {
       const originalPrompt = schedulePrompt.value;
       const originalDays = weekdays.map(day => day.checked);
       const originalDate = scheduleDate.value;
       const originalTime = scheduleTime.value;
-      const run = { restore() {
+      const run = { step, restore() {
         if (step === 'prompt') schedulePrompt.value = originalPrompt;
         if (step === 'days') weekdays.forEach((day, i) => { day.checked = originalDays[i]; });
         if (step === 'time') {
@@ -870,12 +880,7 @@
         updateSchedule();
         if (!await wait(250) || !await tap(scheduleSave, null, 570, .72)) return;
       }
-      stopScheduleDemo();
-      if (step === 'time') scheduleForm.requestSubmit();
-      else {
-        updateSchedule();
-        cueScheduleStep();
-      }
+      finishScheduleStep(step);
     }
 
     scheduleForm.addEventListener('pointerdown', event => {
@@ -906,6 +911,7 @@
     let summaryOpened = false;
     function resetChat() {
       clearTimeout(chatTimer);
+      delete chat.dataset.instant;
       chat.dataset.step = 'empty';
       reportLink.hidden = true;
       const scenario = currentChat();
@@ -932,8 +938,7 @@
           const letter = prompt[length - 1];
           chatTimer = setTimeout(typeNext, letter === '.' ? 150 : letter === ' ' ? 35 : 22);
         } else {
-          chat.dataset.step = 'ready';
-          action.disabled = false;
+          finishQuestion();
         }
       }
       function startTyping() {
@@ -942,6 +947,12 @@
       }
       if (reduce) startTyping();
       else chatTimer = setTimeout(startTyping, pointerClickDuration);
+    }
+
+    function finishQuestion() {
+      draft.textContent = get('question-bubble').textContent;
+      chat.dataset.step = 'ready';
+      action.disabled = false;
     }
 
     function showReply() {
@@ -966,15 +977,14 @@
         if (line < lines.length) {
           chatTimer = setTimeout(revealNext, reduce ? 0 : word === 0 ? 240 : 70);
         } else {
-          chat.dataset.step = 'answer';
-          reply.removeAttribute('aria-busy');
-          reportLink.hidden = !isSummary();
+          finishReply();
         }
       }
       revealNext();
     }
 
     function sendQuestion() {
+      delete chat.dataset.instant;
       chat.dataset.step = 'thinking';
       action.disabled = true;
       draft.textContent = '';
@@ -983,13 +993,16 @@
       chatTimer = setTimeout(showReply, 1700);
     }
 
-    function restoreReply() {
+    function finishReply() {
       chat.dataset.step = 'answer';
       get('greeting').hidden = true;
       get('thread').hidden = false;
       get('work-status').hidden = true;
-      get('reply').hidden = false;
+      const reply = get('reply');
+      reply.hidden = false;
+      reply.removeAttribute('aria-busy');
       replyParts.forEach((part, i) => { part.textContent = currentChat().reply[i]; });
+      reportLink.hidden = !isSummary();
     }
     function showPage() {
       const reportOpen = location.hash === '#report';
@@ -1019,14 +1032,44 @@
       resetChat();
       cueScheduleStep();
       if (returningToChat) {
-        restoreReply();
-        reportLink.hidden = false;
+        finishReply();
         reportLink.focus({preventScroll:true});
       }
       if (reportOpen) get('report-title').focus({preventScroll:true});
     }
     function nextSlide() {
       if (activeSlide + 1 < pages.length) location.hash = pages[activeSlide + 1];
+    }
+
+    function finishActiveStep() {
+      if (activeScheduleDemo) {
+        const {step} = activeScheduleDemo;
+        if (step === 'prompt') schedulePrompt.value = samplePrompt;
+        if (step === 'days') weekdays.slice(0, 5).forEach(day => { day.checked = true; });
+        if (step === 'time') {
+          if (!scheduleDate.value) scheduleDate.value = sampleDate;
+          if (!scheduleTime.value) scheduleTime.value = sampleTime;
+          updateSchedule();
+        }
+        finishScheduleStep(step);
+        return true;
+      }
+      if (chat.hidden) return false;
+      switch (chat.dataset.step) {
+        case 'clicking':
+        case 'typing':
+          clearTimeout(chatTimer);
+          chat.dataset.instant = '';
+          finishQuestion();
+          return true;
+        case 'thinking':
+        case 'replying':
+          clearTimeout(chatTimer);
+          finishReply();
+          return true;
+        default:
+          return false;
+      }
     }
 
     function advance() {
@@ -1049,7 +1092,9 @@
       if (!viewer.hidden) location.hash = 'summary';
       else if (activeSlide > 0) location.hash = pages[activeSlide - 1];
     };
-    forward.onclick = nextSlide;
+    forward.onclick = () => {
+      if (!finishActiveStep()) nextSlide();
+    };
     action.onclick = advance;
     deck.addEventListener('click', event => {
       if (event.target.closest('nav, button, a, .report-viewer') || window.getSelection()?.toString()) return;
@@ -1099,6 +1144,7 @@
       } else if (['ArrowRight','PageDown',' ','Enter'].includes(event.key)) {
         if ([' ','Enter'].includes(event.key) && event.target.closest('button,a')) return;
         event.preventDefault();
+        if (event.key === 'ArrowRight' && finishActiveStep()) return;
         advance();
       }
     });
