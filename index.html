@@ -124,62 +124,54 @@
       0%, 35%, 55%, 100% { opacity: 0; }
       43% { opacity: .8; }
     }
-    .chat-slide { padding: 3.8cqw 5.2cqw; }
-    .chat-slide h2 { margin: 2.2cqw 0 2.2cqw; font-size: 4.1cqw; line-height: 1.06; letter-spacing: -.05em; }
+    .chat-slide { padding: 2.7cqw 4.65cqw 6.9cqw; }
     .chat-slide [hidden] { display: none; }
-    .chat-stage { display: grid; grid-template-columns: 1fr 1.03fr; gap: 1.45cqw; height: 33.25cqw; }
-    .chart-panel, .chat-panel { min-width: 0; background: white; border: 1px solid #c8d5df; border-radius: 1.05cqw; overflow: hidden; }
-    .chat-stage header { height: 4.1cqw; box-sizing: border-box; padding: 0 1.65cqw; }
-    .chart-content { padding: 1.7cqw 1.9cqw; }
-    .chart-content h3 { margin: 0; font-size: 2.05cqw; letter-spacing: -.035em; }
-    .chart-meta { margin-top: .22cqw; font-size: 1.12cqw; color: #4a6374; }
-    .revenue-bars, .revenue-months, .deltas { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); text-align: center; }
-    .revenue-bars { align-items: end; height: 12.85cqw; margin-top: 1.25cqw; border-bottom: 1px solid #aebfca;
-      background: repeating-linear-gradient(to top,transparent 0 calc(25% - 1px),#e2eaef calc(25% - 1px) 25%); }
-    .revenue-bar { position: relative; width: 58%; height: var(--value); justify-self: center; background: #438d9e;
-      border-radius: .24cqw .24cqw 0 0; transition: background-color .3s; }
-    .revenue-bar b { position: absolute; bottom: calc(100% + .18cqw); left: 50%; transform: translateX(-50%); color: #203d54; font-size: 1.13cqw; }
-    .revenue-months { margin-top: .45cqw; font-size: 1.12cqw; color: #3d5668; }
-    .delta-row { margin-top: 1.15cqw; border-top: 1px solid #e1eaef; padding-top: .65cqw; font-size: 1.03cqw; color: #45606e; visibility: hidden; }
-    .deltas { margin-top: .3cqw; font-size: 1.18cqw; font-weight: 650; color: #374e60; }
-    .chat-slide.comparing .delta-row { visibility: visible; }
-    .chat-slide.has-answer .revenue-bar { background-color: #aac3cd; }
-    .chat-slide.has-answer .revenue-bar.baseline { background-color: #408698; }
-    .chat-slide.has-answer .revenue-bar.winner { background-color: #087c78; }
-    .chat-slide.has-answer .deltas .winner { color: #006c61; text-decoration: underline; text-underline-offset: .22em; }
-    .chat-panel { display: flex; flex-direction: column; background: #f3f7fa; }
-    .chat-head { display: flex; align-items: center; gap: .75cqw; border-bottom: 1px solid #dfe7ed; background: white; }
-    .chat-head .assistant-mark { width: 2.22cqw; height: 2.22cqw; margin: 0; }
-    .chat-head strong { font-size: 1.38cqw; }
-    .chat-head small { margin-left: auto; font-size: .99cqw; color: #526977; }
-    .chat-area { flex: 1; min-height: 0; display: grid; align-content: center; padding: 1.55cqw; }
-    .composer { border: 1px solid #9bb9c9; border-radius: 1cqw; padding: 1.15cqw; box-shadow: 0 .4cqw 1.2cqw #143b5010; background: white; }
-    .input-label { font-size: .98cqw; color: #506777; font-weight: 600; }
-    .draft { display: block; min-height: 7.65cqw; padding: .62cqw 0; font-size: 1.64cqw; line-height: 1.28; color: #19374e; }
-    .draft-text:empty::before { content: 'Задайте вопрос о выручке…'; color: #72838e; }
-    .chat-slide[data-step="typing"] .draft::after { content: ''; display: inline-block; vertical-align: -.1em; width: .12em; height: 1em; background: #0c7487; margin-left: .1em; }
-    .composer-actions { display: flex; justify-content: flex-end; }
-    .composer button, .replay { font-family: inherit; font-size: 1.12cqw; line-height: 1.2; font-weight: 600; cursor: pointer; }
-    .composer button:disabled { opacity: .65; cursor: default; }
-    .composer button { border: 0; border-radius: .65cqw; padding: .65cqw 1.2cqw; background: #145386; color: white; }
-    .composer button:focus-visible, .replay:focus-visible { outline: 2px solid #137fab; outline-offset: 3px; }
-    .composer button:active, [data-step="sending"] .composer button { background: #103c60; transform: scale(.96); }
-    .thread { display: grid; gap: 1.2cqw; align-content: start; }
-    .chat-slide.in-thread .chat-area { align-content: start; }
-    .question-bubble { margin-left: 4.5cqw; border-radius: 1cqw 1cqw .2cqw 1cqw; padding: 1.05cqw 1.3cqw; background: #dcebf6; color: #163758; font-size: 1.46cqw; line-height: 1.32; }
-    .work-status { color: #456370; font-size: 1.18cqw; display: flex; gap: .65cqw; align-items: center; }
-    .work-status::before { content: ''; width: .8cqw; aspect-ratio: 1; border-radius: 50%; border: .14cqw solid #c3d6dc; border-top-color: #087d86; }
-    .reply { border-left: .24cqw solid #087c78; padding: .1cqw 0 .1cqw 1.15cqw; }
-    .reply h3 { margin: 0; font-size: 1.5cqw; line-height: 1.26; font-weight: 620; }
-    .reply strong { display: block; margin: .28cqw 0; color: #056d65; font-size: 3.05cqw; letter-spacing: -.045em; line-height: 1.15; }
-    .reply p { font-size: 1.22cqw; margin: .45cqw 0 0; max-width: 100%; }
-    .replay { justify-self: start; border: 0; padding: .35cqw 0; background: none; color: #385e72; text-decoration: underline; text-underline-offset: .22em; }
+    .chat-slide > .brand { position: absolute; bottom: 1.6cqw; left: 4.65cqw; width: 7.7cqw; }
+    .chat-window { height: 100%; display: grid; grid-template-rows: auto minmax(0,1fr) auto; background: #fff;
+      border: 1px solid #d5dfe6; border-radius: 1.35cqw; overflow: hidden; box-shadow: 0 .45cqw 1.8cqw #19395709; }
+    .chat-head { display: flex; align-items: center; gap: .85cqw; min-height: 4.8cqw; padding: 0 2cqw; border-bottom: 1px solid #e6eaef; }
+    .chat-head h2 { margin: 0; font-size: 1.5cqw; font-weight: 650; letter-spacing: -.03em; }
+    .chat-source { margin-left: auto; font-size: 1.02cqw; color: #536978; }
+    .chat-window .assistant-mark { width: 2.25cqw; height: 2.25cqw; flex: none; margin: 0; }
+    .conversation, .composer { width: 67cqw; margin-inline: auto; }
+    .conversation { min-height: 0; display: grid; }
+    .greeting { align-self: center; justify-self: center; font-size: 2.95cqw; font-weight: 600; letter-spacing: -.045em; }
+    .thread { align-self: start; padding-top: 2.6cqw; display: grid; gap: 2.1cqw; }
+    .question-bubble { justify-self: end; max-width: 52cqw; padding: 1.05cqw 1.5cqw; background: #eaf1f6; color: #1b3549;
+      font-size: 1.65cqw; line-height: 1.4; border-radius: 1.5cqw 1.5cqw .48cqw 1.5cqw; }
+    .assistant-message { display: flex; align-items: flex-start; gap: .95cqw; }
+    .assistant-message .assistant-mark { width: 1.95cqw; height: 1.95cqw; }
+    .assistant-copy { min-width: 0; max-width: 57cqw; }
+    .work-status { display: inline-flex; align-items: center; gap: .65cqw; color: #506576; font-size: 1.5cqw; line-height: 1.4; }
+    .thinking-dots { display: inline-flex; gap: .24cqw; }
+    .thinking-dots i { width: .32cqw; aspect-ratio: 1; background: #5f798a; border-radius: 50%; }
+    .reply p { max-width: none; margin: 0; color: #1a3043; font-size: 1.72cqw; line-height: 1.45; }
+    .reply p + p { margin-top: .65cqw; }
+    .reply strong { font-weight: 680; }
+    .replay { margin-top: .85cqw; border: 0; background: transparent; padding: .3cqw 0; color: #536b7d; cursor: pointer; font: 500 1.06cqw/1.3 "Segoe UI",sans-serif; }
+    .replay:hover { text-decoration: underline; }
+    .composer { margin-bottom: 1.95cqw; padding: 1cqw 1.05cqw 1cqw 1.5cqw; border: 1px solid #c8d3dc; border-radius: 1.6cqw;
+      display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 1.1cqw; align-items: end;
+      box-shadow: 0 .22cqw .8cqw #1d38550c; background: white; }
+    .draft { align-self: center; min-height: 2.8em; align-content: center; color: #19374e; font-size: 1.55cqw; line-height: 1.4; overflow-wrap: anywhere; }
+    .draft-text:empty::before { content: 'Напишите сообщение…'; color: #6a7d8a; }
+    [data-step="typing"] .draft-text::after { content: ''; border-right: .11em solid #205b76; margin-left: .05em; }
+    .send { display: grid; place-items: center; width: 2.95cqw; height: 2.95cqw; border: 0; border-radius: 50%; color: white; background: #153c61; cursor: pointer; }
+    .send:disabled { background: #e5eaee; color: #758491; cursor: default; }
+    .send:enabled:hover { background: #195482; }
+    .send:enabled:active { transform: scale(.95); }
+    .send-icon { height: 1.25cqw; width: .16cqw; background: currentColor; border-radius: 1cqw; position: relative; }
+    .send-icon::before { content: ''; position: absolute; width: .63cqw; aspect-ratio: 1; left: 50%; top: .05cqw;
+      border: solid currentColor; border-width: .16cqw 0 0 .16cqw; transform: translateX(-50%) rotate(45deg); }
+    .chat-window button:focus-visible { outline: 2px solid #137fab; outline-offset: 3px; }
     @media (prefers-reduced-motion: no-preference) {
-      .work-status::before { animation: spin 1s linear infinite; }
-      .thread:not([hidden]), .reply:not([hidden]) { animation: reveal .32s ease-out both; }
+      .thinking-dots i { animation: thinking 1.1s ease-in-out infinite; }
+      .thinking-dots i:nth-child(2) { animation-delay: .14s; }
+      .thinking-dots i:nth-child(3) { animation-delay: .28s; }
+      .thread:not([hidden]) { animation: chat-appear .22s ease-out; }
     }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    @keyframes reveal { from { opacity: 0; transform: translateY(.4cqw); } to { opacity: 1; transform: none; } }
+    @keyframes thinking { 0%, 75%, 100% { opacity: .4; } 35% { opacity: 1; transform: translateY(-.1cqw); } }
+    @keyframes chat-appear { from { opacity: 0; transform: translateY(.35cqw); } to { opacity: 1; transform: none; } }
   </style>
 </head>
 <body>
@@ -220,35 +212,32 @@
     </section>
     <section class="slide chat-slide" id="chat" aria-labelledby="chat-title" hidden>
       <img class="brand" alt="Юкола-Инфо" width="523" height="166">
-      <h2 id="chat-title">Задаём вопрос по данным дашборда</h2>
-      <div class="chat-stage">
-        <section class="chart-panel" aria-labelledby="revenue-title">
-          <header class="mini-head"><img id="chart-logo" alt="Apache Superset" width="239" height="62"><span>Анализ продаж</span></header>
-          <div class="chart-content">
-            <h3 id="revenue-title">Выручка по месяцам</h3>
-            <div class="chart-meta">Первое полугодие 2026 года, тыс. BYN</div>
-            <div class="revenue-bars" id="revenue-bars"></div><div class="revenue-months" id="revenue-months" aria-hidden="true"></div>
-            <div class="delta-row">Изменение к прошлому месяцу, тыс. BYN<div class="deltas" id="deltas"></div></div>
-          </div>
-        </section>
-        <section class="chat-panel" aria-label="Демонстрационный чат">
-          <header class="chat-head"><div class="assistant-mark" aria-hidden="true"><i class="spark large"></i><i class="spark small"></i></div><strong>ИИ-ассистент</strong><small>Демодиалог</small></header>
-          <div class="chat-area">
-            <div class="composer" id="composer">
-              <div id="draft-label" class="input-label">Сообщение</div>
-              <div class="draft" role="textbox" aria-readonly="true" aria-labelledby="draft-label"><span class="draft-text" id="draft-text"></span></div>
-              <div class="composer-actions"><button type="button" id="chat-action">Ввести вопрос</button></div>
-            </div>
-            <div class="thread" id="thread" hidden>
-              <div class="question-bubble" id="question-bubble"></div>
-              <div class="work-status" id="work-status" role="status"></div>
-              <div class="reply" id="reply" aria-live="polite" hidden>
-                <h3 id="answer-title"></h3><strong id="answer-value"></strong><p id="answer-detail"></p>
+      <div class="chat-window">
+        <header class="chat-head">
+          <div class="assistant-mark" aria-hidden="true"><i class="spark large"></i><i class="spark small"></i></div>
+          <h2 id="chat-title">ИИ-ассистент</h2>
+          <span class="chat-source">Анализ продаж · Apache Superset</span>
+        </header>
+        <div class="conversation">
+          <div class="greeting" id="greeting">Что хотите узнать о продажах?</div>
+          <div class="thread" id="thread" hidden>
+            <div class="question-bubble" id="question-bubble"></div>
+            <div class="assistant-message">
+              <div class="assistant-mark" aria-hidden="true"><i class="spark large"></i><i class="spark small"></i></div>
+              <div class="assistant-copy">
+                <div class="work-status" id="work-status" role="status">Думает<span class="thinking-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+                <div class="reply" id="reply" aria-live="polite" aria-atomic="true" hidden>
+                  <p><strong id="answer-lead"></strong></p><p id="answer-detail"></p>
+                </div>
+                <button type="button" class="replay" id="replay" hidden>Повторить диалог</button>
               </div>
-              <button type="button" id="replay" class="replay" hidden>Повторить диалог</button>
             </div>
           </div>
-        </section>
+        </div>
+        <div class="composer" id="composer">
+          <div class="draft" role="textbox" aria-readonly="true" aria-label="Сообщение ассистенту"><span class="draft-text" id="draft-text"></span></div>
+          <button type="button" class="send" id="chat-action" aria-label="Отправить сообщение" title="Отправить сообщение" disabled><i class="send-icon" aria-hidden="true"></i></button>
+        </div>
       </div>
     </section>
     <nav class="navigation" aria-label="Управление презентацией">
@@ -334,52 +323,35 @@
     const back = document.getElementById('back');
     const forward = document.getElementById('forward');
     for (const slide of [mechanism, chat]) slide.querySelector('.brand').src = cover.querySelector('.brand').src;
-    document.getElementById('chart-logo').src = mechanism.querySelector('.mini-head img').src;
-
-    // Both charts and the answer use the same illustrative revenue figures, in thousands of BYN.
+    // The mini-dashboard and the scripted chat share illustrative monthly revenue, in thousands of BYN.
     const revenue = [
-      { month: 'Янв', period: 'Январь', value: 430 },
-      { month: 'Фев', period: 'Февраль', value: 570 },
-      { month: 'Мар', period: 'Март', value: 520 },
-      { month: 'Апр', period: 'Апрель', value: 770 },
-      { month: 'Май', period: 'Май', value: 680 },
-      { month: 'Июн', period: 'Июнь', value: 890 }
+      { month: 'Янв', inMonth: 'январе', value: 430 },
+      { month: 'Фев', inMonth: 'феврале', value: 570 },
+      { month: 'Мар', inMonth: 'марте', value: 520 },
+      { month: 'Апр', inMonth: 'апреле', value: 770 },
+      { month: 'Май', inMonth: 'мае', value: 680 },
+      { month: 'Июн', inMonth: 'июне', value: 890 }
     ];
-    const deltas = revenue.map((m, i) => i ? m.value - revenue[i - 1].value : null);
-    const best = deltas.indexOf(Math.max(...deltas.slice(1)));
+    const deltas = revenue.slice(1).map((month, i) => month.value - revenue[i].value);
+    const best = deltas.indexOf(Math.max(...deltas)) + 1;
     const fmt = new Intl.NumberFormat('ru-RU');
-    const question = 'В каком месяце выручка выросла сильнее всего по сравнению с предыдущим? На сколько рублей?';
+    const question = 'Посмотри выручку за первое полугодие 2026 года. В каком месяце она выросла сильнее всего и на сколько?';
     const get = id => document.getElementById(id);
-    for (const [i, month] of revenue.entries()) {
-      const bar = document.createElement('div');
-      bar.className = 'revenue-bar';
+    for (const month of revenue) {
+      const bar = document.createElement('i');
       bar.style.setProperty('--value', (month.value / 10) + '%');
-      if (i === best) bar.classList.add('winner');
-      if (i === best - 1) bar.classList.add('baseline');
-      const value = document.createElement('b');
-      value.textContent = fmt.format(month.value);
-      bar.append(value);
-      bar.setAttribute('role','img');
-      bar.setAttribute('aria-label',month.period + ', ' + value.textContent + ' тыс. BYN');
-      get('revenue-bars').append(bar);
-      const small = document.createElement('i');
-      small.style.setProperty('--value',bar.style.getPropertyValue('--value'));
-      mechanism.querySelector('.bars').append(small);
+      mechanism.querySelector('.bars').append(bar);
       const label = document.createElement('span');
       label.textContent = month.month;
-      mechanism.querySelector('.months').append(label.cloneNode(true));
-      get('revenue-months').append(label);
-      const delta = document.createElement('span');
-      delta.textContent = i ? (deltas[i] >= 0 ? '+' : '−') + fmt.format(Math.abs(deltas[i])) : '·';
-      if (i === best) delta.className = 'winner';
-      get('deltas').append(delta);
+      mechanism.querySelector('.months').append(label);
     }
     get('question-bubble').textContent = question;
-    get('answer-title').textContent = revenue[best].period + ' дал самый большой прирост';
-    get('answer-value').textContent = '+' + fmt.format(deltas[best] * 1000) + ' BYN';
-    get('answer-detail').textContent = revenue[best - 1].period + ' → ' + revenue[best].period.toLowerCase() + '. '
-      + fmt.format(revenue[best].value * 1000) + ' − ' + fmt.format(revenue[best - 1].value * 1000)
-      + ' = ' + fmt.format(deltas[best] * 1000) + ' BYN.';
+    const replyLines = [
+      'Самый большой прирост был в ' + revenue[best].inMonth + '. Выручка выросла на ' + fmt.format(deltas[best - 1] * 1000) + ' BYN.',
+      'В ' + revenue[best - 1].inMonth + ' выручка составила ' + fmt.format(revenue[best - 1].value * 1000)
+        + ' BYN, а в ' + revenue[best].inMonth + ' достигла ' + fmt.format(revenue[best].value * 1000) + ' BYN.'
+    ];
+    const replyParts = [get('answer-lead'), get('answer-detail')];
 
     const draft = get('draft-text');
     const action = get('chat-action');
@@ -397,23 +369,20 @@
     function resetChat() {
       clearTimeout(chatTimer);
       chat.dataset.step = 'empty';
-      chat.classList.remove('in-thread','comparing','has-answer');
       draft.textContent = '';
-      get('composer').hidden = false;
+      get('greeting').hidden = false;
       get('thread').hidden = true;
       get('work-status').hidden = false;
-      get('work-status').textContent = '';
       get('reply').hidden = true;
+      get('reply').removeAttribute('aria-busy');
+      for (const part of replyParts) part.textContent = '';
       get('replay').hidden = true;
-      action.disabled = false;
-      action.textContent = 'Ввести вопрос';
+      action.disabled = true;
       syncForward();
     }
     function typeQuestion() {
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
       chat.dataset.step = 'typing';
-      action.textContent = 'Отправить';
-      action.disabled = true;
       syncForward();
       let length = 0;
       function typeNext() {
@@ -421,7 +390,7 @@
         draft.textContent = question.slice(0, length);
         if (length < question.length) {
           const letter = question[length - 1];
-          chatTimer = setTimeout(typeNext, letter === '?' ? 190 : letter === ' ' ? 35 : 22);
+          chatTimer = setTimeout(typeNext, letter === '.' ? 150 : letter === ' ' ? 35 : 22);
         } else {
           chat.dataset.step = 'ready';
           action.disabled = false;
@@ -430,30 +399,47 @@
       }
       typeNext();
     }
-    function sendQuestion() {
-      chat.dataset.step = 'sending';
-      action.disabled = true;
-      syncForward();
-      // The speaker controls sending. The three timed transitions belong to this reply only.
-      chatTimer = setTimeout(() => {
-        get('composer').hidden = true;
-        get('thread').hidden = false;
-        chat.classList.add('in-thread');
-        get('work-status').textContent = 'Получаю выручку за шесть месяцев из Superset…';
-        chatTimer = setTimeout(() => {
-          chat.classList.add('comparing');
-          get('work-status').textContent = 'Сравниваю каждый месяц с предыдущим…';
-          chatTimer = setTimeout(() => {
-            chat.dataset.step = 'answer';
-            chat.classList.add('has-answer');
-            get('work-status').hidden = true;
-            get('reply').hidden = false;
-            get('replay').hidden = false;
-            syncForward();
-          }, 2200);
-        }, 1550);
-      }, 210);
+
+    function showReply() {
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const reply = get('reply');
+      chat.dataset.step = 'replying';
+      get('work-status').hidden = true;
+      reply.setAttribute('aria-busy', 'true');
+      reply.hidden = false;
+      // Preserve nonbreaking spaces in currency amounts when revealing the message.
+      const words = replyLines.map(line => line.match(/[^ ]+ */g));
+      let line = 0;
+      let word = 0;
+      function revealNext() {
+        replyParts[line].textContent += reduce ? replyLines[line] : words[line][word];
+        word++;
+        if (reduce || word === words[line].length) {
+          line++;
+          word = 0;
+        }
+        if (line < replyLines.length) {
+          chatTimer = setTimeout(revealNext, reduce ? 0 : word === 0 ? 240 : 70);
+        } else {
+          chat.dataset.step = 'answer';
+          reply.removeAttribute('aria-busy');
+          get('replay').hidden = false;
+          syncForward();
+        }
+      }
+      revealNext();
     }
+
+    function sendQuestion() {
+      chat.dataset.step = 'thinking';
+      action.disabled = true;
+      draft.textContent = '';
+      get('greeting').hidden = true;
+      get('thread').hidden = false;
+      syncForward();
+      chatTimer = setTimeout(showReply, 1700);
+    }
+
 
     function showPage() {
       activeSlide = Math.max(0, slides.findIndex(slide => slide.id === location.hash.slice(1)));
