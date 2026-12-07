@@ -47,7 +47,9 @@
     .navigation button:enabled:hover { background: #305a84; border-color: white; }
     .navigation button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
     .navigation button[hidden] { display: none; }
-    .deck:is([data-page="chat"],[data-page="summary"]) .navigation button { width: clamp(2.4cqw,34px,4.7cqw); height: clamp(2.4cqw,34px,4.7cqw); }
+    .deck:is([data-page="chat"],[data-page="summary"],[data-page="schedule"],[data-page="daily"]) .navigation button {
+      width: clamp(2.4cqw,34px,4.7cqw); height: clamp(2.4cqw,34px,4.7cqw);
+    }
     .chevron { width: 23%; aspect-ratio: 1; border: solid currentColor; border-width: 2px 2px 0 0; transform: translateX(-12%) rotate(45deg); }
     #back .chevron { transform: translateX(12%) rotate(-135deg); }
     .deck:not([data-page="cover"]) .navigation { color: #355575; }
@@ -184,6 +186,38 @@
     .summary-link { display: inline-block; margin-top: .75cqw; font-size: 1.52cqw; line-height: 1.4; }
     .summary-link, .report-source, .report-toolbar a { color: #0c607a; text-underline-offset: .2em; }
     .summary-link:hover, .report-source:hover, .report-toolbar a:hover { color: #063e65; }
+    .deck[data-page="schedule"] .thread { padding-top: 1.85cqw; gap: 1.55cqw; }
+    .schedule-card { margin-top: .9cqw; padding: 1.05cqw 1.25cqw; background: #f0f7f6;
+      border: 1px solid #b8d2cf; border-radius: .75cqw; }
+    .schedule-card h3 { margin: 0 0 .58cqw; font-size: 1.5cqw; letter-spacing: -.025em; }
+    .schedule-fields { display: flex; flex-wrap: wrap; gap: .55cqw 1.9cqw; margin: 0; }
+    .schedule-fields div { min-width: 0; }
+    .schedule-fields dt { color: #4a6571; font-size: .99cqw; }
+    .schedule-fields dd { margin: .15cqw 0 0; font-size: 1.19cqw; font-weight: 650; }
+    .schedule-confirm { margin-top: .85cqw; border: 0; border-radius: .42cqw; padding: .48cqw .85cqw;
+      background: #165957; color: white; font: 650 1.12cqw/1.35 "Segoe UI",sans-serif; cursor: pointer; }
+    .schedule-confirm:hover { background: #0c4343; }
+    .schedule-status { display: block; margin-top: .85cqw; color: #145956; font-size: 1.12cqw; font-weight: 650; }
+    .schedule-status:focus { outline: none; }
+    .daily-slide { padding: 3.8cqw 5.2cqw; }
+    .daily-slide header { margin-top: 2.1cqw; }
+    .daily-slide h2 { margin: .45cqw 0; font-size: 4.25cqw; line-height: 1.08; letter-spacing: -.05em; }
+    .daily-date { color: #375570; font-size: 1.36cqw; }
+    .daily-content { margin-top: 1.8cqw; border: 1px solid #c8d6dc; background: white; border-radius: 1.15cqw;
+      display: grid; grid-template-columns: minmax(0,.92fr) minmax(0,1.48fr); overflow: hidden; }
+    .daily-metrics { padding: 2cqw; background: #124957; color: white; }
+    .daily-metrics h3 { margin: 0; font-size: 1.55cqw; font-weight: 600; }
+    .daily-percent { display: block; margin: .32cqw 0 .9cqw; font-size: 5.9cqw; line-height: 1; letter-spacing: -.05em; }
+    .daily-metrics dl { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2cqw; margin: 0; }
+    .daily-metrics dt { color: #c9e2e4; font-size: 1.19cqw; }
+    .daily-metrics dd { margin: .15cqw 0 0; font-size: 1.38cqw; font-weight: 650; }
+    .daily-insights { display: grid; align-content: center; gap: 1.35cqw; padding: 2cqw 2.3cqw; }
+    .daily-insights section + section { padding-top: 1.35cqw; border-top: 1px solid #dce5e8; }
+    .daily-insights h3 { margin: 0 0 .3cqw; font-size: 1.86cqw; letter-spacing: -.025em; }
+    .daily-insights p { margin: 0; max-width: none; font-size: 1.58cqw; line-height: 1.42; }
+    @media (prefers-reduced-motion: no-preference) {
+      .schedule-card:not([hidden]), .daily-slide:not([hidden]) .daily-content { animation: chat-appear .36s ease-out; }
+    }
     .report-viewer[hidden] { display: none; }
     body:has(.deck[data-page="report"]) { display: block; background: #cbd4da; }
     :root:fullscreen:has(.deck[data-page="report"]) { overflow-y: auto; }
@@ -310,6 +344,16 @@
                   <p><strong id="answer-lead"></strong></p><p id="answer-detail"></p>
                 </div>
                 <a class="summary-link" id="report-link" href="#report" hidden>Открыть сводку за ноябрь</a>
+                <section class="schedule-card" id="schedule-card" aria-labelledby="schedule-title" hidden>
+                  <h3 id="schedule-title">Ежедневная сводка по продажам</h3>
+                  <dl class="schedule-fields">
+                    <div><dt>Когда</dt><dd>Рабочие дни, 09:00</dd></div>
+                    <div><dt>Данные</dt><dd>За предыдущий рабочий день</dd></div>
+                    <div><dt>Что прислать</dt><dd>План, факт, отклонения</dd></div>
+                  </dl>
+                  <button type="button" class="schedule-confirm" id="schedule-confirm">Подтвердить</button>
+                  <span class="schedule-status" id="schedule-status" role="status" tabindex="-1" hidden>Расписание подтверждено. Первая сводка 8 декабря в 09:00.</span>
+                </section>
               </div>
             </div>
           </div>
@@ -389,8 +433,36 @@
         </footer>
       </article>
     </section>
+    <section class="slide daily-slide" id="daily" aria-labelledby="daily-title" hidden>
+      <img class="brand" alt="Юкола-Инфо" width="523" height="166">
+      <header>
+        <div class="daily-date">8 декабря, 09:00</div>
+        <h2 id="daily-title">Утренняя сводка по продажам</h2>
+        <div class="daily-date">За понедельник, 7 декабря 2026 года</div>
+      </header>
+      <article class="daily-content" aria-labelledby="daily-title">
+        <section class="daily-metrics" aria-labelledby="daily-metric-title">
+          <h3 id="daily-metric-title">Выполнение плана</h3>
+          <strong class="daily-percent" id="daily-percent"></strong>
+          <dl>
+            <div><dt>План</dt><dd id="daily-plan"></dd></div>
+            <div><dt>Факт</dt><dd id="daily-actual"></dd></div>
+          </dl>
+        </section>
+        <div class="daily-insights">
+          <section aria-labelledby="daily-gap-title">
+            <h3 id="daily-gap-title">До плана не хватило <span id="daily-gap"></span> тыс. BYN</h3>
+            <p>Из них <strong id="daily-retail"></strong> пришлось на продажи торговым сетям.</p>
+          </section>
+          <section aria-labelledby="daily-action-title">
+            <h3 id="daily-action-title">Что сделать сегодня</h3>
+            <p>Согласуйте с менеджером по сетям, какие заказы можно отгрузить до конца недели, чтобы покрыть отставание канала.</p>
+          </section>
+        </div>
+      </article>
+    </section>
     <nav class="navigation" aria-label="Управление презентацией">
-      <span class="count" aria-live="polite">1 / 4</span>
+      <span class="count" aria-live="polite">1 / 6</span>
       <button id="back" type="button" aria-label="Предыдущий слайд" title="Предыдущий слайд" disabled><i class="chevron" aria-hidden="true"></i></button>
       <button id="forward" type="button" aria-label="Следующий слайд" title="Следующий слайд"><i class="chevron" aria-hidden="true"></i></button>
     <button class="fullscreen" id="fullscreen" type="button" aria-label="На весь экран" title="На весь экран" hidden>
@@ -468,10 +540,11 @@
     const cover = document.getElementById('cover');
     const mechanism = document.getElementById('mcp');
     const chat = document.getElementById('chat');
-    const pages = ['cover', 'mcp', 'chat', 'summary'];
+    const daily = document.getElementById('daily');
+    const pages = ['cover', 'mcp', 'chat', 'summary', 'schedule', 'daily'];
     const back = document.getElementById('back');
     const forward = document.getElementById('forward');
-    for (const slide of [mechanism, chat]) slide.querySelector('.brand').src = cover.querySelector('.brand').src;
+    for (const slide of [mechanism, chat, daily]) slide.querySelector('.brand').src = cover.querySelector('.brand').src;
     // The mini-dashboard and the scripted chat share illustrative monthly revenue, in thousands of BYN.
     const revenue = [
       { month: 'Янв', inMonth: 'январе', value: 430 },
@@ -591,6 +664,22 @@
         + ' BYN, а в ' + revenue[best].inMonth + ' достигла ' + fmt.format(revenue[best].value * 1000) + ' BYN.'
     ];
     const replyParts = [get('answer-lead'), get('answer-detail')];
+    const chatScenarios = {
+      chat: {greeting: 'Что хотите узнать о продажах?', question, reply: replyLines},
+      summary: {greeting: 'Какой отчёт подготовить?', question: summaryQuestion, reply: summaryReply},
+      schedule: {
+        greeting: 'Какую сводку присылать ежедневно?',
+        question: 'Присылай в 9:00 по рабочим дням сводку за предыдущий рабочий день. Покажи план, факт и где продажи сильнее всего отстают.',
+        reply: ['Подготовил расписание.', 'Подтвердите, чтобы получать сводку по рабочим дням.']
+      }
+    };
+
+    const dailySales = {plan: 45, actual: 38, gapInRetail: 6};
+    get('daily-percent').textContent = Math.round(dailySales.actual / dailySales.plan * 100) + '%';
+    get('daily-plan').textContent = dailySales.plan + ' тыс. BYN';
+    get('daily-actual').textContent = dailySales.actual + ' тыс. BYN';
+    get('daily-gap').textContent = dailySales.plan - dailySales.actual;
+    get('daily-retail').textContent = dailySales.gapInRetail + ' тыс. BYN';
 
     const draft = get('draft-text');
     const action = get('chat-action');
@@ -598,14 +687,25 @@
     let chatTimer;
     const viewer = get('report-viewer');
     const reportLink = get('report-link');
+    const scheduleCard = get('schedule-card');
+    const confirmButton = get('schedule-confirm');
+    const scheduleStatus = get('schedule-status');
+    const currentChat = () => chatScenarios[pages[activeSlide]] ?? chatScenarios.chat;
     const isSummary = () => pages[activeSlide] === 'summary';
+    const isSchedule = () => pages[activeSlide] === 'schedule';
+    let summaryOpened = false;
     function syncForward() {
       const step = chat.dataset.step;
-      const chatLabels = { empty: 'Ввести вопрос', ready: 'Отправить вопрос', answer: isSummary() ? 'Открыть отчёт' : 'Следующий слайд' };
+      const chatLabels = {
+        empty: 'Ввести запрос',
+        ready: 'Отправить запрос',
+        answer: isSummary() && !summaryOpened ? 'Открыть отчёт' : 'Следующий слайд',
+        confirmation: 'Подтвердить расписание'
+      };
       const label = chat.hidden ? 'Следующий слайд' : chatLabels[step] || 'Подождите ответа';
       forward.title = label;
       forward.setAttribute('aria-label',label);
-      forward.hidden = !viewer.hidden;
+      forward.hidden = activeSlide === pages.length - 1;
       forward.disabled = !chat.hidden && !chatLabels[step];
       back.title = viewer.hidden ? 'Предыдущий слайд' : 'К диалогу';
       back.setAttribute('aria-label', back.title);
@@ -614,8 +714,12 @@
       clearTimeout(chatTimer);
       chat.dataset.step = 'empty';
       reportLink.hidden = true;
-      get('greeting').textContent = isSummary() ? 'Какой отчёт подготовить?' : 'Что хотите узнать о продажах?';
-      get('question-bubble').textContent = isSummary() ? summaryQuestion : question;
+      scheduleCard.hidden = true;
+      confirmButton.hidden = false;
+      scheduleStatus.hidden = true;
+      const scenario = currentChat();
+      get('greeting').textContent = scenario.greeting;
+      get('question-bubble').textContent = scenario.question;
       draft.textContent = '';
       get('greeting').hidden = false;
       get('thread').hidden = true;
@@ -655,7 +759,7 @@
       reply.setAttribute('aria-busy', 'true');
       reply.hidden = false;
       // Preserve nonbreaking spaces in currency amounts when revealing the message.
-      const lines = isSummary() ? summaryReply : replyLines;
+      const lines = currentChat().reply;
       const words = lines.map(line => line.match(/[^ ]+ */g));
       let line = 0;
       let word = 0;
@@ -669,9 +773,10 @@
         if (line < lines.length) {
           chatTimer = setTimeout(revealNext, reduce ? 0 : word === 0 ? 240 : 70);
         } else {
-          chat.dataset.step = 'answer';
+          chat.dataset.step = isSchedule() ? 'confirmation' : 'answer';
           reply.removeAttribute('aria-busy');
           reportLink.hidden = !isSummary();
+          scheduleCard.hidden = !isSchedule();
           syncForward();
         }
       }
@@ -688,41 +793,58 @@
       chatTimer = setTimeout(showReply, 1700);
     }
 
-
+    function confirmSchedule(focus = true) {
+      chat.dataset.step = 'answer';
+      confirmButton.hidden = true;
+      scheduleStatus.hidden = false;
+      syncForward();
+      if (focus) scheduleStatus.focus({preventScroll:true});
+    }
+    function restoreReply() {
+      chat.dataset.step = 'answer';
+      get('greeting').hidden = true;
+      get('thread').hidden = false;
+      get('work-status').hidden = true;
+      get('reply').hidden = false;
+      replyParts.forEach((part, i) => { part.textContent = currentChat().reply[i]; });
+    }
     function showPage() {
       const reportOpen = location.hash === '#report';
       const returningToChat = !viewer.hidden && location.hash === '#summary';
+      const returningToSchedule = !daily.hidden && location.hash === '#schedule';
       activeSlide = reportOpen ? pages.indexOf('summary') : Math.max(0, pages.indexOf(location.hash.slice(1)));
       const page = pages[activeSlide];
       cover.hidden = page !== 'cover';
       mechanism.hidden = page !== 'mcp';
-      chat.hidden = reportOpen || (page !== 'chat' && !isSummary());
+      daily.hidden = page !== 'daily';
+      chat.hidden = reportOpen || !Object.hasOwn(chatScenarios, page);
       viewer.hidden = !reportOpen;
       deck.dataset.page = reportOpen ? 'report' : page;
       window.scrollTo(0, 0);
       back.disabled = activeSlide === 0;
       document.querySelector('.count').textContent = (activeSlide + 1) + ' / ' + pages.length;
+      summaryOpened = returningToChat;
       resetChat();
       if (returningToChat) {
-        chat.dataset.step = 'answer';
-        get('greeting').hidden = true;
-        get('thread').hidden = false;
-        get('work-status').hidden = true;
-        get('reply').hidden = false;
-        replyParts.forEach((part, i) => { part.textContent = summaryReply[i]; });
+        restoreReply();
         reportLink.hidden = false;
         syncForward();
         reportLink.focus({preventScroll:true});
       }
+      if (returningToSchedule) {
+        restoreReply();
+        scheduleCard.hidden = false;
+        confirmSchedule(false);
+      }
       if (reportOpen) get('report-title').focus({preventScroll:true});
     }
     function advance() {
-      if (!viewer.hidden) return;
       if (!chat.hidden) {
         if (chat.dataset.step === 'empty') return typeQuestion();
         if (chat.dataset.step === 'ready') return sendQuestion();
+        if (chat.dataset.step === 'confirmation') return confirmSchedule();
         if (chat.dataset.step !== 'answer') return;
-        if (isSummary()) return reportLink.click();
+        if (isSummary() && !summaryOpened) return reportLink.click();
       }
       if (activeSlide + 1 < pages.length) location.hash = pages[activeSlide + 1];
     }
@@ -732,6 +854,7 @@
     };
     forward.onclick = advance;
     action.onclick = advance;
+    confirmButton.onclick = () => confirmSchedule();
     deck.addEventListener('click', event => { if (!event.target.closest('nav, button, a, .report-viewer') && !window.getSelection()?.toString()) advance(); });
     document.addEventListener('keydown', event => {
       if (event.altKey || event.ctrlKey || event.metaKey) return;
@@ -742,7 +865,9 @@
           location.hash = 'summary';
         } else if (event.key === 'ArrowRight' && !event.repeat) {
           event.preventDefault();
-          window.scrollBy({top: window.innerHeight * .8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+          const atEnd = window.scrollY + window.innerHeight >= document.scrollingElement.scrollHeight - 2;
+          if (atEnd) advance();
+          else window.scrollBy({top: window.innerHeight * .8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
         }
         return;
       }
