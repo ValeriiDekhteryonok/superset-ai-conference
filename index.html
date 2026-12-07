@@ -181,8 +181,6 @@
     }
     @keyframes thinking { 0%, 75%, 100% { opacity: .4; } 35% { opacity: 1; transform: translateY(-.1cqw); } }
     @keyframes chat-appear { from { opacity: 0; transform: translateY(.35cqw); } to { opacity: 1; transform: none; } }
-    .conversation { position: relative; }
-    .chat-date { position: absolute; top: .6cqw; justify-self: center; color: #647481; font-size: .99cqw; }
     .summary-link { display: inline-block; margin-top: .75cqw; font-size: 1.52cqw; line-height: 1.4; }
     .summary-link, .report-source, .report-toolbar a { color: #0c607a; text-underline-offset: .2em; }
     .summary-link:hover, .report-source:hover, .report-toolbar a:hover { color: #063e65; }
@@ -240,8 +238,7 @@
       width: 1.9em; height: 1.9em; display: grid; place-items: center; border-radius: 50%; background: #e6f2ef; color: #195e59; font-weight: 650; }
     .report-actions h4 { margin: 0 0 .17em; font-size: 1.1em; color: #183f49; }
     .report-actions p { max-width: 76ch; }
-    .report-foot { display: flex; flex-wrap: wrap; gap: .75em; justify-content: space-between; align-items: center;
-      border-top: 1px solid #d5e0e5; padding: 1.15em 0 1.45em; color: #576c7b; font-size: .84em; }
+    .report-foot { border-top: 1px solid #d5e0e5; padding: 1.15em 0 1.45em; font-size: .84em; }
     @media (max-width: 760px) {
       .report-viewer { --gutter: 19px; --paper-width: 95%; }
       .report-section { grid-template-columns: 1fr; gap: 1em; }
@@ -302,7 +299,6 @@
           <h2 id="chat-title">ИИ-ассистент</h2>
         </header>
         <div class="conversation">
-          <time class="chat-date" id="chat-date" datetime="2026-07-01" hidden>1 июля 2026 года</time>
           <div class="greeting" id="greeting">Что хотите узнать о продажах?</div>
           <div class="thread" id="thread" hidden>
             <div class="question-bubble" id="question-bubble"></div>
@@ -313,7 +309,7 @@
                 <div class="reply" id="reply" aria-live="polite" aria-atomic="true" hidden>
                   <p><strong id="answer-lead"></strong></p><p id="answer-detail"></p>
                 </div>
-                <a class="summary-link" id="report-link" href="#report" hidden>Открыть сводку за июнь</a>
+                <a class="summary-link" id="report-link" href="#report" hidden>Открыть сводку за ноябрь</a>
               </div>
             </div>
           </div>
@@ -327,15 +323,15 @@
         </div>
       </div>
     </section>
-    <section class="report-viewer" id="report-viewer" aria-label="Сводка за июнь 2026 года" hidden>
+    <section class="report-viewer" id="report-viewer" aria-label="Сводка за ноябрь 2026 года" hidden>
       <div class="report-toolbar"><a id="close-report" href="#summary">← К диалогу</a></div>
       <article class="report-paper" aria-labelledby="report-title">
         <header class="report-header">
-          <div class="report-period">Выручка за июнь 2026 года</div>
+          <div class="report-period">Выручка за ноябрь 2026 года</div>
           <h2 id="report-title" tabindex="-1">Рост на <span id="report-growth"></span>. Почему не выполнили план?</h2>
-          <p class="lead">К маю прибавили <span id="growth-actual"></span> тыс. BYN. Чтобы выполнить июньский план, требовался прирост на <span id="growth-needed"></span> тыс. Торговые сети отстали от своей цели, а опт и онлайн покрыли лишь часть разницы.</p>
+          <p class="lead">К октябрю прибавили <span id="growth-actual"></span> тыс. BYN. Чтобы выполнить ноябрьский план, требовался прирост на <span id="growth-needed"></span> тыс. Торговые сети отстали от своей цели, а опт и онлайн покрыли лишь часть разницы.</p>
           <dl class="report-metrics">
-            <div><dt>План на июнь</dt><dd id="metric-plan"></dd></div>
+            <div><dt>План на ноябрь</dt><dd id="metric-plan"></dd></div>
             <div><dt>Фактическая выручка</dt><dd id="metric-actual"></dd></div>
             <div><dt>Выполнение плана</dt><dd id="metric-percent"></dd></div>
           </dl>
@@ -343,8 +339,8 @@
         <section class="report-section" aria-labelledby="period-heading">
           <div>
             <h3 id="period-heading">Когда сократилось отставание?</h3>
-            <p>7 июня выручка опережала план на 10 тыс. BYN. Через неделю она уже была ниже плана, а к 21 июня разрыв достиг 65 тыс. BYN.</p>
-            <p>С 22 по 30 июня продажи принесли 325 тыс. BYN при плане 270 тыс. За эти девять дней отставание сократилось на <strong>55 тыс. BYN</strong>.</p>
+            <p>7 ноября выручка опережала план на 10 тыс. BYN. Через неделю она уже была ниже плана, а к 21 ноября разрыв достиг 65 тыс. BYN.</p>
+            <p>С 22 по 30 ноября продажи принесли 325 тыс. BYN при плане 270 тыс. За эти девять дней отставание сократилось на <strong>55 тыс. BYN</strong>.</p>
           </div>
           <figure>
             <figcaption>Отклонение от плана с начала месяца, тыс. BYN</figcaption>
@@ -358,18 +354,18 @@
             <p>Опт превысил план на 20 тыс. BYN, онлайн добавил ещё 10 тыс. Именно поэтому в общем результате видна только четверть отставания сетей.</p>
           </div>
           <figure>
-            <figcaption>Вклад каналов в отклонение за июнь, тыс. BYN</figcaption>
+            <figcaption>Вклад каналов в отклонение за ноябрь, тыс. BYN</figcaption>
             <svg id="channel-chart" class="report-chart" viewBox="0 0 540 200" role="img" aria-labelledby="channel-title channel-desc"><title id="channel-title">Отклонения от плана по каналам</title><desc id="channel-desc"></desc></svg>
           </figure>
         </section>
         <section class="scenario" aria-labelledby="scenario-heading">
           <h3 id="scenario-heading">Сколько нужно продать сетям в следующем месяце?</h3>
-          <p>Возьмём для расчёта июльскую цель в <strong id="scenario-plan"></strong>, как в июне. Выручка, которую нужно получить от сетей, зависит от результата опта и онлайна.</p>
+          <p>Возьмём для расчёта декабрьскую цель в <strong id="scenario-plan"></strong>, как в ноябре. Выручка, которую нужно получить от сетей, зависит от результата опта и онлайна.</p>
           <div class="scenario-grid">
             <fieldset id="scenario-options">
               <legend>Продажи опта и онлайна</legend>
               <div class="scenario-options">
-                <label><input type="radio" name="channel-scenario" value="actual" checked><span>Как в июне</span></label>
+                <label><input type="radio" name="channel-scenario" value="actual" checked><span>Как в ноябре</span></label>
                 <label><input type="radio" name="channel-scenario" value="plan"><span>На уровне плана</span></label>
               </div>
             </fieldset>
@@ -380,15 +376,15 @@
           <p class="scenario-math" id="scenario-math"></p>
         </section>
         <section class="report-decision" aria-labelledby="actions-heading">
-          <h3 id="actions-heading">Что сделать в июле</h3>
+          <h3 id="actions-heading">Что сделать в декабре</h3>
           <ol class="report-actions">
             <li><h4>Согласовать дополнительные поставки сетям</h4>
-              <p>Если опт и онлайн принесут 440 тыс. BYN, согласуйте с сетями дополнительные поставки на 40 тыс. BYN к июньскому объёму продаж. Если оба канала подтвердят заказы на 470 тыс., достаточно добрать через сети 10 тыс. В прогноз включайте заказы с согласованной датой отгрузки.</p></li>
-            <li><h4>Сверить продажи с планом 14 июля</h4>
-              <p>К 14 июня отставание уже составляло 45 тыс. BYN, а за следующую неделю выросло ещё на 20 тыс. Если в июле к середине месяца факт снова окажется ниже плана, в тот же день определите с менеджерами, какими заказами и к каким датам можно закрыть разрыв.</p></li>
+              <p>Если опт и онлайн принесут 440 тыс. BYN, согласуйте с сетями дополнительные поставки на 40 тыс. BYN к ноябрьскому объёму продаж. Если оба канала подтвердят заказы на 470 тыс., достаточно добрать через сети 10 тыс. В прогноз включайте заказы с согласованной датой отгрузки.</p></li>
+            <li><h4>Сверить продажи с планом 14 декабря</h4>
+              <p>К 14 ноября отставание уже составляло 45 тыс. BYN, а за следующую неделю выросло ещё на 20 тыс. Если в декабре к середине месяца факт снова окажется ниже плана, в тот же день определите с менеджерами, какими заказами и к каким датам можно закрыть разрыв.</p></li>
           </ol>
         </section>
-        <footer class="report-foot"><span>Демонстрационные данные</span>
+        <footer class="report-foot">
           <a class="report-source" href="https://superset-mcp.jukola.local/superset/dashboard/plan_fact_analysis/" target="_blank" rel="noopener noreferrer">Открыть «План-Факт» в Superset</a>
         </footer>
       </article>
@@ -490,46 +486,46 @@
     const fmt = new Intl.NumberFormat('ru-RU');
     const question = 'Посмотри выручку за первое полугодие 2026 года. В каком месяце она выросла сильнее всего и на сколько?';
     const get = id => document.getElementById(id);
-    // Both June scenarios use the same closing revenue. Amounts below are in thousands of BYN.
+    // Sample figures for the November briefing, in thousands of BYN.
     const checkpoints = [
       { day: 7, plan: 210, actual: 220 },
       { day: 14, plan: 420, actual: 375 },
       { day: 21, plan: 630, actual: 565 },
-      { day: 30, plan: 900, actual: revenue[5].value }
+      { day: 30, plan: 900, actual: 890 }
     ];
     const channels = [
       { label: 'Сети', plan: 460, actual: 420 },
       { label: 'Опт', plan: 290, actual: 310 },
       { label: 'Онлайн', plan: 150, actual: 160 }
     ];
-    const june = checkpoints[checkpoints.length - 1];
-    const attainment = (100 * june.actual / june.plan).toLocaleString('ru-RU', { maximumFractionDigits: 1 }) + '%';
-    const mayRevenue = revenue[revenue.length - 2].value;
-    const growth = june.actual - mayRevenue;
-    const growthRate = (growth / mayRevenue).toLocaleString('ru-RU', {style: 'percent', maximumFractionDigits: 1});
-    const summaryQuestion = 'Подготовь сводку по выполнению плана выручки за прошлый месяц. Объясни, где возникло отклонение и что стоит сделать в июле.';
+    const november = checkpoints[checkpoints.length - 1];
+    const attainment = (100 * november.actual / november.plan).toLocaleString('ru-RU', { maximumFractionDigits: 1 }) + '%';
+    const octoberRevenue = 680;
+    const growth = november.actual - octoberRevenue;
+    const growthRate = (growth / octoberRevenue).toLocaleString('ru-RU', {style: 'percent', maximumFractionDigits: 1});
+    const summaryQuestion = 'Подготовь сводку по выполнению плана выручки за прошлый месяц. Объясни, где возникло отклонение и что стоит сделать в декабре.';
     const summaryReply = [
-      'В июне выполнили ' + attainment + ' плана. До цели не хватило ' + (june.plan - june.actual) + ' тыс. BYN.',
-      'Сети отстали от плана на 40 тыс. BYN. В сводке рассчитано, сколько нужно продать сетям в июле, если общий план останется прежним.'
+      'В ноябре выполнили ' + attainment + ' плана. До цели не хватило ' + (november.plan - november.actual) + ' тыс. BYN.',
+      'Сети отстали от плана на 40 тыс. BYN. В сводке рассчитано, сколько нужно продать сетям в декабре, если общий план останется прежним.'
     ];
     get('report-growth').textContent = growthRate;
     get('growth-actual').textContent = growth;
-    get('growth-needed').textContent = june.plan - mayRevenue;
-    get('metric-plan').textContent = june.plan + ' тыс. BYN';
-    get('metric-actual').textContent = june.actual + ' тыс. BYN';
+    get('growth-needed').textContent = november.plan - octoberRevenue;
+    get('metric-plan').textContent = november.plan + ' тыс. BYN';
+    get('metric-actual').textContent = november.actual + ' тыс. BYN';
     get('metric-percent').textContent = attainment;
-    get('scenario-plan').textContent = june.plan + ' тыс. BYN';
+    get('scenario-plan').textContent = november.plan + ' тыс. BYN';
 
     const scenarios = get('scenario-options');
     function showScenario() {
       const basis = scenarios.querySelector('input:checked').value;
       const retail = channels.find(channel => channel.label === 'Сети');
       const otherRevenue = channels.reduce((sum, channel) => channel === retail ? sum : sum + channel[basis], 0);
-      const target = june.plan - otherRevenue;
+      const target = november.plan - otherRevenue;
       const extra = target - retail.actual;
       get('network-target').textContent = fmt.format(target) + ' тыс. BYN';
-      get('network-gap').textContent = 'На ' + fmt.format(extra) + ' тыс. больше июньских продаж сетям (' + retail.actual + ' тыс. BYN).';
-      get('scenario-math').textContent = 'Из общей цели ' + june.plan + ' тыс. BYN опт и онлайн дают '
+      get('network-gap').textContent = 'На ' + fmt.format(extra) + ' тыс. больше ноябрьских продаж сетям (' + retail.actual + ' тыс. BYN).';
+      get('scenario-math').textContent = 'Из общей цели ' + november.plan + ' тыс. BYN опт и онлайн дают '
         + otherRevenue + ' тыс. Остальные ' + target + ' тыс. приходятся на сети.';
     }
     scenarios.addEventListener('change', showScenario);
@@ -557,14 +553,14 @@
         const posX = x(p.day), posY = y(deltas[i]);
         chartMark(svg, 'circle', {cx: posX, cy: posY, r: 5.3, fill: '#146d78', stroke: 'white', 'stroke-width': 2});
         chartMark(svg, 'text', {x: posX, y: posY + (deltas[i] === Math.min(...deltas) ? 24 : -12), 'text-anchor': 'middle', class: 'value'}, signed(deltas[i]));
-        chartMark(svg, 'text', {x: posX, y: 203, 'text-anchor': 'middle'}, p.day + ' июня');
+        chartMark(svg, 'text', {x: posX, y: 203, 'text-anchor': 'middle'}, p.day + ' ноября');
       });
-      get('trend-desc').textContent = checkpoints.map((p, i) => p.day + ' июня ' + signed(deltas[i]) + ' тыс. BYN').join('. ');
+      get('trend-desc').textContent = checkpoints.map((p, i) => p.day + ' ноября ' + signed(deltas[i]) + ' тыс. BYN').join('. ');
     }
 
     function drawChannels() {
       const svg = get('channel-chart');
-      const rows = [...channels, {label: 'Итого', ...june}];
+      const rows = [...channels, {label: 'Итого', ...november}];
       const zero = 350, scale = 4.65;
       chartMark(svg, 'line', {x1: zero, x2: zero, y1: 10, y2: 175, stroke: '#8298a1'});
       chartMark(svg, 'line', {x1: 5, x2: 524, y1: 129, y2: 129, stroke: '#dce4e8'});
@@ -619,7 +615,6 @@
       chat.dataset.step = 'empty';
       reportLink.hidden = true;
       get('greeting').textContent = isSummary() ? 'Какой отчёт подготовить?' : 'Что хотите узнать о продажах?';
-      get('chat-date').hidden = !isSummary();
       get('question-bubble').textContent = isSummary() ? summaryQuestion : question;
       draft.textContent = '';
       get('greeting').hidden = false;
