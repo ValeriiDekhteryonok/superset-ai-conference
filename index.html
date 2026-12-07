@@ -47,7 +47,7 @@
     .navigation button:enabled:hover { background: #305a84; border-color: white; }
     .navigation button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
     .navigation button[hidden] { display: none; }
-    .deck[data-page="chat"] .navigation button { width: clamp(2.4cqw,34px,4.7cqw); height: clamp(2.4cqw,34px,4.7cqw); }
+    .deck:is([data-page="chat"],[data-page="summary"]) .navigation button { width: clamp(2.4cqw,34px,4.7cqw); height: clamp(2.4cqw,34px,4.7cqw); }
     .chevron { width: 23%; aspect-ratio: 1; border: solid currentColor; border-width: 2px 2px 0 0; transform: translateX(-12%) rotate(45deg); }
     #back .chevron { transform: translateX(12%) rotate(-135deg); }
     .deck:not([data-page="cover"]) .navigation { color: #355575; }
@@ -169,6 +169,48 @@
     }
     @keyframes thinking { 0%, 75%, 100% { opacity: .4; } 35% { opacity: 1; transform: translateY(-.1cqw); } }
     @keyframes chat-appear { from { opacity: 0; transform: translateY(.35cqw); } to { opacity: 1; transform: none; } }
+    .conversation { position: relative; }
+    .chat-date { position: absolute; top: .6cqw; justify-self: center; color: #647481; font-size: .99cqw; }
+    .attachment { margin-top: .9cqw; padding: .8cqw 1.05cqw; display: inline-flex; gap: .9cqw; align-items: center;
+      border: 1px solid #beced8; border-radius: .8cqw; background: white; color: #17364b; text-align: left; font-family: inherit; cursor: pointer; }
+    .attachment:hover { border-color: #527b92; background: #f4f9fa; }
+    .attachment .file-icon { border-radius: .3cqw; padding: .75cqw .38cqw; background: #fae9e6; color: #973d35; font-size: .95cqw; font-weight: 700; }
+    .attachment strong, .attachment small { display: block; }
+    .attachment strong { font-size: 1.42cqw; font-weight: 600; }
+    .attachment small { margin-top: .15cqw; color: #476475; font-size: 1.05cqw; }
+    .report-viewer[hidden] { display: none; }
+    .report-viewer { position: absolute; inset: .9cqw 4cqw auto; }
+    .report-toolbar { height: 3.65cqw; display: flex; align-items: center; justify-content: space-between; }
+    .report-toolbar button, .report-toolbar a { color: #294d67; font: 600 1.18cqw/1.3 "Segoe UI",sans-serif;
+      cursor: pointer; border: 0; background: none; padding: .4cqw 0; text-decoration: none; }
+    .report-toolbar :is(a,button):hover, .report-source:hover { text-decoration: underline; }
+    .report-paper { container-type: inline-size; width: 100%; aspect-ratio: 2.12; color: #152f42; background: white;
+      box-shadow: 0 0 0 1px #d4dfe5, 0 .4cqw 1.6cqw #1d38550b; }
+    .report-inner { padding: 2.15cqw 3.15cqw 1.4cqw; }
+    .report-period { color: #356370; font-size: 1.25cqw; font-weight: 650; }
+    .report-paper h2 { margin: .2cqw 0 .28cqw; font-size: 3.25cqw; line-height: 1.16; letter-spacing: -.042em; }
+    .report-paper p { margin: 0; max-width: none; color: #375469; font-size: 1.53cqw; line-height: 1.38; }
+    .report-charts { display: grid; grid-template-columns: 1.07fr 1fr; gap: 3.2cqw; margin: 1.8cqw 0 1.3cqw; }
+    .report-charts figure { margin: 0; min-width: 0; }
+    .report-charts h3 { margin: 0; font-size: 1.68cqw; line-height: 1.2; }
+    .report-charts figcaption { margin-top: .3cqw; color: #4b6577; font-size: 1.16cqw; }
+    .report-charts svg { display: block; width: 100%; height: 15.1cqw; margin-top: .5cqw; overflow: visible; }
+    .report-charts svg text { fill: #405c6b; font: 14px "Segoe UI",sans-serif; }
+    .report-charts .chart-value { font-weight: 700; fill: #233f4d; }
+    .report-charts .chart-note { margin: .55cqw 0 0; font-size: 1.28cqw; color: #233f4d; }
+    .report-decision { border-left: .3cqw solid #177e81; padding: .25cqw 0 .3cqw 1.25cqw; }
+    .report-decision h3 { margin: 0 0 .15cqw; font-size: 1.55cqw; }
+    .report-foot { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #d6e0e6;
+      margin-top: 1.2cqw; padding-top: .68cqw; font-size: 1.13cqw; color: #576c7b; }
+    .report-source { color: #146275; text-underline-offset: .15em; }
+    @page summary-report { size: 318mm 150mm; margin: 0; }
+    @media print {
+      body:has(.deck[data-page="summary"]) { page: summary-report; display: block; margin: 0; width: 318mm; min-height: 0; background: white; }
+      .deck[data-page="summary"] { position: relative; width: 318mm; height: 149.8mm; aspect-ratio: auto; overflow: hidden; background: white; }
+      .deck[data-page="summary"] > :is(.slide, nav), .report-toolbar { display: none !important; }
+      .deck[data-page="summary"] .report-viewer { position: absolute; inset: 0; display: block; }
+      .report-paper { box-shadow: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    }
   </style>
 </head>
 <body>
@@ -215,6 +257,7 @@
           <h2 id="chat-title">ИИ-ассистент</h2>
         </header>
         <div class="conversation">
+          <time class="chat-date" id="chat-date" datetime="2026-07-01" hidden>1 июля 2026 года</time>
           <div class="greeting" id="greeting">Что хотите узнать о продажах?</div>
           <div class="thread" id="thread" hidden>
             <div class="question-bubble" id="question-bubble"></div>
@@ -225,6 +268,10 @@
                 <div class="reply" id="reply" aria-live="polite" aria-atomic="true" hidden>
                   <p><strong id="answer-lead"></strong></p><p id="answer-detail"></p>
                 </div>
+                <button type="button" class="attachment" id="report-attachment" hidden>
+                  <span class="file-icon" aria-hidden="true">PDF</span>
+                  <span><strong>Выполнение плана за июнь 2026.pdf</strong><small>Открыть отчёт</small></span>
+                </button>
               </div>
             </div>
           </div>
@@ -235,8 +282,42 @@
         </div>
       </div>
     </section>
+    <section class="report-viewer" id="report-viewer" aria-label="Просмотр вложения" hidden>
+      <div class="report-toolbar">
+        <button type="button" id="close-report">← К диалогу</button>
+        <a href="reports/plan-june-2026.pdf" download="Выполнение плана за июнь 2026.pdf">Скачать PDF</a>
+      </div>
+      <article class="report-paper" aria-labelledby="report-title">
+        <div class="report-inner">
+          <div class="report-period">Сводка за июнь 2026 года</div>
+          <h2 id="report-title">План по выручке выполнен на <span id="report-percent"></span></h2>
+          <p id="report-totals"></p>
+          <div class="report-charts">
+            <figure>
+              <h3>Как шли к плану</h3>
+              <figcaption>Выручка с начала месяца, тыс. BYN</figcaption>
+              <svg id="trend-chart" viewBox="0 0 460 156" role="img" aria-labelledby="trend-desc"><title id="trend-desc">План и факт по неделям июня</title></svg>
+              <p class="chart-note">К 21 июня отставание достигло 65 тыс. BYN.</p>
+            </figure>
+            <figure>
+              <h3>Где возникло отклонение</h3>
+              <figcaption>Факт минус план по каналам, тыс. BYN</figcaption>
+              <svg id="channel-chart" viewBox="0 0 430 156" role="img" aria-labelledby="channel-desc"><title id="channel-desc">Отклонения от плана по каналам</title></svg>
+              <p class="chart-note">Опт и онлайн компенсировали 30 тыс. BYN из 40 тыс. отставания сетей.</p>
+            </figure>
+          </div>
+          <div class="report-decision">
+            <h3>Что проверить на планёрке</h3>
+            <p>В «План-Факте» откройте продажи сетям. Найдите клиентов с наибольшим отставанием и проверьте, по каким товарам оно возникло.</p>
+          </div>
+          <footer class="report-foot"><span>Демонстрационные данные</span>
+            <a class="report-source" href="https://superset-mcp.jukola.local/superset/dashboard/plan_fact_analysis/" target="_blank" rel="noopener noreferrer">Открыть «План-Факт» в Superset</a>
+          </footer>
+        </div>
+      </article>
+    </section>
     <nav class="navigation" aria-label="Управление презентацией">
-      <span class="count" aria-live="polite">1 / 3</span>
+      <span class="count" aria-live="polite">1 / 4</span>
       <button id="back" type="button" aria-label="Предыдущий слайд" title="Предыдущий слайд" disabled><i class="chevron" aria-hidden="true"></i></button>
       <button id="forward" type="button" aria-label="Следующий слайд" title="Следующий слайд"><i class="chevron" aria-hidden="true"></i></button>
     <button class="fullscreen" id="fullscreen" type="button" aria-label="На весь экран" title="На весь экран" hidden>
@@ -314,7 +395,7 @@
     const cover = document.getElementById('cover');
     const mechanism = document.getElementById('mcp');
     const chat = document.getElementById('chat');
-    const slides = [cover, mechanism, chat];
+    const pages = ['cover', 'mcp', 'chat', 'summary'];
     const back = document.getElementById('back');
     const forward = document.getElementById('forward');
     for (const slide of [mechanism, chat]) slide.querySelector('.brand').src = cover.querySelector('.brand').src;
@@ -332,6 +413,70 @@
     const fmt = new Intl.NumberFormat('ru-RU');
     const question = 'Посмотри выручку за первое полугодие 2026 года. В каком месяце она выросла сильнее всего и на сколько?';
     const get = id => document.getElementById(id);
+    // Both June scenarios use the same closing revenue. Amounts below are in thousands of BYN.
+    const checkpoints = [
+      { day: 7, plan: 210, actual: 220 },
+      { day: 14, plan: 420, actual: 375 },
+      { day: 21, plan: 630, actual: 565 },
+      { day: 30, plan: 900, actual: revenue[5].value }
+    ];
+    const channels = [
+      { label: 'Сети', plan: 460, actual: 420 },
+      { label: 'Опт', plan: 290, actual: 310 },
+      { label: 'Онлайн', plan: 150, actual: 160 }
+    ];
+    const june = checkpoints[checkpoints.length - 1];
+    const attainment = (100 * june.actual / june.plan).toLocaleString('ru-RU', { maximumFractionDigits: 1 }) + '%';
+    const summaryQuestion = 'Подготовь к планёрке сводку по выполнению плана выручки за прошлый месяц. Покажи, где возникло отклонение и что проверить. Собери всё на одной странице.';
+    const summaryReply = [
+      'В июне выполнили ' + attainment + ' плана. Больше всего отстали продажи сетям.',
+      'В отчёте собраны итоги месяца, два графика и вопрос для планёрки.'
+    ];
+    get('report-percent').textContent = attainment;
+    get('report-totals').textContent = 'Выручка составила ' + june.actual + ' тыс. BYN при плане ' + june.plan
+      + ' тыс. BYN. До плана не хватило ' + (june.plan - june.actual) + ' тыс. BYN.';
+
+    function addMark(chart, tag, attributes, label) {
+      const element = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
+      if (label !== undefined) element.textContent = label;
+      chart.append(element);
+      return element;
+    }
+
+    function drawReportCharts() {
+      const trend = get('trend-chart');
+      const x = day => 45 + (day - 7) * 389 / 23;
+      const y = value => 129 - value * 100 / 900;
+      for (const value of [0, 300, 600, 900]) {
+        addMark(trend, 'line', { x1: 41, x2: 440, y1: y(value), y2: y(value), stroke: '#dce4e8' });
+        addMark(trend, 'text', { x: 32, y: y(value) + 4, 'text-anchor': 'end' }, value);
+      }
+      for (const week of checkpoints) {
+        addMark(trend, 'text', { x: x(week.day), y: 151, 'text-anchor': 'middle' }, week.day + ' июн');
+      }
+      for (const [key, label, color, start] of [['plan', 'План', '#657e93', 44], ['actual', 'Факт', '#087e7e', 137]]) {
+        const stroke = { stroke: color, 'stroke-width': 3 };
+        if (key === 'plan') stroke['stroke-dasharray'] = '6 4';
+        addMark(trend, 'line', { x1: start, x2: start + 24, y1: 10, y2: 10, ...stroke });
+        addMark(trend, 'text', { x: start + 30, y: 15 }, label);
+        addMark(trend, 'polyline', { points: checkpoints.map(p => x(p.day) + ',' + y(p[key])).join(' '), fill: 'none', ...stroke });
+        if (key === 'actual') for (const p of checkpoints) addMark(trend, 'circle', { cx: x(p.day), cy: y(p[key]), r: 3.2, fill: color });
+      }
+      addMark(trend, 'desc', {}, checkpoints.map(p => p.day + ' июня: план ' + p.plan + ', факт ' + p.actual).join('. '));
+      const bars = get('channel-chart');
+      const zero = 270, scale = 3.5;
+      addMark(bars, 'line', { x1: zero, x2: zero, y1: 12, y2: 131, stroke: '#aebfc8' });
+      addMark(bars, 'text', { x: zero, y: 151, 'text-anchor': 'middle' }, '0');
+      channels.forEach((channel, i) => {
+        const delta = channel.actual - channel.plan;
+        const end = zero + delta * scale, top = 19 + i * 40;
+        addMark(bars, 'text', { x: 1, y: top + 16 }, channel.label);
+        addMark(bars, 'rect', { x: Math.min(zero, end), y: top, width: Math.abs(end - zero), height: 23, rx: 3, fill: delta < 0 ? '#b54e4b' : '#177e81' });
+        addMark(bars, 'text', { x: end + (delta < 0 ? -7 : 7), y: top + 17, 'text-anchor': delta < 0 ? 'end' : 'start', class: 'chart-value' }, (delta > 0 ? '+' : '') + delta);
+      });
+    }
+    drawReportCharts();
     for (const month of revenue) {
       const bar = document.createElement('i');
       bar.style.setProperty('--value', (month.value / 10) + '%');
@@ -340,7 +485,6 @@
       label.textContent = month.month;
       mechanism.querySelector('.months').append(label);
     }
-    get('question-bubble').textContent = question;
     const replyLines = [
       'Самый большой прирост был в ' + revenue[best].inMonth + '. Выручка выросла на ' + fmt.format(deltas[best - 1] * 1000) + ' BYN.',
       'В ' + revenue[best - 1].inMonth + ' выручка составила ' + fmt.format(revenue[best - 1].value * 1000)
@@ -352,18 +496,27 @@
     const action = get('chat-action');
     let activeSlide = 0;
     let chatTimer;
+    const viewer = get('report-viewer');
+    const attachment = get('report-attachment');
+    const isSummary = () => pages[activeSlide] === 'summary';
     function syncForward() {
-      const onChat = slides[activeSlide] === chat;
-      const ready = chat.dataset.step === 'ready';
-      const label = onChat ? (ready ? 'Отправить вопрос' : 'Ввести вопрос') : 'Следующий слайд';
+      const step = chat.dataset.step;
+      const chatLabels = { empty: 'Ввести вопрос', ready: 'Отправить вопрос', answer: isSummary() ? 'Открыть отчёт' : 'Следующий слайд' };
+      const label = chat.hidden ? 'Следующий слайд' : chatLabels[step] || 'Подождите ответа';
       forward.title = label;
       forward.setAttribute('aria-label',label);
-      forward.hidden = onChat && chat.dataset.step === 'answer';
-      forward.disabled = onChat && !(ready || chat.dataset.step === 'empty');
+      forward.hidden = !viewer.hidden;
+      forward.disabled = !chat.hidden && !chatLabels[step];
+      back.title = viewer.hidden ? 'Предыдущий слайд' : 'К диалогу';
+      back.setAttribute('aria-label', back.title);
     }
     function resetChat() {
       clearTimeout(chatTimer);
       chat.dataset.step = 'empty';
+      attachment.hidden = true;
+      get('greeting').textContent = isSummary() ? 'Какой отчёт подготовить?' : 'Что хотите узнать о продажах?';
+      get('chat-date').hidden = !isSummary();
+      get('question-bubble').textContent = isSummary() ? summaryQuestion : question;
       draft.textContent = '';
       get('greeting').hidden = false;
       get('thread').hidden = true;
@@ -376,14 +529,15 @@
     }
     function typeQuestion() {
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const prompt = get('question-bubble').textContent;
       chat.dataset.step = 'typing';
       syncForward();
       let length = 0;
       function typeNext() {
-        length = reduce ? question.length : length + 1;
-        draft.textContent = question.slice(0, length);
-        if (length < question.length) {
-          const letter = question[length - 1];
+        length = reduce ? prompt.length : length + 1;
+        draft.textContent = prompt.slice(0, length);
+        if (length < prompt.length) {
+          const letter = prompt[length - 1];
           chatTimer = setTimeout(typeNext, letter === '.' ? 150 : letter === ' ' ? 35 : 22);
         } else {
           chat.dataset.step = 'ready';
@@ -402,21 +556,23 @@
       reply.setAttribute('aria-busy', 'true');
       reply.hidden = false;
       // Preserve nonbreaking spaces in currency amounts when revealing the message.
-      const words = replyLines.map(line => line.match(/[^ ]+ */g));
+      const lines = isSummary() ? summaryReply : replyLines;
+      const words = lines.map(line => line.match(/[^ ]+ */g));
       let line = 0;
       let word = 0;
       function revealNext() {
-        replyParts[line].textContent += reduce ? replyLines[line] : words[line][word];
+        replyParts[line].textContent += reduce ? lines[line] : words[line][word];
         word++;
         if (reduce || word === words[line].length) {
           line++;
           word = 0;
         }
-        if (line < replyLines.length) {
+        if (line < lines.length) {
           chatTimer = setTimeout(revealNext, reduce ? 0 : word === 0 ? 240 : 70);
         } else {
           chat.dataset.step = 'answer';
           reply.removeAttribute('aria-busy');
+          attachment.hidden = !isSummary();
           syncForward();
         }
       }
@@ -435,30 +591,53 @@
 
 
     function showPage() {
-      activeSlide = Math.max(0, slides.findIndex(slide => slide.id === location.hash.slice(1)));
-      slides.forEach((slide, i) => { slide.hidden = i !== activeSlide; });
-      deck.dataset.page = slides[activeSlide].id;
+      activeSlide = Math.max(0, pages.indexOf(location.hash.slice(1)));
+      const page = pages[activeSlide];
+      cover.hidden = page !== 'cover';
+      mechanism.hidden = page !== 'mcp';
+      chat.hidden = page !== 'chat' && !isSummary();
+      viewer.hidden = true;
+      deck.dataset.page = page;
       back.disabled = activeSlide === 0;
-      document.querySelector('.count').textContent = (activeSlide + 1) + ' / ' + slides.length;
+      document.querySelector('.count').textContent = (activeSlide + 1) + ' / ' + pages.length;
       resetChat();
     }
-    function advance() {
-      if (activeSlide < slides.length - 1) location.hash = slides[activeSlide + 1].id;
-      else if (chat.dataset.step === 'empty') typeQuestion();
-      else if (chat.dataset.step === 'ready') sendQuestion();
+    function setReportOpen(open) {
+      viewer.hidden = !open;
+      chat.hidden = open;
+      syncForward();
+      (open ? get('close-report') : attachment).focus({preventScroll:true});
     }
-    back.onclick = () => { if (activeSlide > 0) location.hash = slides[activeSlide - 1].id; };
+    function advance() {
+      if (!viewer.hidden) return;
+      if (!chat.hidden) {
+        if (chat.dataset.step === 'empty') return typeQuestion();
+        if (chat.dataset.step === 'ready') return sendQuestion();
+        if (chat.dataset.step !== 'answer') return;
+        if (isSummary()) return setReportOpen(true);
+      }
+      if (activeSlide + 1 < pages.length) location.hash = pages[activeSlide + 1];
+    }
+    back.onclick = () => {
+      if (!viewer.hidden) setReportOpen(false);
+      else if (activeSlide > 0) location.hash = pages[activeSlide - 1];
+    };
+    attachment.onclick = () => setReportOpen(true);
+    get('close-report').onclick = () => setReportOpen(false);
     forward.onclick = advance;
     action.onclick = advance;
-    deck.addEventListener('click', event => { if (!event.target.closest('nav, button') && !window.getSelection()?.toString()) advance(); });
+    deck.addEventListener('click', event => { if (!event.target.closest('nav, button, a, .report-viewer') && !window.getSelection()?.toString()) advance(); });
     document.addEventListener('keydown', event => {
       if (event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
-      if (['ArrowLeft','PageUp','Home'].includes(event.key)) {
+      if (event.key === 'Escape' && !viewer.hidden) {
+        event.preventDefault();
+        setReportOpen(false);
+      } else if (['ArrowLeft','PageUp','Home'].includes(event.key)) {
         event.preventDefault();
         if (event.key === 'Home') location.hash = 'cover';
         else back.click();
       } else if (['ArrowRight','PageDown',' ','Enter'].includes(event.key)) {
-        if ([' ','Enter'].includes(event.key) && event.target.closest('button')) return;
+        if ([' ','Enter'].includes(event.key) && event.target.closest('button,a')) return;
         event.preventDefault();
         advance();
       }
