@@ -186,19 +186,41 @@
     .summary-link { display: inline-block; margin-top: .75cqw; font-size: 1.52cqw; line-height: 1.4; }
     .summary-link, .report-source, .report-toolbar a { color: #0c607a; text-underline-offset: .2em; }
     .summary-link:hover, .report-source:hover, .report-toolbar a:hover { color: #063e65; }
-    .deck[data-page="schedule"] .thread { padding-top: 1.85cqw; gap: 1.55cqw; }
-    .schedule-card { margin-top: .9cqw; padding: 1.05cqw 1.25cqw; background: #f0f7f6;
-      border: 1px solid #b8d2cf; border-radius: .75cqw; }
-    .schedule-card h3 { margin: 0 0 .58cqw; font-size: 1.5cqw; letter-spacing: -.025em; }
-    .schedule-fields { display: flex; flex-wrap: wrap; gap: .55cqw 1.9cqw; margin: 0; }
-    .schedule-fields div { min-width: 0; }
-    .schedule-fields dt { color: #4a6571; font-size: .99cqw; }
-    .schedule-fields dd { margin: .15cqw 0 0; font-size: 1.19cqw; font-weight: 650; }
-    .schedule-confirm { margin-top: .85cqw; border: 0; border-radius: .42cqw; padding: .48cqw .85cqw;
-      background: #165957; color: white; font: 650 1.12cqw/1.35 "Segoe UI",sans-serif; cursor: pointer; }
-    .schedule-confirm:hover { background: #0c4343; }
-    .schedule-status { display: block; margin-top: .85cqw; color: #145956; font-size: 1.12cqw; font-weight: 650; }
-    .schedule-status:focus { outline: none; }
+    .schedule-slide { padding: 3.8cqw 5.2cqw; }
+    .schedule-slide h2 { margin: 1.75cqw 0 1.35cqw; font-size: 4.25cqw; line-height: 1.1; letter-spacing: -.052em; }
+    .schedule-form { border: 1px solid #cad7df; background: white; border-radius: 1.15cqw; overflow: hidden; }
+    .schedule-settings { display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); gap: 2.45cqw; padding: 1.85cqw 2.15cqw 2cqw; }
+    .schedule-settings h3 { font-size: 1.9cqw; margin: 0 0 1cqw; letter-spacing: -.027em; }
+    .schedule-settings label, .schedule-days legend { font-size: 1.33cqw; font-weight: 650; }
+    .schedule-settings textarea, .schedule-settings input[type="time"] { display: block; width: 100%; margin-top: .45cqw;
+      border: 1px solid #aebfc9; border-radius: .45cqw; padding: .68cqw .85cqw; color: #172f43; background: #fff;
+      font: 1.32cqw/1.42 "Segoe UI",sans-serif; }
+    .schedule-settings textarea { height: 11.6cqw; resize: none; }
+    .schedule-source { margin-top: .85cqw; font-size: 1.2cqw; color: #415e70; }
+    .schedule-timing { padding-left: 2.2cqw; border-left: 1px solid #dae4e9; }
+    .schedule-days { min-width: 0; margin: 0 0 1.05cqw; padding: 0; border: 0; }
+    .schedule-days legend { padding: 0; }
+    .schedule-week { margin-top: .52cqw; display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: .32cqw; }
+    .schedule-week label { position: relative; cursor: pointer; min-width: 0; }
+    .schedule-week input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .schedule-week span { display: grid; place-items: center; min-height: 2.45cqw; border: 1px solid #bdcdd5; border-radius: .43cqw;
+      font-size: 1.15cqw; background: white; color: #48606e; }
+    .schedule-week input:checked + span { background: #e6f4f1; border-color: #69a59a; color: #124e49; }
+    .schedule-week input:focus-visible + span { outline: 2px solid #215780; outline-offset: 2px; }
+    .schedule-clock { display: grid; grid-template-columns: 1fr 1fr; gap: .8cqw; }
+    .schedule-clock strong { font-size: 1.33cqw; }
+    .schedule-zone { display: block; margin-top: .6cqw; font-size: 1.23cqw; font-weight: 400; color: #415e70; }
+    .schedule-next { margin: 1.05cqw 0 0; max-width: none; font-size: 1.23cqw; }
+    .schedule-footer { display: flex; align-items: center; justify-content: space-between; gap: 1cqw; padding: .9cqw 2.15cqw; min-height: 4.8cqw;
+      border-top: 1px solid #dce5eb; background: #f6f9fa; }
+    .schedule-footer output { color: #145956; font-size: 1.21cqw; font-weight: 600; }
+    .schedule-footer [hidden] { display: none; }
+    .schedule-save { margin-left: auto; border: 0; border-radius: .48cqw; padding: .65cqw 1.18cqw; cursor: pointer;
+      background: #165957; color: white; font: 650 1.23cqw/1.35 "Segoe UI",sans-serif; }
+    .schedule-save:hover { background: #0c4343; }
+    .schedule-save:disabled { background: #e4eaed; color: #647987; cursor: default; }
+    .schedule-preview-link { margin-left: auto; color: #0c607a; font-size: 1.23cqw; font-weight: 650; text-underline-offset: .2em; }
+    .schedule-preview-link:focus-visible { outline: 2px solid #477790; outline-offset: 4px; border-radius: 2px; }
     .daily-slide { padding: 3.8cqw 5.2cqw; }
     .daily-slide header { margin-top: 2.1cqw; }
     .daily-slide h2 { margin: .45cqw 0; font-size: 4.25cqw; line-height: 1.08; letter-spacing: -.05em; }
@@ -216,7 +238,7 @@
     .daily-insights h3 { margin: 0 0 .3cqw; font-size: 1.86cqw; letter-spacing: -.025em; }
     .daily-insights p { margin: 0; max-width: none; font-size: 1.58cqw; line-height: 1.42; }
     @media (prefers-reduced-motion: no-preference) {
-      .schedule-card:not([hidden]), .daily-slide:not([hidden]) .daily-content { animation: chat-appear .36s ease-out; }
+      .schedule-slide:not([hidden]) .schedule-form, .daily-slide:not([hidden]) .daily-content { animation: chat-appear .36s ease-out; }
     }
     .report-viewer[hidden] { display: none; }
     body:has(.deck[data-page="report"]) { display: block; background: #cbd4da; }
@@ -344,16 +366,6 @@
                   <p><strong id="answer-lead"></strong></p><p id="answer-detail"></p>
                 </div>
                 <a class="summary-link" id="report-link" href="#report" hidden>Открыть сводку за ноябрь</a>
-                <section class="schedule-card" id="schedule-card" aria-labelledby="schedule-title" hidden>
-                  <h3 id="schedule-title">Ежедневная сводка по продажам</h3>
-                  <dl class="schedule-fields">
-                    <div><dt>Когда</dt><dd>Рабочие дни, 09:00</dd></div>
-                    <div><dt>Данные</dt><dd>За предыдущий рабочий день</dd></div>
-                    <div><dt>Что прислать</dt><dd>План, факт, отклонения</dd></div>
-                  </dl>
-                  <button type="button" class="schedule-confirm" id="schedule-confirm">Подтвердить</button>
-                  <span class="schedule-status" id="schedule-status" role="status" tabindex="-1" hidden>Расписание подтверждено. Первая сводка 8 декабря в 09:00.</span>
-                </section>
               </div>
             </div>
           </div>
@@ -433,12 +445,51 @@
         </footer>
       </article>
     </section>
+    <section class="slide schedule-slide" id="schedule" aria-labelledby="schedule-title" hidden>
+      <img class="brand" alt="Юкола-Инфо" width="523" height="166">
+      <h2 id="schedule-title">Настроить сводку по продажам</h2>
+      <form class="schedule-form" id="schedule-form">
+        <div class="schedule-settings">
+          <section aria-labelledby="schedule-prompt-title">
+            <h3 id="schedule-prompt-title">Что подготовить</h3>
+            <label for="schedule-prompt">Промпт</label>
+            <textarea id="schedule-prompt" required>Подготовь сводку по выручке за предыдущий рабочий день. Сравни план и факт. Покажи, на какое направление пришлось самое большое отставание, и предложи одно действие на сегодня.</textarea>
+            <div class="schedule-source">Данные из «План-Факта» в Apache Superset</div>
+          </section>
+          <section class="schedule-timing" aria-labelledby="schedule-timing-title">
+            <h3 id="schedule-timing-title">Когда запускать</h3>
+            <fieldset class="schedule-days">
+              <legend>Дни недели</legend>
+              <div class="schedule-week">
+                <label><input type="checkbox" name="weekday" value="1" aria-label="Понедельник" checked><span aria-hidden="true">Пн</span></label>
+                <label><input type="checkbox" name="weekday" value="2" aria-label="Вторник" checked><span aria-hidden="true">Вт</span></label>
+                <label><input type="checkbox" name="weekday" value="3" aria-label="Среда" checked><span aria-hidden="true">Ср</span></label>
+                <label><input type="checkbox" name="weekday" value="4" aria-label="Четверг" checked><span aria-hidden="true">Чт</span></label>
+                <label><input type="checkbox" name="weekday" value="5" aria-label="Пятница" checked><span aria-hidden="true">Пт</span></label>
+                <label><input type="checkbox" name="weekday" value="6" aria-label="Суббота"><span aria-hidden="true">Сб</span></label>
+                <label><input type="checkbox" name="weekday" value="0" aria-label="Воскресенье"><span aria-hidden="true">Вс</span></label>
+              </div>
+            </fieldset>
+            <div class="schedule-clock">
+              <label>Время запуска<input id="schedule-time" type="time" value="09:00" required></label>
+              <div><strong>Часовой пояс</strong><span class="schedule-zone">Минск (UTC+3)</span></div>
+            </div>
+            <p class="schedule-next" id="schedule-next" aria-live="polite"></p>
+          </section>
+        </div>
+        <div class="schedule-footer">
+          <output id="schedule-status" hidden>Расписание сохранено</output>
+          <button type="submit" class="schedule-save" id="schedule-save">Сохранить расписание</button>
+          <a class="schedule-preview-link" id="schedule-preview" href="#daily" hidden>Открыть пример сводки →</a>
+        </div>
+      </form>
+    </section>
     <section class="slide daily-slide" id="daily" aria-labelledby="daily-title" hidden>
       <img class="brand" alt="Юкола-Инфо" width="523" height="166">
       <header>
-        <div class="daily-date">8 декабря, 09:00</div>
-        <h2 id="daily-title">Утренняя сводка по продажам</h2>
-        <div class="daily-date">За понедельник, 7 декабря 2026 года</div>
+        <div class="daily-date" id="daily-run-date"></div>
+        <h2 id="daily-title">Сводка по продажам</h2>
+        <div class="daily-date" id="daily-data-date"></div>
       </header>
       <article class="daily-content" aria-labelledby="daily-title">
         <section class="daily-metrics" aria-labelledby="daily-metric-title">
@@ -540,11 +591,12 @@
     const cover = document.getElementById('cover');
     const mechanism = document.getElementById('mcp');
     const chat = document.getElementById('chat');
+    const schedule = document.getElementById('schedule');
     const daily = document.getElementById('daily');
     const pages = ['cover', 'mcp', 'chat', 'summary', 'schedule', 'daily'];
     const back = document.getElementById('back');
     const forward = document.getElementById('forward');
-    for (const slide of [mechanism, chat, daily]) slide.querySelector('.brand').src = cover.querySelector('.brand').src;
+    for (const slide of [mechanism, chat, schedule, daily]) slide.querySelector('.brand').src = cover.querySelector('.brand').src;
     // The mini-dashboard and the scripted chat share illustrative monthly revenue, in thousands of BYN.
     const revenue = [
       { month: 'Янв', inMonth: 'январе', value: 430 },
@@ -666,12 +718,7 @@
     const replyParts = [get('answer-lead'), get('answer-detail')];
     const chatScenarios = {
       chat: {greeting: 'Что хотите узнать о продажах?', question, reply: replyLines},
-      summary: {greeting: 'Какой отчёт подготовить?', question: summaryQuestion, reply: summaryReply},
-      schedule: {
-        greeting: 'Какую сводку присылать ежедневно?',
-        question: 'Присылай в 9:00 по рабочим дням сводку за предыдущий рабочий день. Покажи план, факт и где продажи сильнее всего отстают.',
-        reply: ['Подготовил расписание.', 'Подтвердите, чтобы получать сводку по рабочим дням.']
-      }
+      summary: {greeting: 'Какой отчёт подготовить?', question: summaryQuestion, reply: summaryReply}
     };
 
     const dailySales = {plan: 45, actual: 38, gapInRetail: 6};
@@ -687,26 +734,74 @@
     let chatTimer;
     const viewer = get('report-viewer');
     const reportLink = get('report-link');
-    const scheduleCard = get('schedule-card');
-    const confirmButton = get('schedule-confirm');
+    const scheduleForm = get('schedule-form');
+    const scheduleSave = get('schedule-save');
     const scheduleStatus = get('schedule-status');
+    const schedulePreview = get('schedule-preview');
+    const shortDate = new Intl.DateTimeFormat('ru-RU', {day:'numeric', month:'long', timeZone:'UTC'});
+    const longDate = new Intl.DateTimeFormat('ru-RU', {day:'numeric', month:'long', year:'numeric', timeZone:'UTC'});
+    const firstSampleRun = Date.UTC(2026, 11, 8);
+    function updateSchedule() {
+      const days = new Set(new FormData(scheduleForm).getAll('weekday').map(Number));
+      const time = get('schedule-time').value;
+      const prompt = get('schedule-prompt').value.trim();
+      const next = get('schedule-next');
+      scheduleSave.hidden = false;
+      scheduleStatus.hidden = true;
+      schedulePreview.hidden = true;
+      scheduleSave.disabled = !days.size || !time || !prompt;
+      if (!days.size || !time) {
+        next.textContent = !days.size ? 'Выберите хотя бы один день.' : 'Укажите время запуска.';
+        return;
+      }
+
+      // The conference example starts after the close of 7 December.
+      const firstRun = new Date(firstSampleRun);
+      while (!days.has(firstRun.getUTCDay())) firstRun.setUTCDate(firstRun.getUTCDate() + 1);
+      next.textContent = 'Первый запуск ' + shortDate.format(firstRun) + ' в ' + time;
+      return {firstRun, time};
+    }
+
+    function updateDailyPreview({firstRun, time}) {
+      get('daily-run-date').textContent = shortDate.format(firstRun) + ', ' + time;
+      const dataDate = new Date(firstRun);
+      do { dataDate.setUTCDate(dataDate.getUTCDate() - 1); }
+      while ([0,6].includes(dataDate.getUTCDay()));
+      get('daily-data-date').textContent = 'Данные за ' + longDate.format(dataDate);
+    }
+    updateDailyPreview(updateSchedule() ?? {firstRun: new Date(firstSampleRun), time:'09:00'});
+
+    scheduleForm.addEventListener('input', () => {
+      updateSchedule();
+      syncForward();
+    });
+    scheduleForm.addEventListener('submit', event => {
+      event.preventDefault();
+      const settings = updateSchedule();
+      if (scheduleSave.disabled) return;
+      updateDailyPreview(settings);
+      scheduleSave.hidden = true;
+      scheduleStatus.hidden = false;
+      schedulePreview.hidden = false;
+      syncForward();
+      schedulePreview.focus({preventScroll:true});
+    });
     const currentChat = () => chatScenarios[pages[activeSlide]] ?? chatScenarios.chat;
     const isSummary = () => pages[activeSlide] === 'summary';
-    const isSchedule = () => pages[activeSlide] === 'schedule';
     let summaryOpened = false;
     function syncForward() {
       const step = chat.dataset.step;
       const chatLabels = {
         empty: 'Ввести запрос',
         ready: 'Отправить запрос',
-        answer: isSummary() && !summaryOpened ? 'Открыть отчёт' : 'Следующий слайд',
-        confirmation: 'Подтвердить расписание'
+        answer: isSummary() && !summaryOpened ? 'Открыть отчёт' : 'Следующий слайд'
       };
-      const label = chat.hidden ? 'Следующий слайд' : chatLabels[step] || 'Подождите ответа';
+      let label = chat.hidden ? 'Следующий слайд' : chatLabels[step] || 'Подождите ответа';
+      if (!schedule.hidden) label = schedulePreview.hidden ? 'Сохранить расписание' : 'Открыть пример сводки';
       forward.title = label;
       forward.setAttribute('aria-label',label);
       forward.hidden = activeSlide === pages.length - 1;
-      forward.disabled = !chat.hidden && !chatLabels[step];
+      forward.disabled = (!chat.hidden && !chatLabels[step]) || (!schedule.hidden && scheduleSave.disabled);
       back.title = viewer.hidden ? 'Предыдущий слайд' : 'К диалогу';
       back.setAttribute('aria-label', back.title);
     }
@@ -714,9 +809,6 @@
       clearTimeout(chatTimer);
       chat.dataset.step = 'empty';
       reportLink.hidden = true;
-      scheduleCard.hidden = true;
-      confirmButton.hidden = false;
-      scheduleStatus.hidden = true;
       const scenario = currentChat();
       get('greeting').textContent = scenario.greeting;
       get('question-bubble').textContent = scenario.question;
@@ -773,10 +865,9 @@
         if (line < lines.length) {
           chatTimer = setTimeout(revealNext, reduce ? 0 : word === 0 ? 240 : 70);
         } else {
-          chat.dataset.step = isSchedule() ? 'confirmation' : 'answer';
+          chat.dataset.step = 'answer';
           reply.removeAttribute('aria-busy');
           reportLink.hidden = !isSummary();
-          scheduleCard.hidden = !isSchedule();
           syncForward();
         }
       }
@@ -793,13 +884,6 @@
       chatTimer = setTimeout(showReply, 1700);
     }
 
-    function confirmSchedule(focus = true) {
-      chat.dataset.step = 'answer';
-      confirmButton.hidden = true;
-      scheduleStatus.hidden = false;
-      syncForward();
-      if (focus) scheduleStatus.focus({preventScroll:true});
-    }
     function restoreReply() {
       chat.dataset.step = 'answer';
       get('greeting').hidden = true;
@@ -811,11 +895,11 @@
     function showPage() {
       const reportOpen = location.hash === '#report';
       const returningToChat = !viewer.hidden && location.hash === '#summary';
-      const returningToSchedule = !daily.hidden && location.hash === '#schedule';
       activeSlide = reportOpen ? pages.indexOf('summary') : Math.max(0, pages.indexOf(location.hash.slice(1)));
       const page = pages[activeSlide];
       cover.hidden = page !== 'cover';
       mechanism.hidden = page !== 'mcp';
+      schedule.hidden = page !== 'schedule';
       daily.hidden = page !== 'daily';
       chat.hidden = reportOpen || !Object.hasOwn(chatScenarios, page);
       viewer.hidden = !reportOpen;
@@ -831,20 +915,18 @@
         syncForward();
         reportLink.focus({preventScroll:true});
       }
-      if (returningToSchedule) {
-        restoreReply();
-        scheduleCard.hidden = false;
-        confirmSchedule(false);
-      }
       if (reportOpen) get('report-title').focus({preventScroll:true});
     }
     function advance() {
       if (!chat.hidden) {
         if (chat.dataset.step === 'empty') return typeQuestion();
         if (chat.dataset.step === 'ready') return sendQuestion();
-        if (chat.dataset.step === 'confirmation') return confirmSchedule();
         if (chat.dataset.step !== 'answer') return;
         if (isSummary() && !summaryOpened) return reportLink.click();
+      }
+      if (!schedule.hidden && schedulePreview.hidden) {
+        if (!scheduleSave.disabled) scheduleForm.requestSubmit();
+        return;
       }
       if (activeSlide + 1 < pages.length) location.hash = pages[activeSlide + 1];
     }
@@ -854,8 +936,10 @@
     };
     forward.onclick = advance;
     action.onclick = advance;
-    confirmButton.onclick = () => confirmSchedule();
-    deck.addEventListener('click', event => { if (!event.target.closest('nav, button, a, .report-viewer') && !window.getSelection()?.toString()) advance(); });
+    deck.addEventListener('click', event => {
+      if (event.target.closest('nav, button, a, .report-viewer, .schedule-slide') || window.getSelection()?.toString()) return;
+      advance();
+    });
     document.addEventListener('keydown', event => {
       if (event.altKey || event.ctrlKey || event.metaKey) return;
       if (!viewer.hidden) {
@@ -869,6 +953,10 @@
           if (atEnd) advance();
           else window.scrollBy({top: window.innerHeight * .8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
         }
+        return;
+      }
+      if (event.target.closest('.schedule-form :is(textarea, input)')) {
+        if (event.key === 'Escape') event.target.blur();
         return;
       }
       if (event.repeat) return;
