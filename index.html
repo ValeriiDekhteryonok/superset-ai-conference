@@ -52,7 +52,6 @@
     .deck[data-page="mcp"] .navigation { color: #355575; }
     .deck[data-page="mcp"] .navigation button { background: white; border-color: #b6c8d6; }
     .deck[data-page="mcp"] .navigation button:enabled:hover { background: #e8f4f4; border-color: #6396a7; }
-    .navigation #exchange { width: auto; border-radius: 2em; padding-inline: .95em; font: 600 max(11px,.9cqw)/1 "Segoe UI",sans-serif; }
     .corners {
       display: block; width: 42%; height: 42%; position: relative; --stroke: currentColor;
       background:
@@ -82,12 +81,16 @@
     .link { margin: 0 1.7cqw 0 .4cqw; display: grid; gap: 1.1cqw; align-content: center; }
     .protocol { justify-self: center; color: #103f75; font-size: 2.6cqw; font-weight: 700; line-height: 1.05; letter-spacing: -.025em; }
     .lane { display: grid; position: relative; gap: .65cqw; text-align: center; color: #466177; font-size: 1.3cqw; font-weight: 550; }
-    .wire { height: max(1px,.13cqw); width: 100%; background: #9cb1c1; position: relative; }
+    .wire { height: max(1px,.13cqw); width: 100%; background: #9cb1c1; position: relative; clip-path: inset(-1.3cqw -.55cqw); }
     .wire::after { content: ''; position: absolute; right: 0; top: 50%; width: .56cqw; height: .56cqw; border: solid #607c91; border-width: .14cqw .14cqw 0 0; transform: translateY(-50%) rotate(45deg); }
     .response .wire::after { left: 0; right: auto; transform: translateY(-50%) rotate(-135deg); }
-    .pulse { position: absolute; top: 50%; left: 0; width: 1cqw; aspect-ratio: 1; transform: translate(-50%,-50%); border-radius: 50%; opacity: 0; background: #065da0; box-shadow: 0 0 0 .35cqw #1875b026; }
-    .response .pulse { background: #087c78; box-shadow: 0 0 0 .35cqw #138e8329; }
-    .mini-board { background: #fff; border: 1px solid #c8d5df; border-radius: .9cqw; overflow: hidden; box-shadow: 0 .65cqw 2cqw #193b590c; }
+    .pulse { position: absolute; inset: 50% 0 auto; height: 0; opacity: 0; pointer-events: none; }
+    .pulse::before, .pulse::after { content: ''; position: absolute; top: 0; transform: translateY(-50%); }
+    .pulse::before { right: 100%; width: 19%; height: .27cqw; border-radius: 100%; background: linear-gradient(to right,transparent,var(--signal)); }
+    .pulse::after { left: -.42cqw; width: .84cqw; aspect-ratio: 1; border-radius: 50%; background: var(--signal); box-shadow: 0 0 0 .18cqw var(--halo); }
+    .response .pulse::before { right: auto; left: 100%; background: linear-gradient(to left,transparent,var(--signal)); }
+    .response .pulse::after { left: auto; right: -.42cqw; }
+    .mini-board { position: relative; background: #fff; border: 1px solid #c8d5df; border-radius: .9cqw; overflow: hidden; box-shadow: 0 .65cqw 2cqw #193b590c; }
     .mini-head { display: flex; align-items: center; gap: 1.1cqw; padding: .95cqw 1.3cqw; border-bottom: 1px solid #dfe7ed; }
     .mini-head img { width: 7.3cqw; height: auto; }
     .mini-head span { font-size: 1.05cqw; color: #375570; border-left: 1px solid #cad7df; padding-left: 1cqw; }
@@ -100,13 +103,25 @@
     .definition { border-left: .25cqw solid #087c85; padding-left: 1.35cqw; max-width: 74cqw; margin: 1.6cqw 0 0;
       font-size: 1.8cqw; line-height: 1.33; color: #38536b; }
     .definition strong { color: #153855; font-weight: 650; }
-    .mechanism.sending .request, .mechanism.receiving .response { color: #084f83; }
-    .mechanism.sending .request .wire, .mechanism.receiving .response .wire { background: #247e9d; }
-    .sending .request .pulse, .receiving .response .pulse { animation: transmit 1.45s ease-in-out both; }
-    .receiving .response .pulse { animation-direction: reverse; }
-    @keyframes transmit { 0% { opacity: 0; left: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { opacity: 0; left: 100%; } }
-    @media (prefers-reduced-motion: reduce) {
-      .sending .request .pulse, .receiving .response .pulse { animation: none; }
+    .mechanism { --cycle: 5.8s; --return-delay: 2.65s; }
+    .request, .mini-board { --signal: #1069aa; --halo: #358dc934; --delay: 0s; --travel: 100%; }
+    .response, .assistant-mark { --signal: #078479; --halo: #1aa89732; --delay: var(--return-delay); --travel: -100%; }
+    .mini-board::after, .assistant-mark::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; opacity: 0;
+      box-shadow: inset 0 0 0 .18cqw var(--signal), inset 0 0 1.3cqw var(--halo);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .mechanism:not([hidden]) .pulse { animation: transmit var(--cycle) linear var(--delay) infinite; }
+      .mechanism:not([hidden]) :is(.mini-board,.assistant-mark)::after { animation: receive var(--cycle) ease-in-out var(--delay) infinite; }
+    }
+    @keyframes transmit {
+      0% { transform: translateX(0); opacity: 0; }
+      6%, 35% { opacity: 1; }
+      42%, 100% { transform: translateX(var(--travel)); opacity: 0; }
+    }
+    @keyframes receive {
+      0%, 35%, 55%, 100% { opacity: 0; }
+      43% { opacity: .8; }
     }
   </style>
 </head>
@@ -150,7 +165,6 @@
       <span class="count" aria-live="polite">1 / 2</span>
       <button id="back" type="button" aria-label="Предыдущий слайд" title="Предыдущий слайд" disabled><i class="chevron" aria-hidden="true"></i></button>
       <button id="forward" type="button" aria-label="Следующий слайд" title="Следующий слайд"><i class="chevron" aria-hidden="true"></i></button>
-      <button id="exchange" type="button" hidden>Показать обмен</button>
     <button class="fullscreen" id="fullscreen" type="button" aria-label="На весь экран" title="На весь экран" hidden>
       <span class="corners" aria-hidden="true"></span>
     </button>
@@ -225,47 +239,24 @@
     const deck = document.querySelector('.deck');
     const cover = document.getElementById('cover');
     const mechanism = document.getElementById('mcp');
-    const exchange = document.getElementById('exchange');
     const back = document.getElementById('back');
     const forward = document.getElementById('forward');
     document.getElementById('mechanism-brand').src = cover.querySelector('.brand').src;
-    let responseTimer, finishTimer;
 
     function showPage() {
-      clearTimeout(responseTimer);
-      clearTimeout(finishTimer);
-      mechanism.classList.remove('sending','receiving');
-      exchange.textContent = 'Показать обмен';
-      exchange.removeAttribute('aria-disabled');
       const onDiagram = location.hash === '#mcp';
       cover.hidden = onDiagram;
       mechanism.hidden = !onDiagram;
       deck.dataset.page = onDiagram ? 'mcp' : 'cover';
       back.disabled = !onDiagram;
       forward.hidden = onDiagram;
-      exchange.hidden = !onDiagram;
       document.querySelector('.count').textContent = onDiagram ? '2 / 2' : '1 / 2';
-    }
-    function showExchange() {
-      if (mechanism.hidden || exchange.getAttribute('aria-disabled') === 'true') return;
-      exchange.setAttribute('aria-disabled','true');
-      mechanism.classList.add('sending');
-      responseTimer = setTimeout(() => {
-        mechanism.classList.replace('sending','receiving');
-      }, 1550);
-      finishTimer = setTimeout(() => {
-        mechanism.classList.remove('receiving');
-        exchange.textContent = 'Повторить обмен';
-        exchange.removeAttribute('aria-disabled');
-      }, 3100);
     }
     function advance() {
       if (mechanism.hidden) location.hash = 'mcp';
-      else showExchange();
     }
     back.onclick = () => { location.hash = 'cover'; };
     forward.onclick = advance;
-    exchange.onclick = showExchange;
     deck.addEventListener('click', event => { if (!event.target.closest('nav') && !window.getSelection()?.toString()) advance(); });
     document.addEventListener('keydown', event => {
       if (event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
