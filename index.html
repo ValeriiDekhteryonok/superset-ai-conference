@@ -166,15 +166,20 @@
       width: 0; height: 0; opacity: 0; pointer-events: none; user-select: none; }
     .guide-cursor svg { display: block; width: 1.8cqw; height: 2.45cqw; overflow: visible;
       filter: drop-shadow(0 .12cqw .13cqw #16334555); transform-origin: top left; }
-    .chat-slide:is([data-step="empty"],[data-step="typing"],[data-step="ready"]) .guide-cursor { opacity: 1; }
+    .chat-slide:is([data-step="empty"],[data-step="clicking"],[data-step="ready"]) .guide-cursor { opacity: 1; }
     .chat-slide:is([data-step="ready"],[data-step="thinking"]) .guide-cursor { left: calc(100% - 2.04cqw); bottom: 2.12cqw; }
     .chat-window button:focus-visible { outline: 2px solid #137fab; outline-offset: 3px; }
     @media (prefers-reduced-motion: no-preference) {
-      [data-step="ready"] .guide-cursor { transition: left .65s cubic-bezier(.36,.05,.22,1), bottom .65s ease; }
+      [data-step="ready"] .guide-cursor { transition: left 1s cubic-bezier(.36,.05,.22,1), bottom 1s ease, opacity .22s ease .72s; }
       [data-step="thinking"] .guide-cursor { transition: left .32s ease-out, bottom .32s ease-out, opacity .22s ease .35s; }
-      [data-step="typing"] .guide-cursor svg, [data-step="thinking"] .guide-cursor svg { animation: pointer-press .24s ease; }
+      [data-step="clicking"] .guide-cursor svg, .schedule-pointer.is-dismissing svg { animation: pointer-dismiss .24s ease both; }
+      [data-step="thinking"] .guide-cursor svg { animation: pointer-press .24s ease; }
       [data-step="thinking"] .send { animation: send-press .32s ease-out; }
       @keyframes pointer-press { 45% { transform: scale(.84); } }
+      @keyframes pointer-dismiss {
+        45% { transform: scale(.82); opacity: 1; }
+        100% { transform: scale(1); opacity: 0; }
+      }
       @keyframes send-press { 35% { transform: scale(.9); background: #245f7b; color: white; } }
       .thinking-dots i { animation: thinking 1.1s ease-in-out infinite; }
       .thinking-dots i:nth-child(2) { animation-delay: .14s; }
@@ -238,7 +243,7 @@
     .daily-insights p { margin: 0; max-width: none; font-size: 1.58cqw; line-height: 1.42; }
     @media (prefers-reduced-motion: no-preference) {
       .schedule-slide:not([hidden]) .schedule-form, .daily-slide:not([hidden]) .daily-content { animation: chat-appear .36s ease-out; }
-      .schedule-pointer { transition: left .24s ease, top .24s ease; }
+      .schedule-pointer { transition: left .56s cubic-bezier(.36,.05,.22,1), top .56s cubic-bezier(.36,.05,.22,1); }
       .schedule-pointer.is-pressing svg { animation: pointer-press .24s ease; }
     }
     .report-viewer[hidden] { display: none; }
@@ -747,6 +752,7 @@
     const sampleDate = '2026-12-08';
     const sampleTime = '09:00';
     const samplePrompt = 'Подготовь сводку по выручке за предыдущий рабочий день. Сравни план и факт. Покажи, на какое направление пришлось самое большое отставание, и предложи одно действие на сегодня.';
+    const pointerClickDuration = 260;
     const schedulePointer = chat.querySelector('.guide-cursor').cloneNode(true);
     schedulePointer.classList.add('schedule-pointer');
     schedulePointer.hidden = true;
@@ -813,7 +819,7 @@
     function stopScheduleDemo(restore = false) {
       if (restore) activeScheduleDemo?.restore();
       activeScheduleDemo = undefined;
-      schedulePointer.classList.remove('is-pressing');
+      schedulePointer.classList.remove('is-pressing', 'is-dismissing');
       scheduleForm.querySelector('.demo-active')?.classList.remove('demo-active');
     }
 
@@ -837,18 +843,19 @@
       const wait = delay => new Promise(resolve => {
         setTimeout(() => resolve(activeScheduleDemo === run), reduce ? 0 : delay);
       });
-      async function tap(target, action, delay = 255, offset = .52) {
+      async function tap(target, action, delay = 570, offset = .52) {
         scheduleForm.querySelector('.demo-active')?.classList.remove('demo-active');
         schedulePointer.classList.remove('is-pressing');
         pointAtScheduleControl(target, offset);
         if (!await wait(delay)) return false;
         target.classList.add('demo-active');
-        schedulePointer.classList.add('is-pressing');
+        schedulePointer.classList.add(target === schedulePrompt ? 'is-dismissing' : 'is-pressing');
         action?.();
-        return wait(155);
+        return wait(pointerClickDuration);
       }
       if (step === 'prompt') {
-        if (!await tap(schedulePrompt, null, 120, .06)) return;
+        if (!await tap(schedulePrompt, null, 65, .06)) return;
+        schedulePointer.hidden = true;
         for (let length = 2; !reduce && length < samplePrompt.length; length += 2) {
           schedulePrompt.value = samplePrompt.slice(0, length);
           if (!await wait(22)) return;
@@ -856,13 +863,13 @@
         schedulePrompt.value = samplePrompt;
       } else if (step === 'days') {
         for (const day of weekdays.slice(0, 5)) {
-          if (!await tap(day.nextElementSibling, () => { day.checked = true; }, 245)) return;
+          if (!await tap(day.nextElementSibling, () => { day.checked = true; })) return;
         }
       } else {
-        if (!scheduleDate.value && !await tap(scheduleDate, () => { scheduleDate.value = sampleDate; }, 255, .35)) return;
-        if (!scheduleTime.value && !await tap(scheduleTime, () => { scheduleTime.value = sampleTime; }, 255, .35)) return;
+        if (!scheduleDate.value && !await tap(scheduleDate, () => { scheduleDate.value = sampleDate; }, 570, .35)) return;
+        if (!scheduleTime.value && !await tap(scheduleTime, () => { scheduleTime.value = sampleTime; }, 570, .35)) return;
         updateSchedule();
-        if (!await wait(250) || !await tap(scheduleSave, null, 330, .72)) return;
+        if (!await wait(250) || !await tap(scheduleSave, null, 570, .72)) return;
       }
       stopScheduleDemo();
       if (step === 'time') scheduleForm.requestSubmit();
@@ -941,7 +948,7 @@
     function typeQuestion() {
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
       const prompt = get('question-bubble').textContent;
-      chat.dataset.step = 'typing';
+      chat.dataset.step = 'clicking';
       syncForward();
       let length = 0;
       function typeNext() {
@@ -956,7 +963,12 @@
           syncForward();
         }
       }
-      typeNext();
+      function startTyping() {
+        chat.dataset.step = 'typing';
+        typeNext();
+      }
+      if (reduce) startTyping();
+      else chatTimer = setTimeout(startTyping, pointerClickDuration);
     }
 
     function showReply() {
@@ -1020,6 +1032,10 @@
       cover.hidden = page !== 'cover';
       mechanism.hidden = page !== 'mcp';
       schedule.hidden = page !== 'schedule';
+      if (!schedule.hidden) {
+        scheduleForm.reset();
+        updateSchedule();
+      }
       daily.hidden = page !== 'daily';
       chat.hidden = reportOpen || !Object.hasOwn(chatScenarios, page);
       viewer.hidden = !reportOpen;
