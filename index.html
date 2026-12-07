@@ -838,7 +838,6 @@
       } };
       activeScheduleDemo = run;
       if (scheduleForm.contains(document.activeElement)) document.activeElement.blur();
-      syncForward();
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
       const wait = delay => new Promise(resolve => {
         setTimeout(() => resolve(activeScheduleDemo === run), reduce ? 0 : delay);
@@ -875,7 +874,7 @@
       if (step === 'time') scheduleForm.requestSubmit();
       else {
         updateSchedule();
-        syncForward();
+        cueScheduleStep();
       }
     }
 
@@ -883,12 +882,12 @@
       if (!activeScheduleDemo || !event.target.closest('input, textarea, label')) return;
       stopScheduleDemo(true);
       updateSchedule();
-      syncForward();
+      cueScheduleStep();
     });
     scheduleForm.addEventListener('input', () => {
       stopScheduleDemo();
       updateSchedule();
-      syncForward();
+      cueScheduleStep();
     });
     scheduleForm.addEventListener('submit', event => {
       event.preventDefault();
@@ -899,35 +898,12 @@
       scheduleSave.hidden = true;
       scheduleStatus.hidden = false;
       schedulePreview.hidden = false;
-      syncForward();
+      cueScheduleStep();
       schedulePreview.focus({preventScroll:true});
     });
     const currentChat = () => chatScenarios[pages[activeSlide]] ?? chatScenarios.chat;
     const isSummary = () => pages[activeSlide] === 'summary';
     let summaryOpened = false;
-    const scheduleStepLabels = {
-      prompt: 'Ввести промпт', days: 'Выбрать дни недели', time: 'Указать дату и время', save: 'Сохранить расписание'
-    };
-    function syncForward() {
-      const step = chat.dataset.step;
-      const chatLabels = {
-        empty: 'Ввести запрос',
-        ready: 'Отправить запрос',
-        answer: isSummary() && !summaryOpened ? 'Открыть отчёт' : 'Следующий слайд'
-      };
-      let label = chat.hidden ? 'Следующий слайд' : chatLabels[step] || 'Подождите ответа';
-      if (!schedule.hidden) {
-        if (!schedulePreview.hidden) label = 'Открыть пример сводки';
-        else label = scheduleStepLabels[nextScheduleStep()];
-      }
-      cueScheduleStep();
-      forward.title = label;
-      forward.setAttribute('aria-label',label);
-      forward.hidden = activeSlide === pages.length - 1;
-      forward.disabled = (!chat.hidden && !chatLabels[step]) || Boolean(activeScheduleDemo);
-      back.title = viewer.hidden ? 'Предыдущий слайд' : 'К диалогу';
-      back.setAttribute('aria-label', back.title);
-    }
     function resetChat() {
       clearTimeout(chatTimer);
       chat.dataset.step = 'empty';
@@ -943,13 +919,11 @@
       get('reply').removeAttribute('aria-busy');
       for (const part of replyParts) part.textContent = '';
       action.disabled = true;
-      syncForward();
     }
     function typeQuestion() {
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
       const prompt = get('question-bubble').textContent;
       chat.dataset.step = 'clicking';
-      syncForward();
       let length = 0;
       function typeNext() {
         length = reduce ? prompt.length : length + 1;
@@ -960,7 +934,6 @@
         } else {
           chat.dataset.step = 'ready';
           action.disabled = false;
-          syncForward();
         }
       }
       function startTyping() {
@@ -996,7 +969,6 @@
           chat.dataset.step = 'answer';
           reply.removeAttribute('aria-busy');
           reportLink.hidden = !isSummary();
-          syncForward();
         }
       }
       revealNext();
@@ -1008,7 +980,6 @@
       draft.textContent = '';
       get('greeting').hidden = true;
       get('thread').hidden = false;
-      syncForward();
       chatTimer = setTimeout(showReply, 1700);
     }
 
@@ -1042,17 +1013,22 @@
       deck.dataset.page = reportOpen ? 'report' : page;
       window.scrollTo(0, 0);
       back.disabled = activeSlide === 0;
+      forward.hidden = activeSlide === pages.length - 1;
       document.querySelector('.count').textContent = (activeSlide + 1) + ' / ' + pages.length;
       summaryOpened = returningToChat;
       resetChat();
+      cueScheduleStep();
       if (returningToChat) {
         restoreReply();
         reportLink.hidden = false;
-        syncForward();
         reportLink.focus({preventScroll:true});
       }
       if (reportOpen) get('report-title').focus({preventScroll:true});
     }
+    function nextSlide() {
+      if (activeSlide + 1 < pages.length) location.hash = pages[activeSlide + 1];
+    }
+
     function advance() {
       if (!chat.hidden) {
         if (chat.dataset.step === 'empty') return typeQuestion();
@@ -1067,13 +1043,13 @@
         else playScheduleStep(step);
         return;
       }
-      if (activeSlide + 1 < pages.length) location.hash = pages[activeSlide + 1];
+      nextSlide();
     }
     back.onclick = () => {
       if (!viewer.hidden) location.hash = 'summary';
       else if (activeSlide > 0) location.hash = pages[activeSlide - 1];
     };
-    forward.onclick = advance;
+    forward.onclick = nextSlide;
     action.onclick = advance;
     deck.addEventListener('click', event => {
       if (event.target.closest('nav, button, a, .report-viewer') || window.getSelection()?.toString()) return;
@@ -1095,7 +1071,7 @@
       if (event.key === 'Escape' && activeScheduleDemo) {
         stopScheduleDemo(true);
         updateSchedule();
-        syncForward();
+        cueScheduleStep();
         return;
       }
       if (!viewer.hidden) {
