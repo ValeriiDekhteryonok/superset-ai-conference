@@ -1113,6 +1113,8 @@
     });
     document.addEventListener('keydown', event => {
       if (event.altKey || event.ctrlKey || event.metaKey) return;
+      const previousKey = event.key === 'ArrowLeft' || event.key === 'PageUp';
+      const nextKey = event.key === 'ArrowRight' || event.key === 'PageDown';
       if (event.key === 'Escape' && activeScheduleDemo) {
         stopScheduleDemo(true);
         updateSchedule();
@@ -1121,10 +1123,10 @@
       }
       if (!viewer.hidden) {
         if (event.target.closest('input[type="radio"]') && event.key.startsWith('Arrow')) return;
-        if (event.key === 'Escape' || event.key === 'ArrowLeft') {
+        if (event.key === 'Escape' || previousKey) {
           event.preventDefault();
           location.hash = 'summary';
-        } else if (event.key === 'ArrowRight' && !event.repeat) {
+        } else if (nextKey && !event.repeat) {
           event.preventDefault();
           const atEnd = window.scrollY + window.innerHeight >= document.scrollingElement.scrollHeight - 2;
           if (atEnd) advance();
@@ -1132,19 +1134,19 @@
         }
         return;
       }
-      if (event.target.closest('.schedule-form :is(textarea, input)')) {
+      if (event.target.closest('.schedule-form :is(textarea, input)') && !['PageUp', 'PageDown'].includes(event.key)) {
         if (event.key === 'Escape') event.target.blur();
         return;
       }
       if (event.repeat) return;
-      if (['ArrowLeft','PageUp','Home'].includes(event.key)) {
+      if (previousKey || event.key === 'Home') {
         event.preventDefault();
         if (event.key === 'Home') location.hash = 'cover';
         else back.click();
-      } else if (['ArrowRight','PageDown',' ','Enter'].includes(event.key)) {
+      } else if (nextKey || [' ','Enter'].includes(event.key)) {
         if ([' ','Enter'].includes(event.key) && event.target.closest('button,a')) return;
         event.preventDefault();
-        if (event.key === 'ArrowRight' && finishActiveStep()) return;
+        if (nextKey && finishActiveStep()) return;
         advance();
       }
     });
