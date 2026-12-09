@@ -71,8 +71,38 @@
         linear-gradient(var(--stroke),var(--stroke)) right bottom / 2px 36%;
       background-repeat: no-repeat;
     }
-    .mechanism { padding: 3.8cqw 5.2cqw; }
-    .mechanism h2 { margin: 2.2cqw 0 0; font-size: 4.45cqw; line-height: 1.06; letter-spacing: -.052em; font-weight: 720; }
+    .pairing, .mechanism { padding: 3.8cqw 5.2cqw; }
+    .pairing h2, .mechanism h2 { margin: 2.2cqw 0 0; font-size: 4.45cqw; line-height: 1.06; letter-spacing: -.052em; font-weight: 720; }
+    .pairing-lead { max-width: none; margin: 1.15cqw 0 0; font-size: 2.24cqw; line-height: 1.28; }
+    .pairing-lead strong { color: #173c5b; font-weight: 700; }
+    .pairing-columns { margin-top: 3.3cqw; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.2cqw; }
+    .pairing-role {
+      --role-accent: #1d7c83;
+      position: relative; min-height: 16.4cqw; padding: 2.25cqw 2.55cqw;
+      background: #fff; border: 1px solid #cbd9df; border-top: .24cqw solid var(--role-accent); border-radius: .82cqw;
+    }
+    .pairing-role--agent { --role-accent: #245e9a; }
+    .pairing-role::after {
+      content: ''; position: absolute; top: 100%; left: 50%; width: .15cqw;
+      height: 1.65cqw; background: var(--role-accent);
+    }
+    .pairing-role h3 { display: flex; align-items: center; gap: 1.2cqw; margin: 0; font-size: 3cqw; line-height: 1.1; letter-spacing: -.04em; }
+    .pairing-role p { max-width: 35cqw; margin: 1.55cqw 0 0; font-size: 2.05cqw; line-height: 1.32; text-wrap: pretty; }
+    .pairing-role .assistant-mark { width: 3.8cqw; margin: 0; flex: none; }
+    .pairing-chart-mark {
+      display: flex; align-items: flex-end; justify-content: center; gap: .28cqw; flex: none;
+      width: 3.8cqw; aspect-ratio: 1; padding: .8cqw; border-radius: 24%; background: #dceeee; color: #1d737b;
+    }
+    .pairing-chart-mark i { width: .52cqw; height: 45%; border-radius: .09cqw .09cqw 0 0; background: currentColor; }
+    .pairing-chart-mark i:nth-child(2) { height: 73%; }
+    .pairing-chart-mark i:last-child { height: 100%; }
+    .pairing-foundation {
+      display: flex; justify-content: center; align-items: center; gap: 1.65cqw; min-height: 5.85cqw;
+      margin-top: 1.55cqw; padding: .8cqw 2cqw; border-radius: .82cqw;
+      background: linear-gradient(110deg, #134b5c, #183d68); color: #fff;
+    }
+    .pairing-foundation strong { font-size: 2.35cqw; letter-spacing: -.025em; }
+    .pairing-foundation span { padding-left: 1.65cqw; border-left: 1px solid #a4c7d780; color: #e7f1f6; font-size: 1.72cqw; }
     .diagram {
       margin: 2.5cqw 0 0; height: 23cqw; display: grid;
       grid-template-columns: 24% minmax(0,1fr) 35%; align-items: center;
@@ -332,6 +362,22 @@
     </div>
     <div class="art" aria-hidden="true"><canvas id="surface"></canvas></div>
     </section>
+    <section class="slide pairing" id="dashboard-agent" aria-labelledby="pairing-title" hidden>
+      <img class="brand" alt="Юкола-Инфо" width="523" height="166">
+      <h2 id="pairing-title">Дашборд и агент работают вместе</h2>
+      <p class="pairing-lead">Дашборд показывает, <strong>что происходит</strong>. Агент помогает понять <strong>почему</strong>.</p>
+      <div class="pairing-columns">
+        <section class="pairing-role" aria-labelledby="pairing-dashboard-title">
+          <h3 id="pairing-dashboard-title"><span class="pairing-chart-mark" aria-hidden="true"><i></i><i></i><i></i></span>Дашборд</h3>
+          <p>Единая, проверенная картина для всех</p>
+        </section>
+        <section class="pairing-role pairing-role--agent" aria-labelledby="pairing-agent-title">
+          <h3 id="pairing-agent-title"><span class="assistant-mark" aria-hidden="true"><i class="spark large"></i><i class="spark small"></i></span>Агент</h3>
+          <p>Быстрые ответы на вопросы о причинах и деталях за пределами готовых графиков</p>
+        </section>
+      </div>
+      <div class="pairing-foundation"><strong>Данные</strong><span>Общая подготовленная основа</span></div>
+    </section>
     <section class="slide mechanism" id="mcp" aria-labelledby="mechanism-title" hidden>
       <img class="brand" id="mechanism-brand" alt="Юкола-Инфо" width="523" height="166">
       <h2 id="mechanism-title">Как ИИ получает данные из Superset</h2>
@@ -521,7 +567,7 @@
       </article>
     </section>
     <nav class="navigation" aria-label="Управление презентацией">
-      <span class="count" aria-live="polite">1 / 6</span>
+      <span class="count" aria-live="polite">1 / 7</span>
       <button id="back" type="button" aria-label="Предыдущий слайд" title="Предыдущий слайд" disabled><i class="chevron" aria-hidden="true"></i></button>
       <button id="forward" type="button" aria-label="Следующий слайд" title="Следующий слайд"><i class="chevron" aria-hidden="true"></i></button>
     <button class="fullscreen" id="fullscreen" type="button" aria-label="На весь экран" title="На весь экран" hidden>
@@ -597,14 +643,15 @@
 
     const deck = document.querySelector('.deck');
     const cover = document.getElementById('cover');
+    const pairing = document.getElementById('dashboard-agent');
     const mechanism = document.getElementById('mcp');
     const chat = document.getElementById('chat');
     const schedule = document.getElementById('schedule');
     const daily = document.getElementById('daily');
-    const pages = ['cover', 'mcp', 'chat', 'summary', 'schedule', 'daily'];
+    const pages = ['cover', 'dashboard-agent', 'mcp', 'chat', 'summary', 'schedule', 'daily'];
     const back = document.getElementById('back');
     const forward = document.getElementById('forward');
-    for (const slide of [mechanism, chat, schedule, daily]) slide.querySelector('.brand').src = cover.querySelector('.brand').src;
+    for (const slide of [pairing, mechanism, chat, schedule, daily]) slide.querySelector('.brand').src = cover.querySelector('.brand').src;
     // The mini-dashboard and the scripted chat share illustrative monthly revenue, in thousands of BYN.
     const revenue = [
       { month: 'Янв', inMonth: 'январе', value: 430 },
@@ -1017,6 +1064,7 @@
         updateSchedule();
       }
       cover.hidden = page !== 'cover';
+      pairing.hidden = page !== 'dashboard-agent';
       mechanism.hidden = page !== 'mcp';
       schedule.hidden = page !== 'schedule';
       if (!schedule.hidden) {
