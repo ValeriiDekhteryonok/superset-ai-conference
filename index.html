@@ -313,19 +313,18 @@
     .case-answer .sales-demo-action { font-size: 1.18cqw; }
     .case-answer tbody tr:nth-child(even) { background: #f8fafb; }
     .case-answer tbody th { width: auto; }
-    #chat[data-compare]:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.13fr); gap: 3.1cqw; }
-    #chat[data-compare] .chat-window { grid-template-columns: minmax(0,1fr); }
-    #chat[data-compare] .conversation { width: auto; min-width: 0; margin-inline: 1cqw; }
-    #chat[data-compare] .thread { padding-top: 1cqw; }
-    #chat[data-compare] .question-bubble { font-size: 1.22cqw; padding: .67cqw .85cqw; }
-    #chat[data-compare] .assistant-message { gap: .52cqw; }
-    #chat[data-compare] .assistant-message .assistant-mark { width: 1.45cqw; height: 1.45cqw; }
-    #chat[data-compare] .reply p { font-size: 1.36cqw; }
-    #chat[data-compare] .sales-answer table { font-size: 1.27cqw; }
-    #chat[data-compare] .sales-answer caption { font-size: 1.19cqw; }
-    #chat[data-compare] .sales-answer :is(th,td) { padding: .47cqw .43cqw; }
-    #chat[data-compare] .sales-answer thead th { white-space: normal; }
-    #chat[data-compare] #sales-table-total { color: #0c6466; text-decoration: underline; text-underline-offset: .15em; }
+    #chat[data-compare]:not([hidden]), .check-windows {
+      display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.9fr); gap: 3.1cqw;
+    }
+    #chat[data-compare] .chat-window, .check-chat {
+      align-self: start; height: auto; grid-template-columns: minmax(0,1fr); grid-template-rows: auto auto;
+    }
+    #chat[data-compare] .conversation { width: auto; min-width: 0; margin-inline: 1.18cqw; }
+    #chat[data-compare] .thread { padding: 1.18cqw 0; gap: .95cqw; }
+    #chat[data-compare] .question-bubble { font-size: 1.28cqw; padding: .63cqw .9cqw; }
+    #chat[data-compare] .assistant-message { gap: .56cqw; }
+    #chat[data-compare] .assistant-message .assistant-mark { width: 1.58cqw; height: 1.58cqw; }
+    #chat[data-compare] .reply > :not(.comparison-value) { display: none; }
     .sales-source {
       display: grid; grid-template-rows: auto minmax(0,1fr); overflow: hidden;
       border: 1px solid var(--line); border-radius: 1.25cqw; background: #eef4f9; box-shadow: var(--panel-shadow);
@@ -362,34 +361,33 @@
     .sales-breakdown thead { background: #fafafa; }
     .sales-breakdown tbody tr:nth-child(even) { background: #fafafa; }
     .sales-breakdown tfoot { background: #f0f7f8; font-weight: 650; }
-    .sales-source .sales-dashboard { display: grid; grid-template-columns: 10.8cqw minmax(0,1fr); background: #f4f5f8; }
-    .sales-source .sales-source-titlebar { padding: .84cqw .86cqw; border-bottom: 1px solid #ccdce9; background: #e4effb; }
-    .sales-source .sales-source-titlebar :is(h2,h3) { margin: 0; font-size: 1.57cqw; line-height: 1.1; color: #154e78; }
-    .sales-source .sales-filters { padding: .82cqw .64cqw; border-right: 1px solid #dfe4eb; background: #fff; }
-    .sales-source .sales-filters h4 { margin: 0 0 .76cqw; color: #21394f; font-size: 1.03cqw; line-height: 1.25; }
+    .sales-source .sales-dashboard { display: grid; grid-template-columns: 12.35cqw minmax(0,1fr); background: #f4f5f8; }
+    .sales-source .sales-source-titlebar { padding: .89cqw 1cqw; border-bottom: 1px solid #ccdce9; background: #e4effb; }
+    .sales-source .sales-source-titlebar :is(h2,h3) { margin: 0; font-size: 1.74cqw; line-height: 1.14; color: #154e78; }
+    .sales-source .sales-filters { padding: .89cqw .75cqw; border-right: 1px solid #dfe4eb; background: #fff; }
+    .sales-source .sales-filters h4 { margin: 0 0 .82cqw; color: #21394f; font-size: 1.12cqw; line-height: 1.24; }
     .sales-source .sales-filters dl { display: grid; gap: .65cqw; }
-    .sales-source .sales-filters dt { margin-bottom: .28cqw; font-size: 1.02cqw; }
-    .sales-source .sales-filters dd { padding: .33cqw .42cqw; font-size: 1.07cqw; overflow-wrap: anywhere; }
+    .sales-source .sales-filters dt { margin-bottom: .28cqw; font-size: 1.09cqw; }
+    .sales-source .sales-filters dd { padding: .37cqw .46cqw; font-size: 1.13cqw; overflow-wrap: anywhere; }
     .sales-source-tabs { display: flex; flex-wrap: wrap; gap: .3cqw .8cqw; padding: .2cqw .8cqw 0; border-bottom: 1px solid #dfe4eb; }
-    .sales-source-tabs span { display: block; padding: .47cqw .17cqw; color: #3d4c5c; font-size: 1cqw; line-height: 1.18; }
+    .sales-source-tabs span { display: block; padding: .51cqw .19cqw; color: #3d4c5c; font-size: 1.09cqw; line-height: 1.18; }
     .sales-source-tabs span:first-child { border-bottom: 2px solid #168293; color: #0c6575; font-weight: 700; }
-    .sales-source .sales-source-body { padding: .7cqw; gap: .72cqw; }
+    .sales-source .sales-source-body { padding: .83cqw; gap: .8cqw; }
     .sales-source .sales-kpis { grid-template-columns: repeat(auto-fit,minmax(9cqw,1fr)); gap: .54cqw; }
-    .sales-source .sales-kpis p { padding: .62cqw .64cqw; font-size: 1.1cqw; background: #fff; }
-    .sales-source .sales-kpis strong { margin-top: .46cqw; font-size: 1.65cqw; color: #263d4f; text-align: center; }
-    .sales-source .sales-breakdown h3 { font-size: 1.22cqw; }
-    .sales-source .sales-breakdown table { font-size: 1.1cqw; }
-    .sales-source .sales-breakdown :is(th,td) { padding: .38cqw .34cqw; }
+    .sales-source .sales-kpis p { padding: .72cqw .78cqw; font-size: 1.17cqw; background: #fff; }
+    .sales-source .sales-kpis strong { margin-top: .53cqw; font-size: 2.02cqw; color: #263d4f; text-align: center; }
+    .sales-source .sales-breakdown h3 { font-size: 1.32cqw; }
+    .sales-source .sales-breakdown table { font-size: 1.18cqw; }
+    .sales-source .sales-breakdown :is(th,td) { padding: .43cqw .43cqw; }
     .sales-source .dashboard-match { outline: 2px solid #168293; outline-offset: -2px; background: #eaf8f8; }
     .sales-source .sales-kpis .dashboard-match { background: #f3fbfb; }
     .deck[data-page="chat"] .reply .comparison-value {
-      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
-      gap: .15cqw .64cqw; margin: 0 0 .58cqw; padding: .42cqw .68cqw;
+      display: grid; gap: .38cqw; margin: 0; padding: .68cqw .83cqw;
       border: 1px solid #489eab; border-radius: .45cqw; background: #edf9f8;
       color: #0d5f6c; font-size: 1.17cqw; line-height: 1.3;
     }
     .deck[data-page="chat"] .reply .comparison-value[hidden] { display: none; }
-    .comparison-value strong { white-space: nowrap; font-size: 1.42cqw; font-variant-numeric: tabular-nums; }
+    .comparison-value strong { white-space: nowrap; font-size: 2.05cqw; line-height: 1.13; font-variant-numeric: tabular-nums; }
     .comparison-arrow { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
     .comparison-arrow[hidden] { display: none; }
     .comparison-arrow path { fill: none; stroke: #087c86; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
@@ -403,10 +401,10 @@
     }
     .answer-check [hidden] { display: none; }
     .answer-check > h2 { margin: 0; font-size: 4.25cqw; line-height: 1.06; letter-spacing: -.05em; }
-    .check-windows { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.22fr); gap: 3.1cqw; }
-    .check-chat { grid-template-rows: auto minmax(0,1fr); }
-    .check-conversation { display: grid; align-content: start; gap: 1.65cqw; padding: 1.5cqw; }
-    .check-conversation .question-bubble { max-width: 34cqw; font-size: 1.58cqw; }
+    .check-conversation { display: grid; align-content: start; gap: 1.12cqw; padding: 1.18cqw; }
+    .check-conversation .question-bubble { max-width: 100%; padding: .72cqw .92cqw; font-size: 1.36cqw; line-height: 1.33; }
+    .check-conversation .assistant-message { gap: .56cqw; }
+    .check-conversation .assistant-mark { width: 1.58cqw; height: 1.58cqw; }
     .check-conversation .assistant-copy { flex: 1; }
     .answer-check[data-stage="0"] .check-conversation .assistant-mark { visibility: hidden; }
     .check-reply { display: grid; gap: .45cqw; }
@@ -978,7 +976,7 @@
               </dl>
             </section>
             <div class="sales-canvas">
-              <div class="sales-source-titlebar"><h3 id="check-source-title">[Демо] Анализ продаж</h3></div>
+              <div class="sales-source-titlebar"><h3 id="check-source-title">Анализ продаж</h3></div>
               <div class="sales-source-tabs"><span>Структура продаж</span><span>Динамика</span></div>
               <div class="sales-source-body">
                 <p class="sales-breakdown check-kpi">Продажи с НДС (в учете), BYN<strong id="check-source-total"></strong></p>
@@ -1746,7 +1744,7 @@
         reply: replyLines,
         match: ['Продажи с НДС за сентябрь', septemberRevenueBYN + ' BYN'],
         dashboard: {
-          title: '[Демо] Анализ продаж',
+          title: 'Анализ продаж',
           filters: [['Год', '2026'], ['Месяц', 'Сентябрь'], ['Направление продаж', 'Все']],
           tabs: ['Структура продаж', 'Динамика', 'Продажи детально']
         }
@@ -1764,7 +1762,7 @@
         columns: ['Товарная группа', 'План', 'Факт', 'Отклонение, млн', 'Отклонение, %'],
         rows: planGroups.map(([group, plan, actual]) => [group, salesMoney(plan), salesMoney(actual), signedSalesMoney(actual - plan), signedPercent.format((actual - plan) / plan)]),
         dashboard: {
-          title: '[Демо] План - Факт',
+          title: 'План - Факт',
           filters: [['Год', '2026'], ['Месяц', 'Сентябрь'], ['Направление продаж', 'Все']],
           tabs: ['В стоимостном выражении (BYN)', 'Все направления'],
           metrics: [['Выполнение плана', '−' + septemberGap + ' (' + Math.round(100 * septemberPlan.actual / septemberPlan.plan) + '%) ▼', true]],
@@ -1787,7 +1785,7 @@
         columns: ['Товарная группа', 'Июль', 'Август', 'Изм., п. п.'],
         rows: profitabilityGroups.map(([group, july, august]) => [group, changePercent.format(july), changePercent.format(august), pointsFormat.format((august - july) * 100)]),
         dashboard: {
-          title: '[Демо] Рентабельность',
+          title: 'Рентабельность',
           filters: [['Год', '2026'], ['Месяц', 'Август'], ['Направление продаж', 'Все']],
           tabs: ['Обзор', 'Распределение по группам', 'Динамика'],
           metrics: [['Рентабельность', augustProfitability, true]],
@@ -1810,7 +1808,7 @@
         columns: ['Контрагент', 'Сумма, руб.'],
         rows: debtors.map((amount, index) => ['Контрагент ' + (index + 1), decimalFormat.format(amount)]),
         dashboard: {
-          title: '[Демо] Просроченная дебиторская задолженность',
+          title: 'Просроченная дебиторская задолженность',
           filters: [['Год, месяц', '2026_08'], ['Дата отчета', '2026-08-31'], ['Возраст задолженности', '31–60, 61–90, 90+ дней']],
           metrics: [['ПДЗ, руб.', fmt.format(overdueTotal), true]],
           ageing: [['31–60', overdueBuckets[0]], ['61–90', overdueBuckets[1]], ['90+', overdueBuckets[2]]]
