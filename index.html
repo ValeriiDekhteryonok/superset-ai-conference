@@ -223,10 +223,10 @@
     .sales-demo-intro h2 { margin: 2.2cqw 0 0; font-size: 4.25cqw; line-height: 1.06; letter-spacing: -.05em; }
     .sales-demo-topics { margin-top: 2.4cqw; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25cqw; }
     .sales-demo-topics article {
-      display: grid; align-content: start; gap: .75cqw; padding: 1.7cqw 2cqw; min-height: 11cqw;
+      display: grid; grid-template-rows: auto 1fr auto; gap: .75cqw; padding: 1.7cqw 2cqw; min-height: 11cqw;
       border: 1px solid #cbd9df; border-radius: .82cqw; background: #fff;
     }
-    .sales-demo-topics article:first-child { border-color: #9dc5ce; background: #edf6f6; }
+    .sales-demo-topics article:focus-within, .sales-demo-topics article:hover { border-color: #9dc5ce; background: #edf6f6; }
     .sales-demo-topics h3 { margin: 0; font-size: 2.22cqw; line-height: 1.15; letter-spacing: -.03em; }
     .sales-demo-topics p { margin: 0; max-width: none; font-size: 1.72cqw; }
     .sales-demo-action {
@@ -241,6 +241,9 @@
       border: 1px solid #d5dfe6; border-radius: 1.35cqw; overflow: hidden; box-shadow: 0 .45cqw 1.8cqw #19395709; }
     .chat-head { display: flex; align-items: center; gap: .85cqw; min-height: 4.8cqw; padding: 0 2cqw; border-bottom: 1px solid #e6eaef; }
     .chat-head h2 { margin: 0; font-size: 1.5cqw; font-weight: 650; letter-spacing: -.03em; }
+    .chat-head h2:focus { outline: none; }
+    .chat-topic { color: #455970; font-size: 1.07cqw; line-height: 1.25; }
+    .chat-topics-button { margin-left: auto; white-space: nowrap; }
     .chat-window .assistant-mark { width: 2.25cqw; height: 2.25cqw; flex: none; margin: 0; }
     .conversation, .composer { width: 67cqw; margin-inline: auto; }
     .conversation { min-height: 0; display: grid; }
@@ -277,6 +280,9 @@
     .sales-down { color: #a53c4b; font-weight: 650; }
     .sales-answer tfoot { background: #e8f4f4; color: #154e59; font-weight: 650; }
     .sales-answer .sales-demo-action { margin-top: .2cqw; }
+    .case-answer .sales-demo-action { font-size: 1.18cqw; }
+    .case-answer tbody tr:nth-child(even) { background: #f8fafb; }
+    .case-answer tbody th { width: auto; }
     #chat[data-compare]:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1.09fr) minmax(0, 1fr); gap: 1.45cqw; }
     #chat[data-compare] .conversation { width: auto; margin-inline: 1cqw; }
     #chat[data-compare] .thread { padding-top: 1cqw; }
@@ -601,11 +607,20 @@
         <article>
           <h3>Анализ продаж</h3>
           <p>Что изменилось в продажах за месяц?</p>
-          <button type="button" class="sales-demo-action" id="sales-open-chat">Показать диалог</button>
+          <button type="button" class="sales-demo-action" data-demo-topic="sales" aria-label="Показать диалог об анализе продаж">Показать диалог</button>
         </article>
-        <article><h3>План-факт</h3><p>Где отклонение от плана больше 5%?</p></article>
-        <article><h3>Рентабельность</h3><p>У каких товарных групп снизилась валовая маржа?</p></article>
-        <article><h3>Просроченная дебиторка</h3><p>Кто в топ-5 по просрочке свыше 30 дней?</p></article>
+        <article>
+          <h3>План-факт</h3><p>Где отклонение от плана продаж больше 5%?</p>
+          <button type="button" class="sales-demo-action" data-demo-topic="plan" aria-label="Показать диалог о выполнении плана">Показать диалог</button>
+        </article>
+        <article>
+          <h3>Рентабельность</h3><p>У каких товарных групп снизилась рентабельность?</p>
+          <button type="button" class="sales-demo-action" data-demo-topic="profitability" aria-label="Показать диалог о рентабельности">Показать диалог</button>
+        </article>
+        <article>
+          <h3>Просроченная дебиторка</h3><p>У кого самая большая просрочка свыше 30 дней?</p>
+          <button type="button" class="sales-demo-action" data-demo-topic="receivables" aria-label="Показать диалог о просроченной дебиторке">Показать диалог</button>
+        </article>
       </div>
     </section>
     <section class="slide chat-slide" id="chat" aria-labelledby="chat-title" hidden>
@@ -613,7 +628,9 @@
       <div class="chat-window">
         <header class="chat-head">
           <div class="assistant-mark" aria-hidden="true"><i class="spark large"></i><i class="spark small"></i></div>
-          <h2 id="chat-title">ИИ-ассистент</h2>
+          <h2 id="chat-title" tabindex="-1">ИИ-ассистент</h2>
+          <span class="chat-topic" id="chat-topic" hidden></span>
+          <button type="button" class="sales-demo-action chat-topics-button" id="chat-back-to-topics" hidden>К вопросам</button>
         </header>
         <div class="conversation">
           <div class="greeting" id="greeting">Чем могу помочь?</div>
@@ -634,6 +651,14 @@
                     </table>
                     <button class="sales-demo-action" id="sales-check" type="button">Сверить итог с дашбордом</button>
                     <p class="sales-match" id="sales-match" role="status" hidden>Итог по продажам совпадает с дашбордом</p>
+                  </div>
+                  <div class="sales-answer case-answer" id="case-answer" hidden>
+                    <table>
+                      <caption id="case-caption"></caption>
+                      <thead><tr id="case-columns"></tr></thead>
+                      <tbody id="case-rows"></tbody>
+                    </table>
+                    <a class="sales-demo-action" id="case-source" target="_blank" rel="noopener noreferrer">Открыть дашборд в Superset</a>
                   </div>
                 </div>
                 <a class="summary-link" id="report-link" href="#report" hidden>Открыть сводку за ноябрь</a>
@@ -1065,10 +1090,72 @@
         + ' млн BYN). Продажи группы «' + worstSalesGroup.label + '» снизились на ' + salesMoney(-salesDelta(worstSalesGroup.revenue)) + ' млн BYN.'
     ];
     const replyParts = [get('answer-lead'), get('answer-detail')];
-    const chatScenarios = {
-      chat: {greeting: 'Чем могу помочь?', question, reply: replyLines},
-      summary: {greeting: 'Какой отчёт подготовить?', question: summaryQuestion, reply: summaryReply}
+    // Superset dashboard 29, dataset 137. September 2026, saved BYN plan and actual metrics.
+    const septemberPlan = {plan: 112694550, actual: 62711737.23};
+    const planGroups = [
+      ['Цельномолочная продукция', 38113320, 19301441.01],
+      ['Сухие продукты для детского питания', 17419580, 9561788.99],
+      ['Масло животное', 17506660, 10062683.78]
+    ];
+    // Superset dashboard 28, dataset 139, chart 485. July and August 2026, saved profitability metric.
+    const profitabilityGroups = [
+      ['Корма растительные (Корм для рыб)', 0.5609807602, 0.1651433692],
+      ['Приправы и пряности', 0.061313854, -0.2706787883],
+      ['Сливки сухие', 0.1112416667, -0.022677603]
+    ];
+    // Superset dashboard 25, dataset 144, chart 751. Snapshot on August 31, 2026.
+    const overdueBuckets = [39937.34, 328.86, 1631.8];
+    const debtors = [39660.14, 1473.06, 764.8];
+    const overdueTotal = overdueBuckets.reduce((total, value) => total + value, 0);
+    const decimalFormat = new Intl.NumberFormat('ru-RU', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+    const pointsFormat = new Intl.NumberFormat('ru-RU', {maximumFractionDigits: 1, signDisplay: 'always'});
+    const signedPercent = new Intl.NumberFormat('ru-RU', {style: 'percent', maximumFractionDigits: 1, signDisplay: 'always'});
+    const demoTopics = {
+      sales: {
+        title: 'Анализ продаж',
+        question,
+        reply: replyLines
+      },
+      plan: {
+        title: 'План-факт',
+        question: 'Какие товарные группы отклонились от плана продаж больше чем на 5% в сентябре 2026 года? Покажи самые крупные отклонения в BYN.',
+        reply: [
+          'План продаж за сентябрь выполнен на ' + changePercent.format(septemberPlan.actual / septemberPlan.plan)
+            + '. До плана не хватило ' + salesMoney(septemberPlan.plan - septemberPlan.actual) + ' млн BYN.',
+          'Отклонение больше 5% у 31 группы с ненулевым планом. Ниже три крупнейших отклонения по сумме.'
+        ],
+        caption: 'Продажи с НДС, млн BYN',
+        columns: ['Товарная группа', 'План', 'Факт', 'Отклонение, млн', 'Отклонение, %'],
+        rows: planGroups.map(([group, plan, actual]) => [group, salesMoney(plan), salesMoney(actual), signedSalesMoney(actual - plan), signedPercent.format((actual - plan) / plan)]),
+        source: 'https://superset-mcp.jukola.local/superset/dashboard/plan_fact_analysis/'
+      },
+      profitability: {
+        title: 'Рентабельность',
+        question: 'У каких товарных групп рентабельность в августе 2026 года снизилась сильнее всего по сравнению с июлем?',
+        reply: [
+          'В августе рентабельность снизилась у 12 товарных групп с положительной выручкой в обоих месяцах.',
+          'Общая рентабельность выросла с ' + changePercent.format(-0.0046190194) + ' до ' + changePercent.format(0.0498062011) + '.'
+        ],
+        caption: 'Рентабельность по метрике дашборда',
+        columns: ['Товарная группа', 'Июль', 'Август', 'Изм., п. п.'],
+        rows: profitabilityGroups.map(([group, july, august]) => [group, changePercent.format(july), changePercent.format(august), pointsFormat.format((august - july) * 100)]),
+        source: 'https://superset-mcp.jukola.local/superset/dashboard/sales_profitability/'
+      },
+      receivables: {
+        title: 'Просроченная дебиторка',
+        question: 'Сколько задолженности просрочено больше чем на 30 дней на 31 августа 2026 года? Покажи крупнейших должников.',
+        reply: [
+          'На 31 августа просрочка свыше 30 дней составила ' + fmt.format(overdueTotal) + ' руб. по ' + debtors.length + ' контрагентам.',
+          'На крупнейшего должника приходится ' + changePercent.format(debtors[0] / overdueTotal) + ' суммы. Названия обезличены для показа.'
+        ],
+        caption: 'Просрочка свыше 30 дней на 31 августа 2026 года',
+        columns: ['Контрагент', 'Сумма, руб.'],
+        rows: debtors.map((amount, index) => ['Контрагент ' + (index + 1), decimalFormat.format(amount)]),
+        source: 'https://superset-mcp.jukola.local/superset/dashboard/dz/'
+      }
     };
+    const demoOrder = Object.keys(demoTopics);
+    const summaryChat = {greeting: 'Какой отчёт подготовить?', question: summaryQuestion, reply: summaryReply};
 
     const dailySales = {plan: 45, actual: 38, gapInRetail: 6};
     get('daily-percent').textContent = Math.round(dailySales.actual / dailySales.plan * 100) + '%';
@@ -1087,6 +1174,10 @@
     const salesSource = get('sales-source');
     const salesCheck = get('sales-check');
     const salesMatch = get('sales-match');
+    const caseAnswer = get('case-answer');
+    const chatTopic = get('chat-topic');
+    const backToTopics = get('chat-back-to-topics');
+    let activeTopic = demoOrder[0];
     const scheduleForm = get('schedule-form');
     const schedulePrompt = get('schedule-prompt');
     const scheduleDate = get('schedule-date');
@@ -1254,13 +1345,37 @@
       cueScheduleStep();
       schedulePreview.focus({preventScroll:true});
     });
-    const currentChat = () => chatScenarios[pages[activeSlide]] ?? chatScenarios.chat;
-    const isSalesChat = () => pages[activeSlide] === 'chat';
+    const isDemoChat = () => pages[activeSlide] === 'chat';
     const isSummary = () => pages[activeSlide] === 'summary';
+    const currentChat = () => isSummary() ? summaryChat : demoTopics[activeTopic];
     let summaryOpened = false;
-    function openSalesChat() {
+    function openDemoChat(topic) {
+      activeTopic = topic;
       salesIntro.hidden = true;
       chat.hidden = false;
+      resetChat();
+      get('chat-title').focus({preventScroll:true});
+    }
+    function openDemoTopics() {
+      salesIntro.hidden = false;
+      chat.hidden = true;
+      resetChat();
+      salesIntro.querySelector(`[data-demo-topic="${activeTopic}"]`).focus({preventScroll:true});
+    }
+    function showCaseAnswer(scenario) {
+      get('case-caption').textContent = scenario.caption;
+      const headings = scenario.columns.map(title => {
+        const heading = document.createElement('th');
+        heading.scope = 'col';
+        heading.textContent = title;
+        return heading;
+      });
+      get('case-columns').replaceChildren(...headings);
+      const rows = get('case-rows');
+      rows.replaceChildren();
+      for (const [label, ...values] of scenario.rows) addSalesRow(rows, label, values);
+      get('case-source').href = scenario.source;
+      caseAnswer.hidden = false;
     }
     function showSalesEvidence() {
       chat.dataset.compare = '';
@@ -1275,11 +1390,15 @@
       chat.dataset.step = 'empty';
       reportLink.hidden = true;
       salesAnswer.hidden = true;
+      caseAnswer.hidden = true;
       salesSource.hidden = true;
       salesCheck.hidden = false;
       salesMatch.hidden = true;
       const scenario = currentChat();
-      get('greeting').textContent = scenario.greeting;
+      chatTopic.hidden = !isDemoChat();
+      backToTopics.hidden = !isDemoChat();
+      chatTopic.textContent = scenario.title ?? '';
+      get('greeting').textContent = scenario.greeting ?? 'Чем могу помочь?';
       get('question-bubble').textContent = scenario.question;
       draft.textContent = '';
       get('greeting').hidden = false;
@@ -1365,9 +1484,11 @@
       const reply = get('reply');
       reply.hidden = false;
       reply.removeAttribute('aria-busy');
-      replyParts.forEach((part, i) => { part.textContent = currentChat().reply[i]; });
+      const scenario = currentChat();
+      replyParts.forEach((part, i) => { part.textContent = scenario.reply[i]; });
       reportLink.hidden = !isSummary();
-      salesAnswer.hidden = !isSalesChat();
+      salesAnswer.hidden = !isDemoChat() || activeTopic !== 'sales';
+      if (isDemoChat() && scenario.rows) showCaseAnswer(scenario);
     }
     function showPage() {
       const reportOpen = location.hash === '#report';
@@ -1391,8 +1512,9 @@
         updateSchedule();
       }
       daily.hidden = page !== 'daily';
+      if (page === 'chat') activeTopic = demoOrder[0];
       salesIntro.hidden = page !== 'chat';
-      chat.hidden = reportOpen || !salesIntro.hidden || !Object.hasOwn(chatScenarios, page);
+      chat.hidden = reportOpen || page !== 'summary';
       viewer.hidden = !reportOpen;
       deck.dataset.page = reportOpen ? 'report' : page;
       window.scrollTo(0, 0);
@@ -1451,12 +1573,16 @@
           return;
         }
       }
-      if (!salesIntro.hidden) return openSalesChat();
+      if (!salesIntro.hidden) return openDemoChat(demoOrder[0]);
       if (!chat.hidden) {
         if (chat.dataset.step === 'empty') return typeQuestion();
         if (chat.dataset.step === 'ready') return sendQuestion();
         if (chat.dataset.step !== 'answer') return;
-        if (isSalesChat() && salesSource.hidden) return showSalesEvidence();
+        if (isDemoChat()) {
+          if (activeTopic === 'sales' && salesSource.hidden) return showSalesEvidence();
+          const nextTopic = demoOrder[demoOrder.indexOf(activeTopic) + 1];
+          if (nextTopic) return openDemoChat(nextTopic);
+        }
         if (isSummary() && !summaryOpened) return reportLink.click();
       }
       if (!schedule.hidden && schedulePreview.hidden) {
@@ -1476,7 +1602,10 @@
       if (!finishActiveStep()) nextSlide();
     };
     action.onclick = advance;
-    get('sales-open-chat').onclick = openSalesChat;
+    for (const button of salesIntro.querySelectorAll('[data-demo-topic]')) {
+      button.onclick = () => openDemoChat(button.dataset.demoTopic);
+    }
+    backToTopics.onclick = openDemoTopics;
     salesCheck.onclick = showSalesEvidence;
     deck.addEventListener('click', event => {
       if (event.target.closest('nav, button, a, .report-viewer') || window.getSelection()?.toString()) return;
