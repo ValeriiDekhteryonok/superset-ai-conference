@@ -333,6 +333,17 @@
     .sales-down { color: #a53c4b; font-weight: 650; }
     .sales-answer tfoot { background: #e8f4f4; color: #154e59; font-weight: 650; }
     .sales-answer .sales-demo-action { margin-top: .2cqw; }
+    #sales-answer { grid-template-columns: minmax(0,1.9fr) minmax(0,1fr); align-items: start; gap: .55cqw 1.1cqw; }
+    #sales-answer-table tbody th { width: 43%; }
+    #sales-answer table caption { color: #23465d; font-size: 1.32cqw; font-weight: 650; }
+    #sales-check { grid-column: 1 / -1; }
+    .sales-calculation { min-width: 0; }
+    .sales-calculation table { font-size: 1.24cqw; }
+    .sales-calculation :is(th,td) { padding: .5cqw .48cqw; }
+    .sales-calculation thead th:not(:first-child) { white-space: normal; }
+    .sales-calculation tbody th { width: auto; }
+    .sales-calculation tbody tr:nth-child(2) { background: #e8f4f4; color: #154e59; font-weight: 700; }
+    .sales-calculation small { display: block; margin-top: .58cqw; color: #455970; font-size: 1.13cqw; line-height: 1.3; }
     .case-answer .sales-demo-action { font-size: 1.18cqw; }
     .case-answer tbody tr:nth-child(even) { background: #f8fafb; }
     .case-answer tbody th { width: auto; }
@@ -969,11 +980,19 @@
                   <p><strong id="answer-lead"></strong></p><p id="answer-detail"></p>
                   <div class="sales-answer" id="sales-answer" hidden>
                     <table id="sales-answer-table">
-                      <caption>Продажи с НДС, млн BYN. Изменение рассчитано до округления.</caption>
-                      <thead><tr><th scope="col">Товарная группа</th><th scope="col">Август</th><th scope="col">Сентябрь</th><th scope="col">Изменение</th></tr></thead>
+                      <caption>Продажи с НДС по группам, млн BYN</caption>
+                      <thead><tr><th scope="col">Товарная группа</th><th scope="col">Август</th><th scope="col">Сентябрь</th><th scope="col">Изм., млн</th><th scope="col">Изм., %</th></tr></thead>
                       <tbody id="sales-answer-rows"></tbody>
-                      <tfoot><tr><th scope="row">Итого</th><td id="sales-table-before"></td><td id="sales-table-total"></td><td id="sales-table-change"></td></tr></tfoot>
+                      <tfoot><tr><th scope="row">Итого</th><td id="sales-table-before"></td><td id="sales-table-total"></td><td id="sales-table-change"></td><td id="sales-table-rate"></td></tr></tfoot>
                     </table>
+                    <div class="sales-calculation">
+                      <table>
+                        <caption>Расчёт по итогам</caption>
+                        <thead><tr><th scope="col">Период</th><th scope="col">Продажи с НДС, BYN</th><th scope="col">Вес, кг</th></tr></thead>
+                        <tbody id="sales-calculation-rows"></tbody>
+                      </table>
+                      <small>Изменения рассчитаны до округления.</small>
+                    </div>
                     <button class="sales-demo-action" id="sales-check" type="button">Сверить итог с дашбордом</button>
                   </div>
                   <div class="sales-answer case-answer" id="case-answer" hidden>
@@ -1685,6 +1704,9 @@
     const salesMoney = value => moneyFormat.format(value / 1e6);
     const salesTonnes = value => weightFormat.format(value / 1000);
     const salesDelta = ([august, september]) => september - august;
+    const salesChangeRate = totals => salesDelta(totals) / totals[0];
+    const changePercent = new Intl.NumberFormat('ru-RU', {style: 'percent', maximumFractionDigits: 1});
+    const signedPercent = new Intl.NumberFormat('ru-RU', {style: 'percent', maximumFractionDigits: 1, signDisplay: 'always'});
     const signedSalesMoney = value => (value < 0 ? '−' : value > 0 ? '+' : '') + salesMoney(Math.abs(value));
     function addSalesRow(body, label, values) {
       const row = body.insertRow();
@@ -1698,8 +1720,8 @@
     const salesAnswerRows = get('sales-answer-rows');
     for (const {label, revenue} of salesGroups) {
       const change = salesDelta(revenue);
-      const row = addSalesRow(salesAnswerRows, label, [...revenue.map(salesMoney), signedSalesMoney(change)]);
-      row.lastElementChild.className = change < 0 ? 'sales-down' : 'sales-up';
+      const row = addSalesRow(salesAnswerRows, label, [...revenue.map(salesMoney), signedSalesMoney(change), signedPercent.format(salesChangeRate(revenue))]);
+      for (const cell of Array.from(row.cells).slice(-2)) cell.className = change < 0 ? 'sales-down' : 'sales-up';
     }
     const salesSourceRows = get('sales-source-rows');
     for (const {label, revenue, volume} of salesGroups) {
@@ -1707,13 +1729,22 @@
     }
     const septemberTotal = salesMoney(salesRevenue[1]);
     const septemberRevenueBYN = fmt.format(Math.round(salesRevenue[1]));
+    const septemberVolumeKg = fmt.format(Math.round(salesVolume[1]));
     const septemberWeight = salesTonnes(salesVolume[1]);
+    const revenueChange = signedPercent.format(salesChangeRate(salesRevenue));
+    const volumeChange = signedPercent.format(salesChangeRate(salesVolume));
     get('sales-table-before').textContent = salesMoney(salesRevenue[0]);
     get('sales-table-total').textContent = septemberTotal;
     get('sales-table-change').textContent = signedSalesMoney(salesDelta(salesRevenue));
+    get('sales-table-rate').textContent = revenueChange;
+    const salesCalculationRows = get('sales-calculation-rows');
+    addSalesRow(salesCalculationRows, 'Август', [salesRevenue[0], salesVolume[0]].map(value => fmt.format(Math.round(value))));
+    addSalesRow(salesCalculationRows, 'Сентябрь', [septemberRevenueBYN, septemberVolumeKg]);
+    addSalesRow(salesCalculationRows, 'Разница', [salesRevenue, salesVolume].map(totals => signed(Math.round(salesDelta(totals)))));
+    addSalesRow(salesCalculationRows, 'Изм., %', [revenueChange, volumeChange]);
     get('sales-source-total').textContent = septemberRevenueBYN;
     get('sales-source-group-total').textContent = septemberTotal;
-    get('sales-source-volume').textContent = fmt.format(Math.round(salesVolume[1]));
+    get('sales-source-volume').textContent = septemberVolumeKg;
     get('sales-source-group-volume').textContent = septemberWeight;
     get('sales-superset-logo').src = document.querySelector('.mcp-source img').src;
     get('check-superset-logo').src = get('sales-superset-logo').src;
@@ -1755,15 +1786,11 @@
       answerCheck.dataset.changingFilter = '';
       checkTransition = setTimeout(finishCheckTransition, 280);
     }
-    const changePercent = new Intl.NumberFormat('ru-RU', {style: 'percent', maximumFractionDigits: 1});
-    const changeFromAugust = totals => changePercent.format(salesDelta(totals) / totals[0]);
     const rankedSalesGroups = salesGroups.slice(0, -1).sort((first, second) => salesDelta(second.revenue) - salesDelta(first.revenue));
     const bestSalesGroup = rankedSalesGroups[0];
-    const worstSalesGroup = rankedSalesGroups[rankedSalesGroups.length - 1];
     const replyLines = [
-      'В сентябре продажи с НДС выросли на ' + changeFromAugust(salesRevenue) + ' к августу, а вес продаж на ' + changeFromAugust(salesVolume) + '.',
-      'Самый большой вклад в рост у группы «' + bestSalesGroup.label + '» (' + signedSalesMoney(salesDelta(bestSalesGroup.revenue))
-        + ' млн BYN). Продажи группы «' + worstSalesGroup.label + '» снизились на ' + salesMoney(-salesDelta(worstSalesGroup.revenue)) + ' млн BYN.'
+      'В сентябре продажи с НДС выросли на ' + changePercent.format(salesChangeRate(salesRevenue)) + ' к августу, а вес увеличился на ' + changePercent.format(salesChangeRate(salesVolume)) + '.',
+      'Самый большой вклад в рост у группы «' + bestSalesGroup.label + '» (' + signedSalesMoney(salesDelta(bestSalesGroup.revenue)) + ' млн BYN).'
     ];
     const replyParts = [get('answer-lead'), get('answer-detail')];
     // Superset dashboard 29, dataset 137. September 2026, saved BYN plan and actual metrics.
@@ -1832,7 +1859,6 @@
     const overdueTotal = overdueBuckets.reduce((total, value) => total + value, 0);
     const decimalFormat = new Intl.NumberFormat('ru-RU', {minimumFractionDigits: 2, maximumFractionDigits: 2});
     const pointsFormat = new Intl.NumberFormat('ru-RU', {maximumFractionDigits: 1, signDisplay: 'always'});
-    const signedPercent = new Intl.NumberFormat('ru-RU', {style: 'percent', maximumFractionDigits: 1, signDisplay: 'always'});
     const planDeviation = (plan, actual) => signedPercent.format((actual - plan) / plan);
     const [planGroup, groupPlan, groupActual] = planGroups[0];
     const [profitGroup, julyRate, augustRate] = profitabilityGroups[0];
@@ -1843,7 +1869,7 @@
         title: 'Анализ продаж',
         question,
         reply: replyLines,
-        match: ['Продажи с НДС за сентябрь', septemberRevenueBYN + ' BYN'],
+        match: ['Продажи с НДС за сентябрь', septemberRevenueBYN + ' BYN', revenueChange + ' к августу'],
         dashboard: {
           title: 'Анализ продаж',
           filters: [['Год', '2026'], ['Месяц', 'Сентябрь'], ['Направление продаж', 'Все']],
