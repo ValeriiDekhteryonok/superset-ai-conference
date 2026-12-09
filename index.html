@@ -71,7 +71,7 @@
         linear-gradient(var(--stroke),var(--stroke)) right bottom / 2px 36%;
       background-repeat: no-repeat;
     }
-    .pairing, .dashboard-questions, .mechanism { padding: 3.8cqw 5.2cqw; }
+    .pairing, .dashboard-questions, .monday, .mechanism { padding: 3.8cqw 5.2cqw; }
     :is(.pairing, .dashboard-questions, .mechanism) h2 { margin: 2.2cqw 0 0; font-size: 4.45cqw; line-height: 1.06; letter-spacing: -.052em; font-weight: 720; }
     .pairing-lead { max-width: none; margin: 1.15cqw 0 0; font-size: 2.24cqw; line-height: 1.28; }
     .pairing-lead strong { color: #173c5b; font-weight: 700; }
@@ -130,6 +130,43 @@
     .tail-labels strong { display: block; font-size: 1.53cqw; color: #173c5b; }
     .questions-foot { max-width: none; margin: 1.3cqw 0 0; padding-left: 1cqw; border-left: .24cqw solid #278389; font-size: 1.51cqw; line-height: 1.32; }
     .questions-foot strong { color: #173c5b; font-weight: 700; }
+    .monday h2 { margin: 2.25cqw 0 0; color: #175c73; font-size: 2.03cqw; line-height: 1.15; font-weight: 700; }
+    .monday-question {
+      max-width: none; margin: .95cqw 0 0; color: #122541;
+      font-size: 3.48cqw; line-height: 1.08; letter-spacing: -.047em; font-weight: 720;
+    }
+    .monday-question strong { color: #075a9c; font-weight: inherit; white-space: nowrap; }
+    .monday-routes { display: grid; gap: 1.12cqw; margin-top: 2.6cqw; }
+    .monday-route {
+      display: grid; grid-template-columns: 13.5cqw minmax(0, 1fr) 14cqw; align-items: center;
+      gap: 1.55cqw; min-height: 8.6cqw; padding: 1.3cqw 1.55cqw;
+      border: 1px solid #cbd9df; border-radius: .82cqw; background: #fff;
+    }
+    .monday-route[hidden] { visibility: hidden; }
+    .monday-route--agent { border-color: #b0d1d6; background: #eaf5f5; }
+    .monday-route h3 { margin: 0; font-size: 1.78cqw; font-weight: 710; line-height: 1.13; letter-spacing: -.025em; }
+    .monday-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .85cqw; margin: 0; padding: 0; list-style: none; }
+    .monday-route--agent .monday-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .monday-steps li {
+      position: relative; display: grid; place-items: center; min-height: 3.65cqw; padding: .55cqw .15cqw;
+      border: 1px solid #d5e0e6; border-radius: .42cqw; background: #f5f8fa;
+      color: #29475d; font-size: 1.42cqw; line-height: 1.14; font-weight: 580; text-align: center;
+    }
+    .monday-route--agent .monday-steps li { border-color: #bbd5d9; background: #fff; color: #144a56; }
+    .monday-steps li + li::before {
+      content: ''; position: absolute; top: 50%; left: -.62cqw; width: .3cqw; height: .3cqw;
+      border: solid #527080; border-width: .095cqw .095cqw 0 0; transform: translateY(-50%) rotate(45deg);
+    }
+    .monday-time { display: grid; gap: .25cqw; padding-left: 1.25cqw; border-left: 1px solid #c4d6dc; color: #38536b; font-size: 1.37cqw; }
+    .monday-time strong { color: #173c5b; font-size: 2.08cqw; line-height: 1.08; letter-spacing: -.025em; }
+    .monday-route--agent .monday-time strong { color: #0c6466; }
+    @media (prefers-reduced-motion: no-preference) {
+      .monday:not([hidden]) .monday-route:not([hidden]) { animation: monday-route-in .42s ease-out both; }
+      @keyframes monday-route-in {
+        from { opacity: 0; transform: translateY(.65cqw); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    }
     .diagram {
       margin: 2.5cqw 0 0; height: 23cqw; display: grid;
       grid-template-columns: 24% minmax(0,1fr) 35%; align-items: center;
@@ -437,6 +474,24 @@
       <p class="questions-foot"><strong>Сотни метрик × десятки срезов × разные роли.</strong> Новый срез требует заявки аналитику и ожидания,<br>
         а вопросы меняются быстрее, чем дорабатывают дашборд.</p>
     </section>
+    <section class="slide monday" id="monday-question" aria-labelledby="monday-title" hidden>
+      <img class="brand" alt="Юкола-Инфо" width="523" height="166">
+      <h2 id="monday-title">Вопрос в понедельник утром</h2>
+      <p class="monday-question">Почему маржа упала на <strong>2 п.&nbsp;п.</strong><br>
+        и какие клиенты сильнее всего повлияли на снижение?</p>
+      <div class="monday-routes" aria-live="polite">
+        <section class="monday-route" aria-labelledby="monday-analyst" hidden>
+          <h3 id="monday-analyst">Запрос аналитику</h3>
+          <ol class="monday-steps" role="list"><li>Запрос</li><li>Выгрузка</li><li>Сверка</li><li>Уточнение</li></ol>
+          <div class="monday-time"><strong>Часы</strong><span>иногда дни</span></div>
+        </section>
+        <section class="monday-route monday-route--agent" aria-labelledby="monday-agent" hidden>
+          <h3 id="monday-agent">Вопрос агенту</h3>
+          <ol class="monday-steps" role="list"><li>Вопрос обычным языком</li><li>Первый разбор по клиентам</li></ol>
+          <div class="monday-time"><span>Первый ответ</span><strong>за минуты</strong></div>
+        </section>
+      </div>
+    </section>
     <section class="slide mechanism" id="mcp" aria-labelledby="mechanism-title" hidden>
       <img class="brand" id="mechanism-brand" alt="Юкола-Инфо" width="523" height="166">
       <h2 id="mechanism-title">Как ИИ получает данные из Superset</h2>
@@ -626,7 +681,7 @@
       </article>
     </section>
     <nav class="navigation" aria-label="Управление презентацией">
-      <span class="count" aria-live="polite">1 / 8</span>
+      <span class="count" aria-live="polite">1 / 9</span>
       <button id="back" type="button" aria-label="Предыдущий слайд" title="Предыдущий слайд" disabled><i class="chevron" aria-hidden="true"></i></button>
       <button id="forward" type="button" aria-label="Следующий слайд" title="Следующий слайд"><i class="chevron" aria-hidden="true"></i></button>
     <button class="fullscreen" id="fullscreen" type="button" aria-label="На весь экран" title="На весь экран" hidden>
@@ -704,14 +759,15 @@
     const cover = document.getElementById('cover');
     const pairing = document.getElementById('dashboard-agent');
     const dashboardQuestions = document.getElementById('dashboard-questions');
+    const monday = document.getElementById('monday-question');
     const mechanism = document.getElementById('mcp');
     const chat = document.getElementById('chat');
     const schedule = document.getElementById('schedule');
     const daily = document.getElementById('daily');
-    const pages = ['cover', 'dashboard-agent', 'dashboard-questions', 'mcp', 'chat', 'summary', 'schedule', 'daily'];
+    const pages = ['cover', 'dashboard-agent', 'dashboard-questions', 'monday-question', 'mcp', 'chat', 'summary', 'schedule', 'daily'];
     const back = document.getElementById('back');
     const forward = document.getElementById('forward');
-    for (const slide of [pairing, dashboardQuestions, mechanism, chat, schedule, daily]) slide.querySelector('.brand').src = cover.querySelector('.brand').src;
+    for (const slide of [pairing, dashboardQuestions, monday, mechanism, chat, schedule, daily]) slide.querySelector('.brand').src = cover.querySelector('.brand').src;
     // The mini-dashboard and the scripted chat share illustrative monthly revenue, in thousands of BYN.
     const revenue = [
       { month: 'Янв', inMonth: 'январе', value: 430 },
@@ -1126,6 +1182,8 @@
       cover.hidden = page !== 'cover';
       pairing.hidden = page !== 'dashboard-agent';
       dashboardQuestions.hidden = page !== 'dashboard-questions';
+      monday.hidden = page !== 'monday-question';
+      if (!monday.hidden) monday.querySelectorAll('.monday-route').forEach(route => { route.hidden = true; });
       mechanism.hidden = page !== 'mcp';
       schedule.hidden = page !== 'schedule';
       if (!schedule.hidden) {
@@ -1185,6 +1243,13 @@
     }
 
     function advance() {
+      if (!monday.hidden) {
+        const nextRoute = monday.querySelector('.monday-route[hidden]');
+        if (nextRoute) {
+          nextRoute.hidden = false;
+          return;
+        }
+      }
       if (!chat.hidden) {
         if (chat.dataset.step === 'empty') return typeQuestion();
         if (chat.dataset.step === 'ready') return sendQuestion();
