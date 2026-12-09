@@ -327,7 +327,7 @@
     .deck[data-page="chat"] .assistant-message .assistant-mark { flex: none; margin: 0; }
     .deck[data-page="chat"] .reply p { font-size: 1.47cqw; line-height: 1.32; }
     .deck[data-page="chat"] .reply p + p { margin-top: .3cqw; }
-    .deck[data-page="chat"] .chat-slide:is([data-step="question"],[data-step="answer"]) .composer { display: none; }
+    .deck[data-page="chat"] .chat-slide[data-step="answer"] .composer { display: none; }
     .sales-answer { margin-top: .65cqw; display: grid; gap: .52cqw; }
     .sales-answer table { width: 100%; border-collapse: collapse; font-size: 1.32cqw; line-height: 1.24; font-variant-numeric: tabular-nums; }
     .sales-answer caption { padding: 0 0 .54cqw; text-align: left; color: #455970; font-size: 1.19cqw; }
@@ -2387,8 +2387,7 @@
       delete chat.dataset.instant;
       delete chat.dataset.compare;
       const topic = chatTopics.get(pages[activeSlide]);
-      const quick = Boolean(topic && topic !== 'sales');
-      chat.dataset.step = quick ? 'question' : 'empty';
+      chat.dataset.step = 'empty';
       salesAnswer.hidden = true;
       caseAnswer.hidden = true;
       salesSource.hidden = true;
@@ -2401,9 +2400,9 @@
       get('greeting').textContent = scenario.greeting ?? 'Чем могу помочь?';
       get('question-bubble').textContent = scenario.question;
       draft.textContent = '';
-      get('greeting').hidden = quick;
-      get('thread').hidden = !quick;
-      get('work-status').hidden = quick;
+      get('greeting').hidden = false;
+      get('thread').hidden = true;
+      get('work-status').hidden = false;
       get('reply').hidden = true;
       get('reply').removeAttribute('aria-busy');
       for (const part of replyParts) part.textContent = '';
@@ -2497,6 +2496,7 @@
       const returningToSummary = !viewer.hidden && location.hash === '#summary';
       const slug = location.hash.slice(1).replace(/^questions-/, 'chat-');
       const pageId = reportOpen ? 'summary' : mcpOpen ? 'monday-question' : slug === 'data-preparation' ? 'takeaways' : slug;
+      const previousSlide = activeSlide;
       activeSlide = Math.max(0, pages.indexOf(pageId));
       const page = pages[activeSlide];
       const view = reportOpen ? 'report' : page === 'chat' ? 'sales-demo-intro' : chatTopics.has(page) ? 'chat' : page;
@@ -2538,6 +2538,7 @@
       chapterName.textContent = chapters.findLast(({start}) => start <= activeSlide).name;
       progressTrack.style.setProperty('--progress', (activeSlide + 1) / pages.length * 100 + '%');
       resetChat();
+      if (!chat.hidden && activeSlide >= previousSlide) revealedChats.delete(page);
       const revealed = revealedChats.get(page);
       if (revealed) {
         finishReply();
@@ -2632,7 +2633,6 @@
       }
       if (!chat.hidden) {
         if (chat.dataset.step === 'empty') return typeQuestion();
-        if (chat.dataset.step === 'question') return finishReply();
         if (chat.dataset.step === 'ready') return sendQuestion();
         if (chat.dataset.step !== 'answer') return;
         if (salesSource.hidden) return showDemoDashboard();
