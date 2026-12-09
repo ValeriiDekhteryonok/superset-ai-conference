@@ -484,6 +484,43 @@
     .conference-slide [hidden] { display: none; }
     .conference-slide > header h2 { margin: 0; font-size: 4.15cqw; line-height: 1.08; letter-spacing: -.05em; text-wrap: balance; }
     .conference-slide > header p { margin: .6cqw 0 0; font-size: 1.47cqw; max-width: none; }
+    #data-model > header p { margin-top: .95cqw; font-size: 1.84cqw; }
+    .model-flow {
+      --flow-gap: 2.6cqw; --branch-gap: .9cqw; --flow-line: #5b889b;
+      display: grid; grid-template-columns: minmax(0,.68fr) minmax(0,1.63fr) minmax(0,1fr) minmax(0,.94fr) minmax(0,1.03fr);
+      align-items: center; gap: var(--flow-gap); margin-top: 2.6cqw;
+    }
+    .model-node {
+      position: relative; display: grid; align-content: center; gap: .55cqw; min-width: 0;
+      padding: 1.45cqw 1.15cqw; border: 1px solid var(--line); border-radius: .82cqw;
+      background: #fff; box-shadow: var(--panel-shadow);
+    }
+    .model-node h3 { margin: 0; font-size: 1.85cqw; line-height: 1.14; letter-spacing: -.025em; }
+    .model-node p { margin: 0; color: #435b72; font-size: 1.36cqw; line-height: 1.29; }
+    .model-input { text-align: center; }
+    .model-prep { padding: 1.7cqw 1.55cqw; background: var(--stage); color: #fff; border-color: #244e68; }
+    .model-prep h3 { font-size: 2.18cqw; }
+    .model-prep ul { display: grid; gap: .65cqw; margin: .4cqw 0 0; padding: 0; list-style: none; }
+    .model-prep li { padding-top: .63cqw; border-top: 1px solid #d5edf053; font-size: 1.4cqw; line-height: 1.24; color: #d7ecf4; }
+    .model-branch { position: relative; display: grid; grid-template-rows: 1fr 1fr; gap: var(--branch-gap); }
+    .model-branch .model-node { background: #ecf7f7; border-color: #b6d7da; }
+    .model-branch::before, .model-branch::after {
+      content: ''; position: absolute; top: calc(25% - var(--branch-gap) / 4); bottom: calc(25% - var(--branch-gap) / 4);
+      width: calc(var(--flow-gap) / 2); border-block: 1.5px solid var(--flow-line);
+    }
+    .model-branch::before { right: 100%; border-left: 1.5px solid var(--flow-line); }
+    .model-branch::after { left: 100%; border-right: 1.5px solid var(--flow-line); }
+    .model-prep::after, .model-link {
+      position: absolute; top: 50%; left: 100%; width: var(--flow-gap); border-top: 1.5px solid var(--flow-line);
+    }
+    .model-prep::after { content: ''; width: calc(var(--flow-gap) / 2); }
+    .model-link--merge { left: auto; right: 100%; width: calc(var(--flow-gap) / 2); }
+    .model-link::after, .model-branch .model-node::before {
+      content: ''; position: absolute; width: .44cqw; aspect-ratio: 1; border: 1.5px solid var(--flow-line);
+      border-width: 1.5px 1.5px 0 0; transform: translateY(-50%) rotate(45deg);
+    }
+    .model-link::after { right: .15cqw; }
+    .model-branch .model-node::before { top: 50%; left: -.57cqw; }
     .conference-body { display: grid; align-content: start; gap: 1.1cqw; min-width: 0; }
     .conference-slide :is(.conference-panel, .conference-callout) p,
     .conference-slide .conference-body > p { margin: 0; max-width: none; font-size: 1.65cqw; line-height: 1.37; }
@@ -893,6 +930,39 @@
           </div>
           <div class="monday-time"><span>Первый разбор</span><strong>за минуты</strong></div>
           <p class="mcp-caption">Агент через MCP запрашивает данные в Superset и на их основе объясняет, какие клиенты повлияли на маржу.</p>
+        </section>
+      </div>
+    </section>
+    <section class="slide conference-slide" id="data-model" aria-labelledby="data-model-title" hidden>
+      <img class="brand" alt="Юкола-Инфо" width="523" height="166">
+      <header>
+        <h2 id="data-model-title">Агент работает на той же модели данных</h2>
+        <p>Естественный язык ускоряет доступ к данным. Определения метрик и правила доступа задаёт модель.</p>
+      </header>
+      <div class="model-flow" role="group" aria-label="Данные проходят подготовку. Дашборд и агент используют одну модель, чтобы показать результат и объяснить его.">
+        <section class="model-node model-input">
+          <h3>Данные</h3>
+          <span class="model-link" aria-hidden="true"></span>
+        </section>
+        <section class="model-node model-prep">
+          <h3>Подготовка<br>и модель данных</h3>
+          <ul>
+            <li>Единые определения метрик</li>
+            <li>Справочники номенклатуры и клиентов</li>
+            <li>Права доступа</li>
+          </ul>
+        </section>
+        <div class="model-branch">
+          <section class="model-node"><h3>Дашборд</h3><p>Показатели и графики</p></section>
+          <section class="model-node"><h3>ИИ-агент</h3><p>Ответ на вопрос</p></section>
+        </div>
+        <section class="model-node">
+          <span class="model-link model-link--merge" aria-hidden="true"></span>
+          <h3>Результат</h3><p>Цифры и отклонения</p>
+          <span class="model-link" aria-hidden="true"></span>
+        </section>
+        <section class="model-node">
+          <h3>Пояснение</h3><p>Что повлияло на результат и что проверить</p>
         </section>
       </div>
     </section>
@@ -1907,7 +1977,7 @@
     const conferenceSlides = new Map(Array.from(document.querySelectorAll('.conference-slide'), slide => [slide.id, slide]));
     for (const slide of conferenceSlides.values()) slide.querySelector('.brand').src = cover.querySelector('.brand').src;
     const pages = [
-      'cover', 'dashboard-agent', 'dashboard-questions', 'monday-question',
+      'cover', 'dashboard-agent', 'dashboard-questions', 'monday-question', 'data-model',
       'chat', ...chatTopics.keys(), 'answer-check',
       'plan-gap', 'variance', 'verify-causes', 'anomaly-intro', 'anomaly-demo', 'anomaly-patterns',
       'cfo-decision', 'reserve', 'decision-boundary', 'proactive', 'schedule', 'daily', 'summary',
