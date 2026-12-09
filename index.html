@@ -263,17 +263,26 @@
       text-underline-offset: .16em; cursor: pointer;
     }
     .chat-slide {
+      display: grid; grid-template-rows: auto minmax(0,1fr); gap: 1cqw;
       padding: 2.7cqw 4.65cqw 6.9cqw;
       background: radial-gradient(ellipse at 86% 20%,#cce2f3 0%,transparent 60%), linear-gradient(150deg,#edf4fa,#e3edf6);
     }
     .chat-slide [hidden] { display: none; }
     .chat-slide > .brand { position: absolute; bottom: 1.6cqw; left: 4.65cqw; width: 7.7cqw; }
+    .demo-topic-strip {
+      grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4,minmax(0,1fr));
+      margin: 0; padding: 0; border-bottom: 1px solid #b9cfdf; list-style: none;
+    }
+    .demo-topic-strip li {
+      padding: .48cqw .35cqw .7cqw; border-bottom: .23cqw solid transparent;
+      color: #435969; font-size: 1.38cqw; line-height: 1.2; text-align: center;
+    }
+    .demo-topic-strip li[aria-current="true"] { border-color: #087c86; color: #075969; font-weight: 700; }
     .chat-window { height: 100%; display: grid; grid-template-rows: auto minmax(0,1fr) auto; background: #fff;
       border: 1px solid var(--line); border-radius: 1.25cqw; overflow: hidden; box-shadow: var(--panel-shadow); }
     .chat-head { display: flex; align-items: center; gap: .85cqw; min-height: 4.8cqw; padding: 0 2cqw; border-bottom: 1px solid #dfe9f3; background: #f7fbff; }
     .chat-head h2 { margin: 0; font-size: 1.5cqw; font-weight: 650; letter-spacing: -.03em; }
     .chat-head h2:focus { outline: none; }
-    .chat-topic { color: #455970; font-size: 1.07cqw; line-height: 1.25; }
     .chat-window .assistant-mark { width: 2.25cqw; height: 2.25cqw; flex: none; margin: 0; }
     .conversation, .composer { width: 67cqw; margin-inline: auto; }
     .conversation { min-height: 0; display: grid; }
@@ -297,7 +306,7 @@
     .deck[data-page="chat"] .assistant-message .assistant-mark { flex: none; margin: 0; }
     .deck[data-page="chat"] .reply p { font-size: 1.47cqw; line-height: 1.32; }
     .deck[data-page="chat"] .reply p + p { margin-top: .3cqw; }
-    .deck[data-page="chat"] .chat-slide[data-step="answer"] .composer { display: none; }
+    .deck[data-page="chat"] .chat-slide:is([data-step="question"],[data-step="answer"]) .composer { display: none; }
     .sales-answer { margin-top: .65cqw; display: grid; gap: .52cqw; }
     .sales-answer table { width: 100%; border-collapse: collapse; font-size: 1.32cqw; line-height: 1.24; font-variant-numeric: tabular-nums; }
     .sales-answer caption { padding: 0 0 .54cqw; text-align: left; color: #455970; font-size: 1.19cqw; }
@@ -314,7 +323,7 @@
     .case-answer tbody tr:nth-child(even) { background: #f8fafb; }
     .case-answer tbody th { width: auto; }
     #chat[data-compare]:not([hidden]), .check-windows {
-      display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.9fr); gap: 3.1cqw;
+      display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.9fr); column-gap: 3.1cqw;
     }
     #chat[data-compare] .chat-window, .check-chat {
       align-self: start; height: auto; grid-template-columns: minmax(0,1fr); grid-template-rows: auto auto;
@@ -371,7 +380,7 @@
     .sales-source .sales-filters dd { padding: .37cqw .46cqw; font-size: 1.13cqw; overflow-wrap: anywhere; }
     .sales-source-tabs { display: flex; flex-wrap: wrap; gap: .3cqw .8cqw; padding: .2cqw .8cqw 0; border-bottom: 1px solid #dfe4eb; }
     .sales-source-tabs span { display: block; padding: .51cqw .19cqw; color: #3d4c5c; font-size: 1.09cqw; line-height: 1.18; }
-    .sales-source-tabs span:first-child { border-bottom: 2px solid #168293; color: #0c6575; font-weight: 700; }
+    .sales-source-tabs span[aria-current="true"], .check-source .sales-source-tabs span:first-child { border-bottom: 2px solid #168293; color: #0c6575; font-weight: 700; }
     .sales-source .sales-source-body { padding: .83cqw; gap: .8cqw; }
     .sales-source .sales-kpis { grid-template-columns: repeat(auto-fit,minmax(9cqw,1fr)); gap: .54cqw; }
     .sales-source .sales-kpis p { padding: .72cqw .78cqw; font-size: 1.17cqw; background: #fff; }
@@ -381,6 +390,12 @@
     .sales-source .sales-breakdown :is(th,td) { padding: .43cqw .43cqw; }
     .sales-source .dashboard-match { outline: 2px solid #168293; outline-offset: -2px; background: #eaf8f8; }
     .sales-source .sales-kpis .dashboard-match { background: #f3fbfb; }
+    .sales-source tr.dashboard-match :is(th,td) { color: #0d5f6c; font-weight: 700; }
+    .sales-source tr.dashboard-match td:last-child { font-size: 1.45cqw; }
+    .sales-source .profit-trend { display: block; width: 100%; height: auto; margin-top: .5cqw; }
+    .sales-source .profit-trend text { fill: #435969; font-size: 15px; }
+    .sales-source .profit-trend .point-label { fill: #075966; font-size: 23px; font-weight: 700; }
+    .sales-source .profit-trend-label { margin: 0; color: #0d5f6c; font-size: 1.45cqw; font-weight: 700; }
     .deck[data-page="chat"] .reply .comparison-value {
       display: grid; gap: .38cqw; margin: 0; padding: .68cqw .83cqw;
       border: 1px solid #489eab; border-radius: .45cqw; background: #edf9f8;
@@ -388,6 +403,7 @@
     }
     .deck[data-page="chat"] .reply .comparison-value[hidden] { display: none; }
     .comparison-value strong { white-space: nowrap; font-size: 2.05cqw; line-height: 1.13; font-variant-numeric: tabular-nums; }
+    .comparison-value small { color: #334f60; font-size: inherit; }
     .comparison-arrow { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
     .comparison-arrow[hidden] { display: none; }
     .comparison-arrow path { fill: none; stroke: #087c86; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
@@ -597,7 +613,6 @@
     .guide-cursor svg { display: block; width: 1.8cqw; height: 2.45cqw; overflow: visible;
       filter: drop-shadow(0 .12cqw .13cqw #16334555); transform-origin: top left; }
     .chat-slide:is([data-step="empty"],[data-step="clicking"],[data-step="ready"]) .guide-cursor { opacity: 1; }
-    .chat-slide[data-quick] .guide-cursor { opacity: 0; }
     .chat-slide:is([data-step="ready"],[data-step="thinking"]) .guide-cursor { left: calc(100% - 2.04cqw); bottom: 2.12cqw; }
     .chat-window button:focus-visible { outline: 2px solid #137fab; outline-offset: 3px; }
     @media (prefers-reduced-motion: no-preference) {
@@ -842,7 +857,7 @@
       <img class="brand" alt="Юкола-Инфо" width="523" height="166">
       <h2 id="sales-demo-title">Вопросы к данным обычным языком</h2>
       <div class="sales-demo-topics">
-        <article data-demo-topic="sales">
+        <article data-demo-topic="sales" aria-current="true">
           <h3>Анализ продаж</h3>
           <p>Что изменилось в продажах за месяц?</p>
         </article>
@@ -859,11 +874,11 @@
     </section>
     <section class="slide chat-slide" id="chat" aria-labelledby="chat-title" hidden>
       <img class="brand" alt="Юкола-Инфо" width="523" height="166">
+      <ol class="demo-topic-strip" id="demo-topic-strip" aria-label="Темы вопросов"></ol>
       <div class="chat-window">
         <header class="chat-head">
           <div class="assistant-mark" aria-hidden="true"><i class="spark large"></i><i class="spark small"></i></div>
           <h2 id="chat-title" tabindex="-1">ИИ-ассистент</h2>
-          <span class="chat-topic" id="chat-topic" hidden></span>
         </header>
         <div class="conversation">
           <div class="greeting" id="greeting">Чем могу помочь?</div>
@@ -874,7 +889,7 @@
               <div class="assistant-copy">
                 <div class="work-status" id="work-status" role="status">Думает<span class="thinking-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
                 <div class="reply" id="reply" aria-live="polite" aria-atomic="true" hidden>
-                  <p class="comparison-value" id="chat-match-value" hidden><span></span><strong></strong></p>
+                  <p class="comparison-value" id="chat-match-value" hidden><span></span><strong></strong><small hidden></small></p>
                   <p><strong id="answer-lead"></strong></p><p id="answer-detail"></p>
                   <div class="sales-answer" id="sales-answer" hidden>
                     <table id="sales-answer-table">
@@ -1725,9 +1740,9 @@
     ];
     // Superset dashboard 28, dataset 139, chart 485. July and August 2026, saved profitability metric.
     const profitabilityGroups = [
-      ['Корма растительные (Корм для рыб)', 0.5609807602, 0.1651433692, 18.43],
-      ['Приправы и пряности', 0.061313854, -0.2706787883, -4824.53],
-      ['Сливки сухие', 0.1112416667, -0.022677603, -43349.29]
+      ['Корма растительные (Корм для рыб)', 0.5609807602, 0.1651433692],
+      ['Приправы и пряности', 0.061313854, -0.2706787883],
+      ['Сливки сухие', 0.1112416667, -0.022677603]
     ];
     const augustProfitability = changePercent.format(0.04980620114149779);
     // Superset dashboard 25, dataset 144, chart 751. Snapshot on August 31, 2026.
@@ -1737,6 +1752,11 @@
     const decimalFormat = new Intl.NumberFormat('ru-RU', {minimumFractionDigits: 2, maximumFractionDigits: 2});
     const pointsFormat = new Intl.NumberFormat('ru-RU', {maximumFractionDigits: 1, signDisplay: 'always'});
     const signedPercent = new Intl.NumberFormat('ru-RU', {style: 'percent', maximumFractionDigits: 1, signDisplay: 'always'});
+    const planDeviation = (plan, actual) => signedPercent.format((actual - plan) / plan);
+    const [planGroup, groupPlan, groupActual] = planGroups[0];
+    const [profitGroup, julyRate, augustRate] = profitabilityGroups[0];
+    const topDebtor = 'Контрагент 1';
+    const debtorRows = debtors.map((amount, index) => ['Контрагент ' + (index + 1), decimalFormat.format(amount)]);
     const demoTopics = {
       sales: {
         title: 'Анализ продаж',
@@ -1758,18 +1778,18 @@
           'Отклонение больше 5% у 31 группы с ненулевым планом. Ниже три крупнейших отклонения по сумме.'
         ],
         caption: 'Продажи с НДС, млн BYN',
-        match: ['Отклонение от плана', '−' + septemberGap + ' BYN'],
+        match: [planGroup, planDeviation(groupPlan, groupActual), signedSalesMoney(groupActual - groupPlan) + ' млн BYN к плану'],
         columns: ['Товарная группа', 'План', 'Факт', 'Отклонение, млн', 'Отклонение, %'],
-        rows: planGroups.map(([group, plan, actual]) => [group, salesMoney(plan), salesMoney(actual), signedSalesMoney(actual - plan), signedPercent.format((actual - plan) / plan)]),
+        rows: planGroups.map(([group, plan, actual]) => [group, salesMoney(plan), salesMoney(actual), signedSalesMoney(actual - plan), planDeviation(plan, actual)]),
         dashboard: {
           title: 'План - Факт',
           filters: [['Год', '2026'], ['Месяц', 'Сентябрь'], ['Направление продаж', 'Все']],
           tabs: ['В стоимостном выражении (BYN)', 'Все направления'],
-          metrics: [['Выполнение плана', '−' + septemberGap + ' (' + Math.round(100 * septemberPlan.actual / septemberPlan.plan) + '%) ▼', true]],
+          metrics: [['Выполнение плана', septemberAttainment]],
           table: {
-            title: 'Выполнение плана — номенклатурная группа, уровень 2',
-            columns: ['Группа, ур. 2', 'Факт, BYN', 'Отклонение, BYN'],
-            rows: planGroups.map(([group, plan, actual]) => [group, fmt.format(Math.round(actual)), signed(Math.round(actual - plan))])
+            title: 'Выполнение плана по номенклатурным группам',
+            columns: ['Группа, ур. 2', 'План, BYN', 'Факт, BYN', 'Откл., %'],
+            rows: planGroups.map(([group, plan, actual]) => [group, fmt.format(plan), fmt.format(Math.round(actual)), planDeviation(plan, actual)])
           }
         }
       },
@@ -1781,19 +1801,15 @@
           'Общая рентабельность выросла с ' + changePercent.format(-0.0046190194) + ' до ' + augustProfitability + '.'
         ],
         caption: 'Рентабельность по метрике дашборда',
-        match: ['Общая рентабельность за август', augustProfitability],
+        match: [profitGroup, pointsFormat.format((augustRate - julyRate) * 100).replace('-', '−') + ' п. п.', 'С июля по август 2026 года'],
         columns: ['Товарная группа', 'Июль', 'Август', 'Изм., п. п.'],
         rows: profitabilityGroups.map(([group, july, august]) => [group, changePercent.format(july), changePercent.format(august), pointsFormat.format((august - july) * 100)]),
         dashboard: {
           title: 'Рентабельность',
-          filters: [['Год', '2026'], ['Месяц', 'Август'], ['Направление продаж', 'Все']],
+          filters: [['Год', '2026'], ['Месяц', 'Июль, Август'], ['Направление продаж', 'Все']],
           tabs: ['Обзор', 'Распределение по группам', 'Динамика'],
-          metrics: [['Рентабельность', augustProfitability, true]],
-          table: {
-            title: 'По номенклатурным группам',
-            columns: ['Товарная группа', 'Прибыль, BYN', 'Рентаб., %'],
-            rows: profitabilityGroups.map(([group, , august, profit]) => [group, decimalFormat.format(profit), changePercent.format(august)])
-          }
+          activeTab: 'Динамика',
+          trend: [['Июль', julyRate], ['Август', augustRate]]
         }
       },
       receivables: {
@@ -1804,30 +1820,30 @@
           'На крупнейшего должника приходится ' + changePercent.format(debtors[0] / overdueTotal) + ' суммы. Названия обезличены для показа.'
         ],
         caption: 'Просрочка свыше 30 дней на 31 августа 2026 года',
-        match: ['Просрочка свыше 30 дней', fmt.format(overdueTotal) + ' руб.'],
+        match: [topDebtor, debtorRows[0][1] + ' руб.', changePercent.format(debtors[0] / overdueTotal) + ' просрочки свыше 30 дней'],
         columns: ['Контрагент', 'Сумма, руб.'],
-        rows: debtors.map((amount, index) => ['Контрагент ' + (index + 1), decimalFormat.format(amount)]),
+        rows: debtorRows,
         dashboard: {
           title: 'Просроченная дебиторская задолженность',
           filters: [['Год, месяц', '2026_08'], ['Дата отчета', '2026-08-31'], ['Возраст задолженности', '31–60, 61–90, 90+ дней']],
-          metrics: [['ПДЗ, руб.', fmt.format(overdueTotal), true]],
+          metrics: [['ПДЗ свыше 30 дней, руб.', fmt.format(overdueTotal)]],
+          table: {title: 'ПДЗ по контрагентам', columns: ['Контрагент', 'Сумма, руб.'], rows: debtorRows},
           ageing: [['31–60', overdueBuckets[0]], ['61–90', overdueBuckets[1]], ['90+', overdueBuckets[2]]]
         }
       }
     };
-    const demoCards = Array.from(salesIntro.querySelectorAll('[data-demo-topic]'));
-    const demoSlides = new Map(demoCards.flatMap((card, index) => {
-      const { demoTopic: topic } = card.dataset;
-      return [
-        [index === 0 ? 'chat' : `questions-${topic}`, {topic, view: 'sales-demo-intro'}],
-        [`chat-${topic}`, {topic, view: 'chat'}]
-      ];
+    const chatTopics = new Map(Object.keys(demoTopics).map(topic => [`chat-${topic}`, topic]));
+    const topicItems = new Map(Object.entries(demoTopics).map(([topic, {title}]) => {
+      const item = document.createElement('li');
+      item.textContent = title;
+      get('demo-topic-strip').append(item);
+      return [topic, item];
     }));
     const conferenceSlides = new Map(Array.from(document.querySelectorAll('.conference-slide'), slide => [slide.id, slide]));
     for (const slide of conferenceSlides.values()) slide.querySelector('.brand').src = cover.querySelector('.brand').src;
     const pages = [
       'cover', 'dashboard-agent', 'dashboard-questions', 'monday-question',
-      ...demoSlides.keys(), 'answer-check',
+      'chat', ...chatTopics.keys(), 'answer-check',
       'plan-gap', 'variance', 'verify-causes', 'anomaly-intro', 'anomaly-demo', 'anomaly-patterns',
       'cfo-decision', 'reserve', 'decision-boundary', 'proactive', 'schedule', 'daily', 'summary',
       'data-foundation', 'data-preparation', 'takeaways', 'questions'
@@ -1866,7 +1882,6 @@
     const checkArrow = get('check-comparison-arrow');
     const caseAnswer = get('case-answer');
     const caseCheck = get('case-check');
-    const chatTopic = get('chat-topic');
     const scheduleForm = get('schedule-form');
     const schedulePrompt = get('schedule-prompt');
     const scheduleDate = get('schedule-date');
@@ -2034,8 +2049,7 @@
       cueScheduleStep();
       schedulePreview.focus({preventScroll:true});
     });
-    const isDemoChat = () => deck.dataset.page === 'chat';
-    const currentChat = () => demoTopics[demoSlides.get(pages[activeSlide])?.topic] ?? demoTopics.sales;
+    const currentChat = () => demoTopics[chatTopics.get(pages[activeSlide])] ?? demoTopics.sales;
     function setColumnHeadings(row, columns) {
       row.replaceChildren(...columns.map(title => {
         const heading = document.createElement('th');
@@ -2052,21 +2066,73 @@
       for (const [label, ...values] of scenario.rows) addSalesRow(rows, label, values);
       caseAnswer.hidden = false;
     }
-    function renderCaseDashboard(container, {metrics, table, ageing}) {
-      const kpis = document.createElement('div');
-      kpis.className = 'sales-kpis';
-      for (const [label, value, highlighted] of metrics) {
-        const card = document.createElement('p');
-        const amount = document.createElement('strong');
-        amount.textContent = value;
-        card.classList.toggle('dashboard-match', Boolean(highlighted));
-        card.append(label, amount);
-        kpis.append(card);
+    function renderProfitTrend(series, group) {
+      const panel = document.createElement('section');
+      panel.className = 'sales-breakdown dashboard-match';
+      const heading = document.createElement('h3');
+      heading.textContent = 'Рентабельность в динамике';
+      const label = document.createElement('p');
+      label.className = 'profit-trend-label';
+      label.textContent = group;
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.classList.add('profit-trend');
+      svg.setAttribute('viewBox', '0 0 510 210');
+      svg.setAttribute('role', 'img');
+      svg.setAttribute('aria-label', series.map(([month, value]) => month + ' ' + changePercent.format(value)).join(', '));
+      const y = value => 174 - value * 200;
+      for (const tick of [0, .2, .4, .6]) {
+        chartMark(svg, 'line', {x1: 55, x2: 490, y1: y(tick), y2: y(tick), stroke: '#cddbe3'});
+        chartMark(svg, 'text', {x: 46, y: y(tick) + 5, 'text-anchor': 'end'}, changePercent.format(tick));
       }
+      const points = series.map(([month, value], index) => ({month, value, x: 118 + 303 * index, y: y(value)}));
+      chartMark(svg, 'polyline', {
+        points: points.map(point => point.x + ',' + point.y).join(' '),
+        fill: 'none', stroke: '#168293', 'stroke-width': 4
+      });
+      for (const point of points) {
+        chartMark(svg, 'circle', {cx: point.x, cy: point.y, r: 6, fill: '#fff', stroke: '#168293', 'stroke-width': 3});
+        chartMark(svg, 'text', {x: point.x, y: point.y - 15, 'text-anchor': 'middle', class: 'point-label'}, changePercent.format(point.value));
+        chartMark(svg, 'text', {x: point.x, y: 198, 'text-anchor': 'middle'}, point.month);
+      }
+      panel.append(heading, label, svg);
+      return panel;
+    }
+    function renderDashboardTable({title, columns, rows}, matchLabel) {
       const panel = document.createElement('section');
       panel.className = 'sales-breakdown';
       const heading = document.createElement('h3');
+      heading.textContent = title;
+      const grid = document.createElement('table');
+      grid.setAttribute('aria-label', title);
+      setColumnHeadings(grid.createTHead().insertRow(), columns);
+      const body = grid.createTBody();
+      for (const [label, ...values] of rows) {
+        const row = addSalesRow(body, label, values);
+        row.classList.toggle('dashboard-match', label === matchLabel);
+      }
+      panel.append(heading, grid);
+      return panel;
+    }
+    function renderCaseDashboard(container, {metrics, table, ageing, trend}, matchLabel) {
+      container.replaceChildren();
+      if (metrics) {
+        const kpis = document.createElement('div');
+        kpis.className = 'sales-kpis';
+        for (const [label, value] of metrics) {
+          const card = document.createElement('p');
+          const amount = document.createElement('strong');
+          amount.textContent = value;
+          card.append(label, amount);
+          kpis.append(card);
+        }
+        container.append(kpis);
+      }
+      if (table) container.append(renderDashboardTable(table, matchLabel));
+      if (trend) container.append(renderProfitTrend(trend, matchLabel));
       if (ageing) {
+        const panel = document.createElement('section');
+        panel.className = 'sales-breakdown';
+        const heading = document.createElement('h3');
         heading.textContent = 'Возраст ПДЗ';
         const chart = document.createElement('ul');
         chart.className = 'ageing-chart';
@@ -2080,21 +2146,8 @@
           chart.append(item);
         }
         panel.append(heading, chart);
-        container.replaceChildren(kpis, panel);
-        return;
+        container.append(panel);
       }
-      heading.textContent = table.title;
-      const grid = document.createElement('table');
-      grid.setAttribute('aria-label', table.title);
-      setColumnHeadings(grid.createTHead().insertRow(), table.columns);
-      const body = grid.createTBody();
-      for (const [label, ...values] of table.rows) addSalesRow(body, label, values);
-      if (table.total) {
-        const [label, ...values] = table.total;
-        addSalesRow(grid.createTFoot(), label, values);
-      }
-      panel.append(heading, grid);
-      container.replaceChildren(kpis, panel);
     }
     function showDemoDashboard() {
       const {dashboard, match} = currentChat();
@@ -2110,9 +2163,10 @@
         filters.append(filter);
       }
       const tabs = get('demo-dashboard-tabs');
-      tabs.replaceChildren(...(dashboard.tabs ?? []).map(label => {
+      tabs.replaceChildren(...(dashboard.tabs ?? []).map((label, index) => {
         const tab = document.createElement('span');
         tab.textContent = label;
+        if (dashboard.activeTab ? label === dashboard.activeTab : index === 0) tab.setAttribute('aria-current', 'true');
         return tab;
       }));
       tabs.hidden = !tabs.childElementCount;
@@ -2121,13 +2175,16 @@
       const caseBody = get('case-dashboard-body');
       get('sales-dashboard-body').hidden = !isSales;
       caseBody.hidden = isSales;
-      if (!isSales) renderCaseDashboard(caseBody, dashboard);
+      if (!isSales) renderCaseDashboard(caseBody, dashboard, match[0]);
       chat.dataset.compare = '';
       salesSource.hidden = false;
       salesCheck.hidden = true;
       caseCheck.hidden = true;
-      matchValue.firstElementChild.textContent = match[0];
-      matchValue.lastElementChild.textContent = match[1];
+      const [label, amount, detail] = matchValue.children;
+      label.textContent = match[0];
+      amount.textContent = match[1];
+      detail.textContent = match[2] ?? '';
+      detail.hidden = !match[2];
       matchValue.hidden = false;
       chatArrow.removeAttribute('hidden');
       drawComparisonArrows();
@@ -2137,16 +2194,20 @@
       const bounds = arrow.parentElement.getBoundingClientRect();
       const from = source.getBoundingClientRect();
       const to = target.getBoundingClientRect();
-      const sidebar = dashboard.querySelector('.sales-filters').getBoundingClientRect();
-      const [firstFilter, secondFilter] = dashboard.querySelectorAll('.sales-filters dl div');
-      // Route the arrow through the space between filter fields.
-      const crossingY = (firstFilter.getBoundingClientRect().bottom + secondFilter.getBoundingClientRect().top) / 2 - bounds.top;
+      const sidebar = dashboard.querySelector('.sales-filters');
+      const filters = Array.from(sidebar.querySelectorAll('dl > div'), filter => filter.getBoundingClientRect());
+      const targetY = (to.top + to.bottom) / 2;
+      // Cross the sidebar in the closest clear space between or below its filters.
+      const lower = filters.at(-1).bottom + 9;
+      const crossings = filters.slice(1).map((filter, index) => (filters[index].bottom + filter.top) / 2);
+      crossings.push(Math.max(targetY, lower));
+      const crossingY = crossings.reduce((best, y) => Math.abs(y - targetY) < Math.abs(best - targetY) ? y : best) - bounds.top;
       const startX = from.right - bounds.left + 3;
       const endX = to.left - bounds.left - 2;
       const startY = (from.top + from.bottom) / 2 - bounds.top;
-      const entryX = sidebar.left - bounds.left;
-      const exitX = sidebar.right - bounds.left;
-      const endY = Math.max(to.top - bounds.top + 10, Math.min(crossingY, to.bottom - bounds.top - 10));
+      const entryX = sidebar.getBoundingClientRect().left - bounds.left;
+      const exitX = sidebar.getBoundingClientRect().right - bounds.left;
+      const endY = targetY - bounds.top;
       const midX = (startX + entryX) / 2;
       arrow.querySelector('path').setAttribute('d',
         `M ${startX} ${startY} C ${midX} ${startY} ${midX} ${crossingY} ${entryX} ${crossingY} H ${exitX} Q ${exitX + 3} ${endY} ${endX} ${endY} m -6 -4 l 6 4 -6 4`);
@@ -2162,7 +2223,9 @@
       clearTimeout(chatTimer);
       delete chat.dataset.instant;
       delete chat.dataset.compare;
-      chat.dataset.step = 'empty';
+      const topic = chatTopics.get(pages[activeSlide]);
+      const quick = Boolean(topic && topic !== 'sales');
+      chat.dataset.step = quick ? 'question' : 'empty';
       salesAnswer.hidden = true;
       caseAnswer.hidden = true;
       salesSource.hidden = true;
@@ -2171,15 +2234,13 @@
       matchValue.hidden = true;
       chatArrow.setAttribute('hidden', '');
       const scenario = currentChat();
-      chat.toggleAttribute('data-quick', scenario !== demoTopics.sales);
-      chatTopic.hidden = !isDemoChat();
-      chatTopic.textContent = scenario.title ?? '';
+      for (const [name, item] of topicItems) item.setAttribute('aria-current', String(name === topic));
       get('greeting').textContent = scenario.greeting ?? 'Чем могу помочь?';
       get('question-bubble').textContent = scenario.question;
       draft.textContent = '';
-      get('greeting').hidden = false;
-      get('thread').hidden = true;
-      get('work-status').hidden = false;
+      get('greeting').hidden = quick;
+      get('thread').hidden = !quick;
+      get('work-status').hidden = quick;
       get('reply').hidden = true;
       get('reply').removeAttribute('aria-busy');
       for (const part of replyParts) part.textContent = '';
@@ -2262,18 +2323,17 @@
       reply.removeAttribute('aria-busy');
       const scenario = currentChat();
       replyParts.forEach((part, i) => { part.textContent = scenario.reply[i]; });
-      salesAnswer.hidden = !isDemoChat() || scenario !== demoTopics.sales;
-      if (isDemoChat() && scenario.rows) showCaseAnswer(scenario);
+      salesAnswer.hidden = scenario !== demoTopics.sales;
+      if (scenario.rows) showCaseAnswer(scenario);
     }
     function showPage() {
       const reportOpen = location.hash === '#report';
       const mcpOpen = location.hash === '#mcp';
       const returningToSummary = !viewer.hidden && location.hash === '#summary';
-      const pageId = reportOpen ? 'summary' : mcpOpen ? 'monday-question' : location.hash.slice(1);
+      const pageId = reportOpen ? 'summary' : mcpOpen ? 'monday-question' : location.hash.slice(1).replace(/^questions-/, 'chat-');
       activeSlide = Math.max(0, pages.indexOf(pageId));
       const page = pages[activeSlide];
-      const demoSlide = demoSlides.get(page);
-      const view = reportOpen ? 'report' : demoSlide?.view ?? page;
+      const view = reportOpen ? 'report' : page === 'chat' ? 'sales-demo-intro' : chatTopics.has(page) ? 'chat' : page;
       for (const [id, slide] of conferenceSlides) {
         slide.hidden = view !== id;
         if (!slide.hidden) for (const step of slide.querySelectorAll('[data-reveal]')) step.hidden = true;
@@ -2294,11 +2354,6 @@
       }
       daily.hidden = page !== 'daily';
       salesIntro.hidden = view !== 'sales-demo-intro';
-      if (!salesIntro.hidden) {
-        for (const card of demoCards) {
-          card.setAttribute('aria-current', String(card.dataset.demoTopic === demoSlide.topic));
-        }
-      }
       chat.hidden = view !== 'chat';
       answerCheck.hidden = page !== 'answer-check';
       if (!answerCheck.hidden) showAnswerCheck(0);
@@ -2359,10 +2414,11 @@
         }
       }
       if (!chat.hidden) {
-        if (chat.dataset.step === 'empty') return chat.hasAttribute('data-quick') ? finishReply() : typeQuestion();
+        if (chat.dataset.step === 'empty') return typeQuestion();
+        if (chat.dataset.step === 'question') return finishReply();
         if (chat.dataset.step === 'ready') return sendQuestion();
         if (chat.dataset.step !== 'answer') return;
-        if (isDemoChat() && salesSource.hidden) return showDemoDashboard();
+        if (salesSource.hidden) return showDemoDashboard();
       }
       if (!answerCheck.hidden && Number(answerCheck.dataset.stage) < 3) {
         showAnswerCheck(Number(answerCheck.dataset.stage) + 1);
