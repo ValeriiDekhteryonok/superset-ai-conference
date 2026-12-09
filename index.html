@@ -434,6 +434,7 @@
     .check-source #check-filter-direction { font-weight: 700; color: #183c50; }
     .answer-check[data-stage="2"] #check-filter-direction { background: #fff3e1; border-color: #b77832; box-shadow: 0 0 0 .16cqw #d3924440; }
     .answer-check[data-stage="3"] #check-filter-direction { background: #e5f4f4; border-color: #138091; box-shadow: 0 0 0 .16cqw #13809120; }
+    .answer-check[data-changing-filter] #check-filter-direction { background: #e5f4f4; border-color: #138091; }
     #check-corrected-reply { padding: .76cqw .9cqw; border: 1px solid #489eab; border-radius: .48cqw; background: #edf9f8; }
     .check-kpi { padding: .75cqw 1cqw; margin: 0; max-width: none; font-size: 1.35cqw; }
     .check-kpi strong { display: block; margin-top: .2cqw; color: #087586; font-size: 3cqw; line-height: 1.08; }
@@ -444,11 +445,15 @@
     .ageing-chart li { display: grid; grid-template-rows: 1.15cqw 5.5cqw auto; align-items: end; justify-items: center; gap: .25cqw; color: #42526a; font-size: 1.01cqw; font-variant-numeric: tabular-nums; }
     .ageing-chart i { width: 35%; height: max(2px,var(--height)); background: #bf7486; border-radius: .16cqw .16cqw 0 0; }
     @media (prefers-reduced-motion: no-preference) {
-      .check-reply:not([hidden]), .check-note:not([hidden]),
-      .answer-check[data-stage="3"] .check-kpi strong { animation: chat-appear .35s ease-out both; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .check-source .sales-filters dd { transition: none; }
+      #check-first-reply:not([hidden]), .check-note:not([hidden]) { animation: chat-appear .35s ease-out both; }
+      .answer-check[data-changing-filter] :is(#check-filter-direction,#check-source-total,#check-first-reply) {
+        animation: filter-change-out .28s ease-in both;
+      }
+      .answer-check[data-stage="3"] :is(#check-filter-direction,#check-source-total,#check-corrected-reply > *) {
+        animation: chat-appear .38s ease-out both;
+      }
+      .answer-check[data-stage="3"] #check-comparison-arrow { animation-delay: .18s; }
+      @keyframes filter-change-out { to { opacity: .46; } }
     }
     .conference-slide {
       display: grid; grid-template-rows: auto auto minmax(0, 1fr); align-content: start; gap: 1.65cqw;
@@ -526,14 +531,20 @@
     .waterfall-bar.loss { background: #c4506a; }
     .waterfall-value {
       position: absolute; left: 50%; bottom: calc(var(--bottom) + var(--height) + .28cqw); transform: translateX(-50%);
-      white-space: nowrap; font-size: 1.24cqw; font-weight: 690; color: #153855;
+      white-space: nowrap; font-size: 1.68cqw; font-weight: 700; color: #153855;
     }
     .waterfall-labels {
       grid-column: 2; display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); padding: 0 .35cqw;
-      gap: .15cqw; text-align: center; font-size: 1.13cqw; line-height: 1.19; color: #455970;
+      gap: .15cqw; text-align: center; font-size: 1.35cqw; line-height: 1.2; color: #455970;
     }
     #variance:has(.variance-explanation[hidden]) :is(.waterfall-column,.waterfall-labels span):not(:first-child):not(:last-child) { visibility: hidden; }
     #variance:has(.variance-explanation[hidden]) .waterfall-column::after { visibility: hidden; }
+    @media (prefers-reduced-motion: no-preference) {
+      #variance:not([hidden]):has(.variance-explanation:not([hidden])) [data-factor] {
+        animation: chat-appear .24s ease-out calc(var(--factor-order) * .14s) both;
+      }
+      #variance:not([hidden]) .variance-explanation:not([hidden]) { animation-delay: .52s; }
+    }
     .signal-table { width: 100%; border-collapse: separate; border-spacing: .25cqw; font-size: 1.41cqw; font-variant-numeric: tabular-nums; }
     .signal-table :is(th,td) { padding: .53cqw .58cqw; text-align: center; }
     .signal-table th:first-child { text-align: left; }
@@ -556,15 +567,10 @@
     .foundation-lines .conference-panel span { font-size: 2.15cqw; color: #546d7e; }
     .foundation-lines .conference-panel strong { color: #0c6466; font-size: 2.08cqw; }
     .foundation-lines .conference-panel.warning strong { color: #a4304e; }
-    #data-preparation .conference-body { align-content: center; padding-bottom: 3.8cqw; }
-    #data-preparation .conference-steps { grid-template-columns: minmax(0,1fr); gap: 0; border-top: 1px solid var(--line); }
-    #data-preparation .conference-panel {
-      display: grid; grid-template-columns: 31cqw minmax(0,1fr); align-items: center;
-      gap: 2cqw; padding: 1.65cqw 0; border: 0; border-bottom: 1px solid var(--line);
-      border-radius: 0; background: transparent; box-shadow: none;
+    .conference-slide .conference-body > .pilot-question {
+      margin: 0; max-width: none; padding: 1.15cqw 1.45cqw; border-radius: .7cqw;
+      background: #143b56; color: #fff; font-size: 2.02cqw; line-height: 1.28; font-weight: 650;
     }
-    #data-preparation .conference-panel h3 { font-size: 2.45cqw; color: #135c70; }
-    #data-preparation .conference-panel p { font-size: 1.75cqw; }
     .summary-chart { margin: 0; }
     .summary-chart figcaption { color: #455970; font-size: 1.34cqw; }
     .summary-chart .report-chart { margin-top: .3cqw; }
@@ -580,9 +586,11 @@
     .conference-contact {
       display: grid; justify-items: center; gap: 1.05cqw; padding: 1.6cqw;
       background: #122541a8; border: 1px solid #aacfe36b; border-radius: 1.35cqw;
-      color: #fff; font-size: 2.12cqw; line-height: 1.2; text-underline-offset: .24em;
+      color: #fff; font-size: 2.12cqw; line-height: 1.2; text-decoration: none;
     }
     .conference-contact img { display: block; width: 17cqw; aspect-ratio: 1; border-radius: .42cqw; image-rendering: pixelated; }
+    .conference-contact-url { text-decoration: underline; text-underline-offset: .24em; }
+    .conference-contact-note { max-width: 22cqw; text-align: center; font-size: 1.72cqw; font-weight: 650; color: #e0f3f5; }
     .conference-contact:focus-visible { outline: 2px solid currentColor; outline-offset: .32cqw; }
     .deck:is([data-page="plan-gap"],[data-page="questions"]) .navigation { color: white; }
     .deck:is([data-page="plan-gap"],[data-page="questions"]) .navigation button { background: #ffffff19; border-color: #ffffff61; }
@@ -660,13 +668,25 @@
     .schedule-next { margin: .88cqw 0 0; max-width: none; font-size: 1.14cqw; }
     .schedule-footer { display: flex; align-items: center; justify-content: space-between; gap: 1cqw; padding: .9cqw 2.15cqw; min-height: 4.8cqw;
       border-top: 1px solid #dce5eb; background: #f6f9fa; }
-    .schedule-footer output { color: #145956; font-size: 1.21cqw; font-weight: 600; }
-    .schedule-footer [hidden] { display: none; }
     .schedule-save { margin-left: auto; border: 0; border-radius: .48cqw; padding: .65cqw 1.18cqw; cursor: pointer;
       background: #165957; color: white; font: 650 1.23cqw/1.35 "Segoe UI",sans-serif; }
     .schedule-save:hover { background: #0c4343; }
     .schedule-save:disabled { background: #e4eaed; color: #647987; cursor: default; }
-    .schedule-preview-link { margin-left: auto; color: #0c607a; font-size: 1.23cqw; font-weight: 650; text-underline-offset: .2em; }
+    .schedule-delivery {
+      display: grid; grid-template-columns: minmax(0,.95fr) minmax(0,1.05fr); align-items: center; gap: 4.5cqw;
+      padding: 3.9cqw 4.2cqw; border-radius: 1.25cqw; background: var(--stage); box-shadow: var(--panel-shadow);
+    }
+    .schedule-delivery[hidden] { display: none; }
+    .schedule-delivery-clock { display: grid; gap: .65cqw; }
+    .schedule-delivery-clock output { color: #ade4db; font-size: 1.55cqw; }
+    .schedule-delivery-clock strong { color: #fff; font-size: 4.2cqw; line-height: 1.06; letter-spacing: -.05em; }
+    .schedule-notification {
+      display: grid; gap: .72cqw; padding: 1.8cqw 2cqw; border-radius: .9cqw;
+      background: #fff; color: #15334b; box-shadow: var(--panel-shadow);
+    }
+    .schedule-notification h3 { margin: 0; font-size: 2.55cqw; line-height: 1.08; letter-spacing: -.035em; }
+    .schedule-notification p { margin: 0; font-size: 1.62cqw; }
+    .schedule-preview-link { justify-self: start; color: #0c607a; font-size: 1.55cqw; font-weight: 700; text-underline-offset: .2em; }
     .schedule-preview-link:focus-visible { outline: 2px solid #477790; outline-offset: 4px; border-radius: 2px; }
     .schedule-pointer { left: var(--pointer-x); top: var(--pointer-y); bottom: auto; opacity: 1; }
     .schedule-form .demo-active { outline: 2px solid #4d9d91; outline-offset: 2px; }
@@ -688,6 +708,8 @@
     .daily-insights p { margin: 0; max-width: none; font-size: 1.58cqw; line-height: 1.42; }
     @media (prefers-reduced-motion: no-preference) {
       .schedule-slide:not([hidden]) .schedule-form, .daily-slide:not([hidden]) .daily-content { animation: chat-appear .36s ease-out; }
+      .schedule-delivery:not([hidden]) { animation: compare-in .24s ease-out both; }
+      .schedule-delivery:not([hidden]) .schedule-notification { animation: chat-appear .38s ease-out .18s both; }
       .schedule-pointer { transition: left .56s cubic-bezier(.36,.05,.22,1), top .56s cubic-bezier(.36,.05,.22,1); }
       .schedule-pointer.is-pressing svg { animation: pointer-press .24s ease; }
     }
@@ -969,7 +991,7 @@
                   <p>Продажи с НДС за сентябрь</p>
                   <strong id="check-all-amount"></strong>
                 </div>
-                <p class="check-note" id="check-note" hidden>Выбраны все направления. В сумму вошёл экспорт.</p>
+                <p class="check-note" id="check-note" hidden>Фильтр «Все направления» включил в ответ экспорт.</p>
                 <div class="check-reply" id="check-corrected-reply" hidden>
                   <p>Продажи с НДС в пределах Беларуси за сентябрь</p>
                   <strong class="check-success" id="check-domestic-amount"></strong>
@@ -1051,7 +1073,7 @@
             <h3>Вопрос агенту</h3>
             <p>Разложи отклонение маржи по цене сырья, скидкам, списаниям и структуре продаж.</p>
             <div class="conference-callout variance-explanation" data-reveal hidden>
-              <p><strong>Комментарий к отчёту.</strong> Маржа ниже плана на 2,5 п. п. Основные факторы — сырьё и скидки. Два клиента дали 70% потерь от скидок.</p>
+              <p>Почти половину отставания дала цена сырья (<strong>−1,2 п. п.</strong> из 2,5). Следующий шаг — сверить закупочные цены.</p>
             </div>
           </section>
         </div>
@@ -1066,9 +1088,9 @@
         <div class="conference-grid conference-steps">
           <section class="conference-panel tint"><h3>Что показал расчёт</h3><strong class="metric-detail alert" id="raw-material-impact"></strong><p>Вклад цены сырья в отклонение маржи.</p></section>
           <section class="conference-panel"><h3>Какую гипотезу проверить</h3><p>Средняя закупочная цена могла вырасти после перехода на более дорогого поставщика.</p></section>
-          <section class="conference-panel" data-reveal hidden><h3>Как её проверить</h3><p>Сверить накладные и цены по поставщикам, сравнить одинаковые марки сырья и объёмы партий.</p></section>
+          <section class="conference-panel" data-reveal hidden><h3>Что сверить</h3><p>Поднять накладные за оба периода. Сравнить цену за кг по поставщикам для одной марки сырья и партий сопоставимого объёма.</p></section>
         </div>
-        <div class="conference-callout" data-reveal hidden><p>Закупки и производство подтверждают причину. Для расчёта вклада нужны данные о ценах, нормах расхода и скидках.</p></div>
+        <div class="conference-callout" data-reveal hidden><p>Если рост цены подтвердится, закупки сравнят предложения поставщиков для следующей партии.</p></div>
       </div>
     </section>
 
@@ -1313,11 +1335,20 @@
           </section>
         </div>
         <div class="schedule-footer">
-          <output id="schedule-status" hidden>Расписание сохранено</output>
           <button type="submit" class="schedule-save" id="schedule-save">Сохранить расписание</button>
-          <a class="schedule-preview-link" id="schedule-preview" href="#daily" hidden>Открыть пример сводки →</a>
         </div>
       </form>
+      <section class="schedule-delivery" id="schedule-delivery" aria-labelledby="schedule-notice-title" hidden>
+        <div class="schedule-delivery-clock">
+          <output id="schedule-status">Расписание сохранено</output>
+          <strong id="schedule-delivery-time"></strong>
+        </div>
+        <div class="schedule-notification">
+          <h3 id="schedule-notice-title">Сводка готова</h3>
+          <p>Еженедельная сводка для финансового директора</p>
+          <a class="schedule-preview-link" id="schedule-preview" href="#daily">Открыть сводку</a>
+        </div>
+      </section>
     </section>
     <section class="slide daily-slide" id="daily" aria-labelledby="daily-title" hidden>
       <img class="brand" alt="Юкола-Инфо" width="523" height="166">
@@ -1387,28 +1418,17 @@
       </div>
     </section>
 
-    <section class="slide conference-slide" id="data-preparation" aria-labelledby="data-preparation-title" hidden>
-      <img class="brand" alt="Юкола-Инфо" width="523" height="166">
-      <header><h2 id="data-preparation-title">Три условия для пилота</h2></header>
-      <div class="conference-body">
-        <div class="conference-grid conference-steps">
-          <section class="conference-panel"><h3>Согласовать метрики</h3><p>Формулы, единицы измерения и единые справочники для дашборда и агента.</p></section>
-          <section class="conference-panel"><h3>Сверить с учётом</h3><p>Проверить итоги за один период и убедиться, что в данных нет пропусков и дублей.</p></section>
-          <section class="conference-panel"><h3>Настроить права</h3><p>Определить, какие данные видит каждая роль и какие ответы требуют проверки.</p></section>
-        </div>
-      </div>
-    </section>
-
     <section class="slide conference-slide" id="takeaways" aria-labelledby="takeaways-title" hidden>
       <img class="brand" alt="Юкола-Инфо" width="523" height="166">
-      <header><h2 id="takeaways-title">С чего начать пилот</h2><p>Три шага для финансовой команды</p></header>
+      <header><h2 id="takeaways-title">Пилот на просроченной дебиторке</h2><p>Один дашборд и один вопрос финансовой команды</p></header>
       <div class="conference-body">
+        <p class="pilot-question">У кого самая большая просрочка свыше 30 дней?</p>
         <div class="conference-grid conference-steps">
-          <section class="conference-panel"><h3>Согласовать метрики</h3><p>Выбрать 10–15 ключевых показателей, описать формулы, справочники и единицы измерения.</p></section>
-          <section class="conference-panel"><h3>Выбрать один дашборд</h3><p>Например, просроченную дебиторку. Сверить данные с учётом и дать агенту ограниченный доступ.</p></section>
-          <section class="conference-panel"><h3>Назначить проверку</h3><p>Договориться, какие ответы проверяет человек и кто утверждает цифры для внешних отчётов.</p></section>
+          <section class="conference-panel"><h3>Согласовать расчёт</h3><p>Определить дату среза и сверить суммы просрочки с учётом.</p></section>
+          <section class="conference-panel"><h3>Настроить доступ</h3><p>Дать агенту право читать только данные выбранного дашборда.</p></section>
+          <section class="conference-panel"><h3>Проверить ответ</h3><p>Сверить список должников и суммы с дашбордом при тех же фильтрах.</p></section>
         </div>
-        <div class="conference-callout" data-reveal hidden><p>Дашборд даёт общую картину. Агент помогает разбирать отклонения. Решение принимает финансовая команда.</p></div>
+        <div class="conference-callout" data-reveal hidden><p>Замерьте, сколько времени занимает получение проверенного ответа вручную и с агентом.</p></div>
       </div>
     </section>
 
@@ -1418,7 +1438,8 @@
         <header><h2 id="questions-final-title">Спасибо!</h2><p>Ваши вопросы</p></header>
         <a class="conference-contact" href="https://1soft.by/" target="_blank" rel="noopener">
           <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQgAAAEIAQAAAACLjVdSAAABQklEQVR4nO1Zyw4DIQhkTP//l6fhoV176U1NR7LpWsKBTmAYLGg/rP0KsBsx28VjtovH/+Lx8g/kmXki+PAo4mFBqoiHgIHDo4mHORBmYNRH4JCegzJtGyLgzYICYmMex0RwlMXePHb3C8eLUSUPVBTxQP8K7xcvEhyXaVsSAX7Th0nzB/y351yxHCxjzkjOF5TQSFjMKySfgOWkTNu6CNCRQG8VsBhEV4+ZpSRlb5hwQJhPUeIj9FiuMYr7CzpxFI3y4ZTlD7fgDzM4bRDxFuYP8DF0WQdF/mj5yi2fg1OzOqiuT1k90peYdXm0E+/H6BdBMV7yoH4/hjFtP6JdlE9tLHEsYZp77jmZtg0RcEYNVg0Bvy2PcyIQlZKThur3Y4yp0olDcr6gq43+xwvLnx5t/XF0pu1GTHbxmO3iMdsaPN5fQYMSHCeeBwAAAABJRU5ErkJggg==" alt="QR-код сайта Юкола-Инфо">
-          <span>1soft.by</span>
+          <span class="conference-contact-url">1soft.by</span>
+          <span class="conference-contact-note">Обсудим пилот на ваших данных</span>
         </a>
       </div>
     </section>
@@ -1679,6 +1700,23 @@
       get('check-comparison-arrow').toggleAttribute('hidden', !corrected);
       if (corrected) drawComparisonArrows();
     }
+    let checkTransition;
+
+    function finishCheckTransition() {
+      clearTimeout(checkTransition);
+      checkTransition = undefined;
+      delete answerCheck.dataset.changingFilter;
+      showAnswerCheck(3);
+    }
+
+    function changeCheckFilter() {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        finishCheckTransition();
+        return;
+      }
+      answerCheck.dataset.changingFilter = '';
+      checkTransition = setTimeout(finishCheckTransition, 280);
+    }
     const changePercent = new Intl.NumberFormat('ru-RU', {style: 'percent', maximumFractionDigits: 1});
     const changeFromAugust = totals => changePercent.format(salesDelta(totals) / totals[0]);
     const rankedSalesGroups = salesGroups.slice(0, -1).sort((first, second) => salesDelta(second.revenue) - salesDelta(first.revenue));
@@ -1707,7 +1745,8 @@
     get('raw-material-impact').textContent = '−' + marginFormat.format(-marginFactors[0][1]) + ' п. п.';
     const waterfallPlot = get('margin-waterfall-plot');
     const waterfallLabels = get('margin-waterfall-labels');
-    function addWaterfallBar(label, start, end, loss) {
+    function addWaterfallBar(label, start, end, factorIndex) {
+      const loss = factorIndex !== undefined;
       const column = document.createElement('div');
       column.className = 'waterfall-column';
       column.style.setProperty('--bottom', marginScale(Math.min(start, end)));
@@ -1725,14 +1764,18 @@
       const category = document.createElement('span');
       category.textContent = label;
       waterfallLabels.append(category);
+      if (loss) for (const mark of [column, category]) {
+        mark.dataset.factor = '';
+        mark.style.setProperty('--factor-order', factorIndex);
+      }
     }
-    addWaterfallBar('План', 26, marginPlan, false);
+    addWaterfallBar('План', 26, marginPlan);
     let runningMargin = marginPlan;
-    for (const [label, change] of marginFactors) {
-      addWaterfallBar(label, runningMargin, runningMargin + change, true);
+    for (const [index, [label, change]] of marginFactors.entries()) {
+      addWaterfallBar(label, runningMargin, runningMargin + change, index);
       runningMargin += change;
     }
-    addWaterfallBar('Факт', 26, runningMargin, false);
+    addWaterfallBar('Факт', 26, runningMargin);
     const planGroups = [
       ['Цельномолочная продукция', 38113320, 19301441.01],
       ['Сухие продукты для детского питания', 17419580, 9561788.99],
@@ -1846,7 +1889,7 @@
       'chat', ...chatTopics.keys(), 'answer-check',
       'plan-gap', 'variance', 'verify-causes', 'anomaly-intro', 'anomaly-demo', 'anomaly-patterns',
       'cfo-decision', 'reserve', 'decision-boundary', 'proactive', 'schedule', 'daily', 'summary',
-      'data-foundation', 'data-preparation', 'takeaways', 'questions'
+      'data-foundation', 'takeaways', 'questions'
     ];
     const chapters = [
       ['cover', 'ИИ и Apache Superset'],
@@ -1872,6 +1915,7 @@
     const action = get('chat-action');
     let activeSlide = 0;
     let chatTimer;
+    const revealedChats = new Map();
     const viewer = get('report-viewer');
     const reportLink = get('report-link');
     const salesAnswer = get('sales-answer');
@@ -1888,10 +1932,11 @@
     const scheduleTime = get('schedule-time');
     const weekdays = Array.from(scheduleForm.querySelectorAll('input[name="weekday"]'));
     const scheduleSave = get('schedule-save');
-    const scheduleStatus = get('schedule-status');
+    const scheduleDelivery = get('schedule-delivery');
     const schedulePreview = get('schedule-preview');
     const shortDate = new Intl.DateTimeFormat('ru-RU', {day:'numeric', month:'long', timeZone:'UTC'});
     const longDate = new Intl.DateTimeFormat('ru-RU', {day:'numeric', month:'long', year:'numeric', timeZone:'UTC'});
+    const weekdayFormat = new Intl.DateTimeFormat('ru-RU', {weekday:'long', timeZone:'UTC'});
     const sampleDate = '2026-12-14';
     const sampleTime = '09:00';
     const samplePrompt = 'Подготовь сводку за прошлую неделю по продажам, план-факту, рентабельности и просроченной дебиторке. Покажи ключевые цифры, три главных отклонения и новые аномалии. Укажи возможную причину каждого отклонения и что проверить.';
@@ -1907,9 +1952,6 @@
       const time = scheduleTime.value;
       const start = scheduleDate.value;
       const next = get('schedule-next');
-      scheduleSave.hidden = false;
-      scheduleStatus.hidden = true;
-      schedulePreview.hidden = true;
       scheduleSave.disabled = !days.size || !time || !start || !schedulePrompt.value.trim();
       if (!days.size || !time || !start) {
         next.textContent = 'Здесь появится дата первого запуска.';
@@ -1950,7 +1992,7 @@
     }
 
     function cueScheduleStep() {
-      schedulePointer.hidden = schedule.hidden || !schedulePreview.hidden;
+      schedulePointer.hidden = schedule.hidden || !scheduleDelivery.hidden;
       if (schedulePointer.hidden || activeScheduleDemo) return;
       switch (nextScheduleStep()) {
         case 'prompt': pointAtScheduleControl(schedulePrompt, .06); break;
@@ -2043,9 +2085,11 @@
       const settings = updateSchedule();
       if (scheduleSave.disabled) return;
       updateDailyPreview(settings);
-      scheduleSave.hidden = true;
-      scheduleStatus.hidden = false;
-      schedulePreview.hidden = false;
+      const weekday = weekdayFormat.format(settings.firstRun);
+      get('schedule-delivery-time').textContent = weekday[0].toUpperCase() + weekday.slice(1) + ', ' + settings.time;
+      get('schedule-title').textContent = 'Сводка по расписанию';
+      scheduleForm.hidden = true;
+      scheduleDelivery.hidden = false;
       cueScheduleStep();
       schedulePreview.focus({preventScroll:true});
     });
@@ -2188,6 +2232,7 @@
       matchValue.hidden = false;
       chatArrow.removeAttribute('hidden');
       drawComparisonArrows();
+      revealedChats.set(pages[activeSlide], 'comparison');
     }
     function drawComparisonArrow(arrow, dashboard, source, target) {
       if (arrow.hasAttribute('hidden') || !source || !target) return;
@@ -2322,6 +2367,8 @@
       reply.hidden = false;
       reply.removeAttribute('aria-busy');
       const scenario = currentChat();
+      const page = pages[activeSlide];
+      if (!revealedChats.has(page)) revealedChats.set(page, 'answer');
       replyParts.forEach((part, i) => { part.textContent = scenario.reply[i]; });
       salesAnswer.hidden = scenario !== demoTopics.sales;
       if (scenario.rows) showCaseAnswer(scenario);
@@ -2330,7 +2377,8 @@
       const reportOpen = location.hash === '#report';
       const mcpOpen = location.hash === '#mcp';
       const returningToSummary = !viewer.hidden && location.hash === '#summary';
-      const pageId = reportOpen ? 'summary' : mcpOpen ? 'monday-question' : location.hash.slice(1).replace(/^questions-/, 'chat-');
+      const slug = location.hash.slice(1).replace(/^questions-/, 'chat-');
+      const pageId = reportOpen ? 'summary' : mcpOpen ? 'monday-question' : slug === 'data-preparation' ? 'takeaways' : slug;
       activeSlide = Math.max(0, pages.indexOf(pageId));
       const page = pages[activeSlide];
       const view = reportOpen ? 'report' : page === 'chat' ? 'sales-demo-intro' : chatTopics.has(page) ? 'chat' : page;
@@ -2349,6 +2397,9 @@
       if (!monday.hidden) mondaySteps.forEach(step => { step.hidden = !mcpOpen; });
       schedule.hidden = page !== 'schedule';
       if (!schedule.hidden) {
+        scheduleForm.hidden = false;
+        scheduleDelivery.hidden = true;
+        get('schedule-title').textContent = 'Настроить еженедельную сводку';
         scheduleForm.reset();
         updateSchedule();
       }
@@ -2356,6 +2407,9 @@
       salesIntro.hidden = view !== 'sales-demo-intro';
       chat.hidden = view !== 'chat';
       answerCheck.hidden = page !== 'answer-check';
+      clearTimeout(checkTransition);
+      checkTransition = undefined;
+      delete answerCheck.dataset.changingFilter;
       if (!answerCheck.hidden) showAnswerCheck(0);
       viewer.hidden = !reportOpen;
       deck.dataset.page = view;
@@ -2366,6 +2420,11 @@
       chapterName.textContent = chapters.findLast(({start}) => start <= activeSlide).name;
       progressTrack.style.setProperty('--progress', (activeSlide + 1) / pages.length * 100 + '%');
       resetChat();
+      const revealed = revealedChats.get(page);
+      if (revealed) {
+        finishReply();
+        if (revealed === 'comparison') showDemoDashboard();
+      }
       cueScheduleStep();
       if (returningToSummary) reportLink.focus({preventScroll:true});
       if (reportOpen) get('report-title').focus({preventScroll:true});
@@ -2375,6 +2434,10 @@
     }
 
     function finishActiveStep() {
+      if (checkTransition !== undefined) {
+        finishCheckTransition();
+        return true;
+      }
       if (activeScheduleDemo) {
         const {step} = activeScheduleDemo;
         if (step === 'prompt') schedulePrompt.value = samplePrompt;
@@ -2420,11 +2483,12 @@
         if (chat.dataset.step !== 'answer') return;
         if (salesSource.hidden) return showDemoDashboard();
       }
-      if (!answerCheck.hidden && Number(answerCheck.dataset.stage) < 3) {
-        showAnswerCheck(Number(answerCheck.dataset.stage) + 1);
-        return;
+      if (!answerCheck.hidden) {
+        const stage = Number(answerCheck.dataset.stage);
+        if (stage < 2) return showAnswerCheck(stage + 1);
+        if (stage === 2) return checkTransition === undefined ? changeCheckFilter() : finishCheckTransition();
       }
-      if (!schedule.hidden && schedulePreview.hidden) {
+      if (!schedule.hidden && scheduleDelivery.hidden) {
         if (activeScheduleDemo) return;
         const step = nextScheduleStep();
         if (step === 'save') scheduleForm.requestSubmit();
@@ -2450,7 +2514,7 @@
     deck.addEventListener('click', event => {
       if (event.target.closest('nav, button, a, .report-viewer') || window.getSelection()?.toString()) return;
       if (!schedule.hidden && scheduleForm.contains(event.target)) {
-        if (activeScheduleDemo || !schedulePreview.hidden) return;
+        if (activeScheduleDemo || !scheduleDelivery.hidden) return;
         const step = nextScheduleStep();
         const target = event.target;
         const isCue = (step === 'prompt' && target === schedulePrompt)
