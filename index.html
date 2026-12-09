@@ -684,7 +684,7 @@
     @media (prefers-reduced-motion: no-preference) {
       [data-step="ready"]:not([data-instant]) .guide-cursor { transition: left 1s cubic-bezier(.36,.05,.22,1), bottom 1s ease, opacity .22s ease .72s; }
       [data-step="thinking"] .guide-cursor { transition: left .32s ease-out, bottom .32s ease-out, opacity .22s ease .35s; }
-      [data-step="clicking"] .guide-cursor svg, .schedule-pointer.is-dismissing svg { animation: pointer-dismiss .24s ease both; }
+      [data-step="clicking"] .guide-cursor svg { animation: pointer-dismiss .24s ease both; }
       [data-step="thinking"] .guide-cursor svg { animation: pointer-press .24s ease; }
       [data-step="thinking"] .send { animation: send-press .32s ease-out; }
       @keyframes pointer-press { 45% { transform: scale(.84); } }
@@ -702,52 +702,38 @@
     @keyframes chat-appear { from { opacity: 0; transform: translateY(.35cqw); } to { opacity: 1; transform: none; } }
     .report-toolbar a { color: #0c607a; text-underline-offset: .2em; }
     .summary-detail:hover, .report-toolbar a:hover { color: #063e65; }
-    .schedule-slide { padding: 3.8cqw 5.2cqw; }
-    .schedule-slide h2 { margin: 1.75cqw 0 1.35cqw; font-size: 4.25cqw; line-height: 1.1; letter-spacing: -.052em; }
-    .schedule-form { position: relative; border: 1px solid var(--line); background: white; border-radius: 1.25cqw; overflow: hidden; box-shadow: var(--panel-shadow); }
-    .schedule-settings { display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); gap: 2.45cqw; padding: 1.85cqw 2.15cqw 2cqw; }
-    .schedule-settings h3 { font-size: 1.9cqw; margin: 0 0 1cqw; letter-spacing: -.027em; }
-    .schedule-settings label, .schedule-days legend { font-size: 1.33cqw; font-weight: 650; }
-    .schedule-settings textarea, .schedule-settings :is(input[type="time"],input[type="date"]) { display: block; width: 100%; min-width: 0; margin-top: .45cqw;
-      border: 1px solid #aebfc9; border-radius: .45cqw; padding: .68cqw .85cqw; color: #172f43; background: #fff;
-      font: 1.32cqw/1.42 "Segoe UI",sans-serif; }
-    .schedule-settings textarea { height: 11.6cqw; resize: none; }
-    .schedule-timing { padding-left: 2.2cqw; border-left: 1px solid #dae4e9; }
-    .schedule-days { min-width: 0; margin: 0 0 1.05cqw; padding: 0; border: 0; }
-    .schedule-days legend { padding: 0; }
-    .schedule-week { margin-top: .52cqw; display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: .32cqw; }
-    .schedule-week label { position: relative; cursor: pointer; min-width: 0; }
-    .schedule-week input { position: absolute; width: 1px; height: 1px; opacity: 0; }
-    .schedule-week span { display: grid; place-items: center; min-height: 2.45cqw; border: 1px solid #bdcdd5; border-radius: .43cqw;
-      font-size: 1.15cqw; background: white; color: #48606e; }
-    .schedule-week input:checked + span { background: #e6f4f1; border-color: #69a59a; color: #124e49; }
-    .schedule-week input:focus-visible + span { outline: 2px solid #215780; outline-offset: 2px; }
-    .schedule-clock { display: grid; grid-template-columns: 1fr 1fr; gap: .8cqw; }
-    .schedule-next { margin: .88cqw 0 0; max-width: none; font-size: 1.14cqw; }
-    .schedule-footer { display: flex; align-items: center; justify-content: space-between; gap: 1cqw; padding: .9cqw 2.15cqw; min-height: 4.8cqw;
-      border-top: 1px solid #dce5eb; background: #f6f9fa; }
-    .schedule-save { margin-left: auto; border: 0; border-radius: .48cqw; padding: .65cqw 1.18cqw; cursor: pointer;
-      background: #165957; color: white; font: 650 1.23cqw/1.35 "Segoe UI",sans-serif; }
-    .schedule-save:hover { background: #0c4343; }
-    .schedule-save:disabled { background: #e4eaed; color: #647987; cursor: default; }
-    .schedule-delivery {
-      display: grid; grid-template-columns: minmax(0,.95fr) minmax(0,1.05fr); align-items: center; gap: 4.5cqw;
-      padding: 3.9cqw 4.2cqw; border-radius: 1.25cqw; background: var(--stage); box-shadow: var(--panel-shadow);
+    .report-pipeline {
+      display: grid; gap: 1.05cqw; padding: 1.5cqw; border: 1px solid #bacfdd; border-radius: 1.15cqw;
+      background: #e9f2f7;
     }
-    .schedule-delivery[hidden] { display: none; }
-    .schedule-delivery-clock { display: grid; gap: .65cqw; }
-    .schedule-delivery-clock output { color: #ade4db; font-size: 1.55cqw; }
-    .schedule-delivery-clock strong { color: #fff; font-size: 4.2cqw; line-height: 1.06; letter-spacing: -.05em; }
-    .schedule-notification {
-      display: grid; gap: .72cqw; padding: 1.8cqw 2cqw; border-radius: .9cqw;
-      background: #fff; color: #15334b; box-shadow: var(--panel-shadow);
+    .report-pipeline > header { display: flex; align-items: baseline; justify-content: space-between; gap: 1cqw; }
+    .report-pipeline > header strong { color: #163f58; font-size: 1.82cqw; }
+    .report-pipeline > header span { color: #466276; font-size: 1.35cqw; }
+    .report-flow {
+      --report-flow-gap: 2.4cqw; display: grid; grid-template-columns: repeat(4,minmax(0,1fr));
+      gap: var(--report-flow-gap); margin: 0; padding: 0; list-style: none;
     }
-    .schedule-notification h3 { margin: 0; font-size: 2.55cqw; line-height: 1.08; letter-spacing: -.035em; }
-    .schedule-notification p { margin: 0; font-size: 1.62cqw; }
-    .schedule-preview-link { justify-self: start; color: #0c607a; font-size: 1.55cqw; font-weight: 700; text-underline-offset: .2em; }
-    .schedule-preview-link:focus-visible { outline: 2px solid #477790; outline-offset: 4px; border-radius: 2px; }
-    .schedule-pointer { left: var(--pointer-x); top: var(--pointer-y); bottom: auto; opacity: 1; }
-    .schedule-form .demo-active { outline: 2px solid #4d9d91; outline-offset: 2px; }
+    .report-flow li {
+      position: relative; padding: 1.2cqw 1.05cqw; border: 1px solid #c8dbe5; border-radius: .73cqw; background: #fff;
+    }
+    .report-flow h3 { margin: 0; font-size: 1.78cqw; line-height: 1.14; letter-spacing: -.025em; }
+    .report-flow p { margin: .68cqw 0 0; font-size: 1.43cqw; line-height: 1.36; }
+    .report-flow li:not(:last-child)::after {
+      content: '→'; position: absolute; top: 50%; left: 100%; width: var(--report-flow-gap); text-align: center;
+      transform: translateY(-50%); color: #286d82; font-size: 1.64cqw; line-height: 1;
+    }
+    .report-flow li:last-child { background: #edf9f7; border-color: #a4d3cc; }
+    .report-delivery {
+      display: flex; align-items: center; justify-content: space-between; gap: 2cqw;
+      padding: 1.15cqw 1.5cqw; border-radius: .78cqw; background: var(--stage); color: #fff;
+    }
+    .report-delivery h3 { margin: 0; font-size: 2cqw; line-height: 1.18; }
+    .conference-slide .report-delivery p { margin: .3cqw 0 0; color: #cae4ed; font-size: 1.38cqw; }
+    .report-delivery a {
+      flex: none; padding: .7cqw .95cqw; border: 1px solid #9ed7d0; border-radius: .45cqw;
+      color: #e5faf9; font-size: 1.55cqw; font-weight: 650; text-underline-offset: .19em;
+    }
+    .report-delivery a:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
     .daily-slide { padding: 3.8cqw 5.2cqw; }
     .daily-slide header { margin-top: 2.1cqw; }
     .daily-slide h2 { margin: .45cqw 0; font-size: 4.25cqw; line-height: 1.08; letter-spacing: -.05em; }
@@ -765,11 +751,13 @@
     .daily-insights h3 { margin: 0 0 .3cqw; font-size: 1.86cqw; letter-spacing: -.025em; }
     .daily-insights p { margin: 0; max-width: none; font-size: 1.58cqw; line-height: 1.42; }
     @media (prefers-reduced-motion: no-preference) {
-      .schedule-slide:not([hidden]) .schedule-form, .daily-slide:not([hidden]) .daily-content { animation: chat-appear .36s ease-out; }
-      .schedule-delivery:not([hidden]) { animation: compare-in .24s ease-out both; }
-      .schedule-delivery:not([hidden]) .schedule-notification { animation: chat-appear .38s ease-out .18s both; }
-      .schedule-pointer { transition: left .56s cubic-bezier(.36,.05,.22,1), top .56s cubic-bezier(.36,.05,.22,1); }
-      .schedule-pointer.is-pressing svg { animation: pointer-press .24s ease; }
+      .daily-slide:not([hidden]) .daily-content { animation: chat-appear .36s ease-out; }
+      #schedule:not([hidden]):has(.report-delivery:not([hidden])) .report-flow li { animation: report-flow-step .34s ease-out; }
+      #schedule:not([hidden]):has(.report-delivery:not([hidden])) .report-flow li:nth-child(2) { animation-delay: .14s; }
+      #schedule:not([hidden]):has(.report-delivery:not([hidden])) .report-flow li:nth-child(3) { animation-delay: .28s; }
+      #schedule:not([hidden]):has(.report-delivery:not([hidden])) .report-flow li:nth-child(4) { animation-delay: .42s; }
+      #schedule .report-delivery:not([hidden]) { animation: chat-appear .3s ease-out .62s both; }
+      @keyframes report-flow-step { 50% { background-color: #d7f0ed; border-color: #469e98; } }
     }
     .report-viewer[hidden] { display: none; }
     body:has(.deck[data-page="report"]) { display: block; background: #cbd4da; }
@@ -1312,10 +1300,10 @@
 
     <section class="slide conference-slide" id="proactive" aria-labelledby="proactive-title" hidden>
       <img class="brand" alt="Юкола-Инфо" width="523" height="166">
-      <header><h2 id="proactive-title">Агент готовит сводки по расписанию</h2><p>Какие задачи можно запускать по времени или событию</p></header>
+      <header><h2 id="proactive-title">Какие отчёты можно готовить автоматически</h2></header>
       <div class="conference-body">
         <div class="conference-grid two">
-          <section class="conference-panel tint"><h3>Сводка по понедельникам</h3><p>К 9:00 собрать показатели недели и выделить отклонения.</p></section>
+          <section class="conference-panel tint"><h3>Еженедельная сводка</h3><p>По понедельникам собрать показатели прошлой недели и выделить отклонения.</p></section>
           <section class="conference-panel"><h3>Оповещение по порогу</h3><p>Сообщить, когда маржа, просрочка или запас выходят за установленный предел.</p></section>
         </div>
         <div class="conference-grid two" data-reveal hidden>
@@ -1388,59 +1376,37 @@
         </section>
       </article>
     </section>
-    <section class="slide schedule-slide" id="schedule" aria-labelledby="schedule-title" hidden>
+    <section class="slide conference-slide" id="schedule" aria-labelledby="schedule-title" hidden>
       <img class="brand" alt="Юкола-Инфо" width="523" height="166">
-      <h2 id="schedule-title">Настроить еженедельную сводку</h2>
-      <form class="schedule-form" id="schedule-form">
-        <div class="schedule-settings">
-          <section aria-labelledby="schedule-prompt-title">
-            <h3 id="schedule-prompt-title">Что подготовить</h3>
-            <label for="schedule-prompt">Промпт</label>
-            <textarea id="schedule-prompt" placeholder="Опишите, что включить в сводку" required></textarea>
-          </section>
-          <section class="schedule-timing" aria-labelledby="schedule-timing-title">
-            <h3 id="schedule-timing-title">Когда запускать</h3>
-            <fieldset class="schedule-days">
-              <legend>Дни недели</legend>
-              <div class="schedule-week">
-                <label><input type="checkbox" name="weekday" value="1" aria-label="Понедельник"><span aria-hidden="true">Пн</span></label>
-                <label><input type="checkbox" name="weekday" value="2" aria-label="Вторник"><span aria-hidden="true">Вт</span></label>
-                <label><input type="checkbox" name="weekday" value="3" aria-label="Среда"><span aria-hidden="true">Ср</span></label>
-                <label><input type="checkbox" name="weekday" value="4" aria-label="Четверг"><span aria-hidden="true">Чт</span></label>
-                <label><input type="checkbox" name="weekday" value="5" aria-label="Пятница"><span aria-hidden="true">Пт</span></label>
-                <label><input type="checkbox" name="weekday" value="6" aria-label="Суббота"><span aria-hidden="true">Сб</span></label>
-                <label><input type="checkbox" name="weekday" value="0" aria-label="Воскресенье"><span aria-hidden="true">Вс</span></label>
-              </div>
-            </fieldset>
-            <div class="schedule-clock">
-              <label>Дата начала<input id="schedule-date" type="date" required></label>
-              <label>Время по Минску<input id="schedule-time" type="time" required></label>
-            </div>
-            <p class="schedule-next" id="schedule-next" aria-live="polite"></p>
-          </section>
+      <header>
+        <h2 id="schedule-title">Как готовится автоматическая сводка</h2>
+        <p>При внедрении согласуем шаблон отчёта и расписание.</p>
+      </header>
+      <div class="conference-body">
+        <div class="report-pipeline">
+          <header><strong>Контур компании</strong><span>Пример развёртывания на Kubernetes</span></header>
+          <ol class="report-flow">
+            <li><h3>Шаблон отчёта</h3><p>Определяет показатели, период и структуру сводки.</p></li>
+            <li><h3>Запуск по расписанию</h3><p>По понедельникам в 09:00 Airflow запускает сценарий отчёта (DAG).</p></li>
+            <li><h3>Подготовка сводки</h3><p>ИИ берёт показатели из Superset и готовит HTML-отчёт по шаблону.</p></li>
+            <li><h3>Внутренний портал</h3><p>Сотрудники с доступом видят свежую сводку и архив отчётов.</p></li>
+          </ol>
         </div>
-        <div class="schedule-footer">
-          <button type="submit" class="schedule-save" id="schedule-save">Сохранить расписание</button>
-        </div>
-      </form>
-      <section class="schedule-delivery" id="schedule-delivery" aria-labelledby="schedule-notice-title" hidden>
-        <div class="schedule-delivery-clock">
-          <output id="schedule-status">Расписание сохранено</output>
-          <strong id="schedule-delivery-time"></strong>
-        </div>
-        <div class="schedule-notification">
-          <h3 id="schedule-notice-title">Сводка готова</h3>
-          <p>Еженедельная сводка для финансового директора</p>
-          <a class="schedule-preview-link" id="schedule-preview" href="#daily">Открыть сводку</a>
-        </div>
-      </section>
+        <section class="report-delivery" aria-labelledby="report-delivery-title" data-reveal hidden>
+          <div>
+            <h3 id="report-delivery-title">Сводка появилась на портале</h3>
+            <p>Еженедельный отчёт для финансового директора</p>
+          </div>
+          <a id="schedule-preview" href="#daily">Открыть сводку</a>
+        </section>
+      </div>
     </section>
     <section class="slide daily-slide" id="daily" aria-labelledby="daily-title" hidden>
       <img class="brand" alt="Юкола-Инфо" width="523" height="166">
       <header>
-        <div class="daily-date" id="daily-run-date"></div>
+        <div class="daily-date">Внутренний портал</div>
         <h2 id="daily-title">Еженедельная сводка для CFO</h2>
-        <div class="daily-date" id="daily-data-date"></div>
+        <div class="daily-date">Пример отчёта за 7–13 декабря 2026 года</div>
       </header>
       <article class="daily-content" aria-labelledby="daily-title">
         <section class="daily-metrics" aria-labelledby="daily-metric-title">
@@ -1622,11 +1588,10 @@
     const salesIntro = document.getElementById('sales-demo-intro');
     const chat = document.getElementById('chat');
     const answerCheck = document.getElementById('answer-check');
-    const schedule = document.getElementById('schedule');
     const daily = document.getElementById('daily');
     const back = document.getElementById('back');
     const forward = document.getElementById('forward');
-    for (const slide of [pairing, dashboardQuestions, monday, salesIntro, chat, answerCheck, schedule, daily]) slide.querySelector('.brand').src = cover.querySelector('.brand').src;
+    for (const slide of [pairing, dashboardQuestions, monday, salesIntro, chat, answerCheck, daily]) slide.querySelector('.brand').src = cover.querySelector('.brand').src;
     // Superset dashboard 27, dataset 136 (rd60_anon.v_sales), August and September 2026.
     // Saved metrics sum_bu (BYN including VAT) and ves_kg1 (kg), from charts 457 and 460.
     const salesGroups = [
@@ -2018,173 +1983,7 @@
     const checkArrow = get('check-comparison-arrow');
     const caseAnswer = get('case-answer');
     const caseCheck = get('case-check');
-    const scheduleForm = get('schedule-form');
-    const schedulePrompt = get('schedule-prompt');
-    const scheduleDate = get('schedule-date');
-    const scheduleTime = get('schedule-time');
-    const weekdays = Array.from(scheduleForm.querySelectorAll('input[name="weekday"]'));
-    const scheduleSave = get('schedule-save');
-    const scheduleDelivery = get('schedule-delivery');
-    const schedulePreview = get('schedule-preview');
-    const shortDate = new Intl.DateTimeFormat('ru-RU', {day:'numeric', month:'long', timeZone:'UTC'});
-    const longDate = new Intl.DateTimeFormat('ru-RU', {day:'numeric', month:'long', year:'numeric', timeZone:'UTC'});
-    const weekdayFormat = new Intl.DateTimeFormat('ru-RU', {weekday:'long', timeZone:'UTC'});
-    const sampleDate = '2026-12-14';
-    const sampleTime = '09:00';
-    const samplePrompt = 'Подготовь сводку за прошлую неделю по продажам, план-факту, рентабельности и просроченной дебиторке. Покажи ключевые цифры, три главных отклонения и новые аномалии. Укажи возможную причину каждого отклонения и что проверить.';
     const pointerClickDuration = 260;
-    const schedulePointer = chat.querySelector('.guide-cursor').cloneNode(true);
-    schedulePointer.classList.add('schedule-pointer');
-    schedulePointer.hidden = true;
-    scheduleForm.append(schedulePointer);
-    let activeScheduleDemo;
-
-    function updateSchedule() {
-      const days = new Set(weekdays.filter(day => day.checked).map(day => Number(day.value)));
-      const time = scheduleTime.value;
-      const start = scheduleDate.value;
-      const next = get('schedule-next');
-      scheduleSave.disabled = !days.size || !time || !start || !schedulePrompt.value.trim();
-      if (!days.size || !time || !start) {
-        next.textContent = 'Здесь появится дата первого запуска.';
-        return;
-      }
-
-      const firstRun = new Date(start + 'T00:00:00Z');
-      while (!days.has(firstRun.getUTCDay())) firstRun.setUTCDate(firstRun.getUTCDate() + 1);
-      next.textContent = 'Первый запуск ' + shortDate.format(firstRun) + ' в ' + time;
-      return {firstRun, time};
-    }
-
-    function updateDailyPreview({firstRun, time}) {
-      get('daily-run-date').textContent = shortDate.format(firstRun) + ', ' + time;
-      const periodEnd = new Date(firstRun);
-      periodEnd.setUTCDate(periodEnd.getUTCDate() - (periodEnd.getUTCDay() + 6) % 7 - 1);
-      const periodStart = new Date(periodEnd);
-      periodStart.setUTCDate(periodStart.getUTCDate() - 6);
-      get('daily-data-date').textContent = 'Отдельный учебный пример. Данные за ' + shortDate.format(periodStart) + ' – ' + longDate.format(periodEnd);
-    }
-    updateSchedule();
-    updateDailyPreview({firstRun: new Date(sampleDate + 'T00:00:00Z'), time: sampleTime});
-
-    function nextScheduleStep() {
-      if (!schedulePrompt.value.trim()) return 'prompt';
-      if (!weekdays.some(day => day.checked)) return 'days';
-      if (!scheduleDate.value || !scheduleTime.value) return 'time';
-      return 'save';
-    }
-
-    function pointAtScheduleControl(target, offset = .52) {
-      const area = scheduleForm.getBoundingClientRect();
-      const bounds = target.getBoundingClientRect();
-      const heightOffset = target === schedulePrompt ? .22 : .6;
-      schedulePointer.style.setProperty('--pointer-x', ((bounds.left + bounds.width * offset - area.left) / area.width) * 100 + '%');
-      schedulePointer.style.setProperty('--pointer-y', ((bounds.top + bounds.height * heightOffset - area.top) / area.height) * 100 + '%');
-      schedulePointer.hidden = false;
-    }
-
-    function cueScheduleStep() {
-      schedulePointer.hidden = schedule.hidden || !scheduleDelivery.hidden;
-      if (schedulePointer.hidden || activeScheduleDemo) return;
-      switch (nextScheduleStep()) {
-        case 'prompt': pointAtScheduleControl(schedulePrompt, .06); break;
-        case 'days': pointAtScheduleControl(weekdays[0].nextElementSibling); break;
-        case 'time': pointAtScheduleControl(scheduleDate.value ? scheduleTime : scheduleDate, .35); break;
-        case 'save': pointAtScheduleControl(scheduleSave, .72); break;
-      }
-    }
-
-    function stopScheduleDemo(restore = false) {
-      if (restore) activeScheduleDemo?.restore();
-      activeScheduleDemo = undefined;
-      schedulePointer.classList.remove('is-pressing', 'is-dismissing');
-      scheduleForm.querySelector('.demo-active')?.classList.remove('demo-active');
-    }
-
-    function finishScheduleStep(step) {
-      stopScheduleDemo();
-      if (step === 'time') {
-        scheduleForm.requestSubmit();
-      } else {
-        updateSchedule();
-        cueScheduleStep();
-      }
-    }
-
-    async function playScheduleStep(step) {
-      const originalPrompt = schedulePrompt.value;
-      const originalDays = weekdays.map(day => day.checked);
-      const originalDate = scheduleDate.value;
-      const originalTime = scheduleTime.value;
-      const run = { step, restore() {
-        if (step === 'prompt') schedulePrompt.value = originalPrompt;
-        if (step === 'days') weekdays.forEach((day, i) => { day.checked = originalDays[i]; });
-        if (step === 'time') {
-          scheduleDate.value = originalDate;
-          scheduleTime.value = originalTime;
-        }
-      } };
-      activeScheduleDemo = run;
-      if (scheduleForm.contains(document.activeElement)) document.activeElement.blur();
-      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const wait = delay => new Promise(resolve => {
-        setTimeout(() => resolve(activeScheduleDemo === run), reduce ? 0 : delay);
-      });
-      async function tap(target, action, delay = 570, offset = .52) {
-        scheduleForm.querySelector('.demo-active')?.classList.remove('demo-active');
-        schedulePointer.classList.remove('is-pressing');
-        pointAtScheduleControl(target, offset);
-        if (!await wait(delay)) return false;
-        target.classList.add('demo-active');
-        schedulePointer.classList.add(target === schedulePrompt ? 'is-dismissing' : 'is-pressing');
-        action?.();
-        return wait(pointerClickDuration);
-      }
-      if (step === 'prompt') {
-        if (!await tap(schedulePrompt, null, 65, .06)) return;
-        schedulePointer.hidden = true;
-        for (let length = 2; !reduce && length < samplePrompt.length; length += 2) {
-          schedulePrompt.value = samplePrompt.slice(0, length);
-          if (!await wait(22)) return;
-        }
-        schedulePrompt.value = samplePrompt;
-      } else if (step === 'days') {
-        const [mondayInput] = weekdays;
-        if (!await tap(mondayInput.nextElementSibling, () => { mondayInput.checked = true; })) return;
-      } else {
-        if (!scheduleDate.value && !await tap(scheduleDate, () => { scheduleDate.value = sampleDate; }, 570, .35)) return;
-        if (!scheduleTime.value && !await tap(scheduleTime, () => { scheduleTime.value = sampleTime; }, 570, .35)) return;
-        updateSchedule();
-        if (!await wait(250) || !await tap(scheduleSave, null, 570, .72)) return;
-      }
-      finishScheduleStep(step);
-    }
-
-    scheduleForm.addEventListener('pointerdown', event => {
-      if (!activeScheduleDemo || !event.target.closest('input, textarea, label')) return;
-      stopScheduleDemo(true);
-      updateSchedule();
-      cueScheduleStep();
-    });
-    scheduleForm.addEventListener('input', () => {
-      stopScheduleDemo();
-      updateSchedule();
-      cueScheduleStep();
-    });
-    scheduleForm.addEventListener('submit', event => {
-      event.preventDefault();
-      stopScheduleDemo();
-      const settings = updateSchedule();
-      if (scheduleSave.disabled) return;
-      updateDailyPreview(settings);
-      const weekday = weekdayFormat.format(settings.firstRun);
-      get('schedule-delivery-time').textContent = weekday[0].toUpperCase() + weekday.slice(1) + ', ' + settings.time;
-      get('schedule-title').textContent = 'Сводка по расписанию';
-      scheduleForm.hidden = true;
-      scheduleDelivery.hidden = false;
-      cueScheduleStep();
-      schedulePreview.focus({preventScroll:true});
-    });
     const currentChat = () => demoTopics[chatTopics.get(pages[activeSlide])] ?? demoTopics.sales;
     function setColumnHeadings(row, columns) {
       row.replaceChildren(...columns.map(title => {
@@ -2504,23 +2303,11 @@
         slide.hidden = view !== id;
         if (!slide.hidden) for (const step of slide.querySelectorAll('[data-reveal]')) step.hidden = true;
       }
-      if (page !== 'schedule' && activeScheduleDemo) {
-        stopScheduleDemo(true);
-        updateSchedule();
-      }
       cover.hidden = page !== 'cover';
       pairing.hidden = page !== 'dashboard-agent';
       dashboardQuestions.hidden = page !== 'dashboard-questions';
       monday.hidden = page !== 'monday-question';
       if (!monday.hidden) mondaySteps.forEach(step => { step.hidden = !mcpOpen; });
-      schedule.hidden = page !== 'schedule';
-      if (!schedule.hidden) {
-        scheduleForm.hidden = false;
-        scheduleDelivery.hidden = true;
-        get('schedule-title').textContent = 'Настроить еженедельную сводку';
-        scheduleForm.reset();
-        updateSchedule();
-      }
       daily.hidden = page !== 'daily';
       salesIntro.hidden = view !== 'sales-demo-intro';
       chat.hidden = view !== 'chat';
@@ -2544,7 +2331,6 @@
         finishReply();
         if (revealed === 'comparison') showDemoDashboard();
       }
-      cueScheduleStep();
       if (returningToSummary) reportLink.focus({preventScroll:true});
       if (reportOpen) get('report-title').focus({preventScroll:true});
     }
@@ -2566,18 +2352,6 @@
     function finishActiveStep() {
       if (checkTransition !== undefined) {
         finishCheckTransition();
-        return true;
-      }
-      if (activeScheduleDemo) {
-        const {step} = activeScheduleDemo;
-        if (step === 'prompt') schedulePrompt.value = samplePrompt;
-        if (step === 'days') weekdays[0].checked = true;
-        if (step === 'time') {
-          if (!scheduleDate.value) scheduleDate.value = sampleDate;
-          if (!scheduleTime.value) scheduleTime.value = sampleTime;
-          updateSchedule();
-        }
-        finishScheduleStep(step);
         return true;
       }
       if (chat.hidden) return false;
@@ -2602,7 +2376,7 @@
     const revealAnimationTargets = [
       '.monday-routes > section', '.comparison-arrow',
       '#check-first-reply', '#check-note', '#check-filter-direction', '#check-source-total', '#check-corrected-reply > *',
-      '.schedule-delivery', '.schedule-notification',
+      '.report-flow li',
       '[data-reveal]', '#variance [data-factor]', '.signal-table td[data-signal]'
     ].join(', ');
 
@@ -2642,12 +2416,6 @@
         if (stage < 2) return showAnswerCheck(stage + 1);
         if (stage === 2) return changeCheckFilter();
       }
-      if (!schedule.hidden && scheduleDelivery.hidden) {
-        const step = nextScheduleStep();
-        if (step === 'save') scheduleForm.requestSubmit();
-        else playScheduleStep(step);
-        return;
-      }
       const reveal = conferenceSlides.get(pages[activeSlide])?.querySelector('[data-reveal][hidden]');
       if (reveal) {
         reveal.hidden = false;
@@ -2664,29 +2432,12 @@
     salesCheck.onclick = caseCheck.onclick = showDemoDashboard;
     deck.addEventListener('click', event => {
       if (event.target.closest('nav, button, a, .report-viewer') || window.getSelection()?.toString()) return;
-      if (!schedule.hidden && scheduleForm.contains(event.target)) {
-        if (activeScheduleDemo || !scheduleDelivery.hidden) return;
-        const step = nextScheduleStep();
-        const target = event.target;
-        const isCue = (step === 'prompt' && target === schedulePrompt)
-          || (step === 'days' && target.closest('label') === weekdays[0].parentElement)
-          || (step === 'time' && (target === scheduleTime || (target === scheduleDate && !scheduleDate.value)));
-        if (!isCue) return;
-        // Keep native form interaction for the other controls.
-        event.preventDefault();
-      }
       advance();
     });
     document.addEventListener('keydown', event => {
       if (event.altKey || event.ctrlKey || event.metaKey) return;
       const previousKey = event.key === 'ArrowLeft' || event.key === 'PageUp';
       const nextKey = event.key === 'ArrowRight' || event.key === 'PageDown';
-      if (event.key === 'Escape' && activeScheduleDemo) {
-        stopScheduleDemo(true);
-        updateSchedule();
-        cueScheduleStep();
-        return;
-      }
       if (!viewer.hidden) {
         if (event.target.closest('input[type="radio"]') && event.key.startsWith('Arrow')) return;
         if (event.key === 'Escape') {
@@ -2696,10 +2447,6 @@
           event.preventDefault();
           stepReport(nextKey ? 1 : -1);
         }
-        return;
-      }
-      if (event.target.closest('.schedule-form :is(textarea, input)') && !['PageUp', 'PageDown'].includes(event.key)) {
-        if (event.key === 'Escape') event.target.blur();
         return;
       }
       if (event.repeat) return;
