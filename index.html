@@ -266,15 +266,15 @@
     .deck[data-page="chat"] .reply p + p { margin-top: .3cqw; }
     .deck[data-page="chat"] .chat-slide[data-step="answer"] .composer { display: none; }
     .sales-answer { margin-top: .65cqw; display: grid; gap: .52cqw; }
-    .sales-answer table { width: 100%; border-collapse: collapse; font-size: 1.16cqw; line-height: 1.2; }
-    .sales-answer caption { padding: 0 0 .42cqw; text-align: left; color: #455970; font-size: 1.08cqw; }
-    .sales-answer :is(th,td) { padding: .17cqw .56cqw; border-bottom: 1px solid #e1eaef; text-align: left; }
-    .sales-answer thead { background: #eef4f7; color: #23465d; }
-    .sales-answer td:nth-last-child(-n+2) { text-align: right; white-space: nowrap; }
-    .sales-answer tbody td:first-of-type { white-space: nowrap; }
-    .sales-answer tbody th { color: #23465d; font-weight: 600; }
-    .sales-answer tbody + tbody tr:first-child > * { border-top: 1px solid #c7d7e0; }
-    .sales-answer thead th:nth-child(n+3) { text-align: right; }
+    .sales-answer table { width: 100%; border-collapse: collapse; font-size: 1.32cqw; line-height: 1.24; font-variant-numeric: tabular-nums; }
+    .sales-answer caption { padding: 0 0 .54cqw; text-align: left; color: #455970; font-size: 1.19cqw; }
+    .sales-answer :is(th,td) { padding: .5cqw .63cqw; border-bottom: 1px solid #e1eaef; }
+    .sales-answer thead { background: #f3f6f8; color: #23465d; }
+    .sales-answer td, .sales-answer thead th:not(:first-child) { text-align: right; white-space: nowrap; }
+    .sales-answer th:first-child { text-align: left; }
+    .sales-answer tbody th { width: 49%; color: #23465d; font-weight: 600; }
+    .sales-up { color: #17684f; font-weight: 650; }
+    .sales-down { color: #a53c4b; font-weight: 650; }
     .sales-answer tfoot { background: #e8f4f4; color: #154e59; font-weight: 650; }
     .sales-answer .sales-demo-action { margin-top: .2cqw; }
     #chat[data-compare]:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1.09fr) minmax(0, 1fr); gap: 1.45cqw; }
@@ -284,32 +284,48 @@
     #chat[data-compare] .assistant-message { gap: .52cqw; }
     #chat[data-compare] .assistant-message .assistant-mark { width: 1.45cqw; height: 1.45cqw; }
     #chat[data-compare] .reply p { font-size: 1.19cqw; }
-    #chat[data-compare] .sales-answer table { font-size: 1.01cqw; }
-    #chat[data-compare] .sales-answer caption { font-size: .99cqw; }
-    #chat[data-compare] .sales-answer :is(th,td) { padding: .29cqw .39cqw; }
+    #chat[data-compare] .sales-answer table { font-size: 1.19cqw; }
+    #chat[data-compare] .sales-answer caption { font-size: 1.07cqw; }
+    #chat[data-compare] .sales-answer :is(th,td) { padding: .47cqw .43cqw; }
     #chat[data-compare] #sales-table-total { color: #0c6466; text-decoration: underline; text-underline-offset: .15em; }
-    .sales-source { overflow: hidden; border: 1px solid #c8d7e1; border-radius: 1.1cqw; background: #f3f6f7; }
-    .sales-source header { display: flex; justify-content: space-between; align-items: center; min-height: 4.8cqw; padding: 0 1.45cqw; border-bottom: 1px solid #dbe5e9; background: white; }
-    .sales-source header img { width: 8.3cqw; height: auto; }
-    .sales-source header span { color: #455970; font-size: 1.08cqw; }
-    .sales-source-body { padding: 1.35cqw; display: grid; gap: 1.12cqw; }
-    .sales-source-body h2 { margin: 0; font-size: 2.28cqw; letter-spacing: -.035em; }
-    .sales-filters { display: flex; flex-wrap: wrap; gap: .46cqw; font-size: 1.06cqw; }
-    .sales-filters span { padding: .44cqw .63cqw; border: 1px solid #ccdce2; border-radius: .35cqw; background: #fff; color: #35566a; }
-    .sales-kpis { display: grid; grid-template-columns: 1.05fr 1fr; gap: .64cqw; }
-    .sales-kpis p { max-width: none; margin: 0; padding: .76cqw .87cqw; background: #fff; border: 1px solid #cadce2; border-radius: .43cqw; font-size: 1.11cqw; }
-    .sales-kpis p:first-child { border-color: #83b9b8; background: #e9f6f4; }
-    .sales-kpis strong { display: block; margin-top: .15cqw; color: #174e54; font-size: 1.89cqw; line-height: 1.19; }
-    .sales-breakdown { padding: 1cqw; background: #fff; border: 1px solid #cadce2; border-radius: .43cqw; }
-    .sales-breakdown h3 { margin: 0; font-size: 1.41cqw; }
-    .sales-legend { display: flex; gap: 1cqw; margin: .55cqw 0 .9cqw; color: #455970; font-size: 1.07cqw; }
-    .sales-legend span::before { content: ''; display: inline-block; width: .56cqw; height: .56cqw; margin-right: .25cqw; border-radius: .12cqw; background: #258085; }
-    .sales-legend span:first-child::before { background: #a4bbc9; }
-    .sales-chart-row { display: grid; grid-template-columns: 13cqw minmax(0, 1fr); align-items: center; gap: .52cqw; margin-top: .51cqw; font-size: 1.13cqw; }
-    .sales-chart-pair { display: grid; gap: .24cqw; }
-    .sales-chart-bar { display: grid; grid-template-columns: minmax(0, 1fr) 3.15cqw; align-items: center; text-align: right; font-variant-numeric: tabular-nums; }
-    .sales-chart-bar i { width: var(--sales-width); height: .47cqw; border-radius: 0 .12cqw .12cqw 0; background: #258085; }
-    .sales-chart-bar:first-child i { background: #a4bbc9; }
+    .sales-source {
+      display: grid; grid-template-rows: auto minmax(0,1fr); overflow: hidden;
+      border: 1px solid #d7dce0; border-radius: .72cqw; background: #f5f5f5;
+      color: #30343b; font-family: 'Inter', 'Segoe UI', sans-serif;
+    }
+    .sales-topbar { display: flex; gap: 1.3cqw; align-items: center; min-height: 3.15cqw; padding: 0 .95cqw; border-bottom: 1px solid #e1e4e6; background: #fff; font-size: 1.02cqw; }
+    .sales-topbar img { display: block; width: 7.6cqw; height: auto; }
+    .sales-topbar strong { color: #007788; font-weight: 650; }
+    .sales-dashboard { display: grid; grid-template-columns: 8.9cqw minmax(0,1fr); min-height: 0; }
+    .sales-filters { padding: .98cqw .66cqw; border-right: 1px solid #e2e4e7; background: #fff; }
+    .sales-filters h3 { margin: 0 0 1.04cqw; font-size: 1.02cqw; line-height: 1.24; }
+    .sales-filters dl { display: grid; gap: .78cqw; margin: 0; }
+    .sales-filters dt { margin-bottom: .28cqw; font-size: .92cqw; font-weight: 580; line-height: 1.22; }
+    .sales-filters dd {
+      display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: .24cqw;
+      margin: 0; padding: .39cqw .43cqw; border: 1px solid #d9dce0; border-radius: .29cqw; font-size: .94cqw;
+    }
+    .sales-filters dd::after { content: ''; width: .3cqw; height: .3cqw; margin: -.14cqw .11cqw 0 0; border: solid #8e969c; border-width: 0 1px 1px 0; transform: rotate(45deg); }
+    .sales-source-titlebar { padding: .9cqw .85cqw .67cqw; background: #fff; }
+    .sales-source-titlebar h2 { margin: 0; font-size: 1.46cqw; font-weight: 650; line-height: 1.16; }
+    .sales-source-tabs { display: flex; gap: .85cqw; padding: 0 .85cqw; border-bottom: 1px solid #e2e4e7; background: #fff; font-size: .94cqw; }
+    .sales-source-tabs span { display: grid; align-items: center; min-height: 2.12cqw; border-bottom: .16cqw solid transparent; white-space: nowrap; }
+    .sales-source-tabs span:first-child { border-color: #20a7b2; color: #007487; font-weight: 650; }
+    .sales-source-body { padding: .64cqw; display: grid; align-content: start; gap: .65cqw; }
+    .sales-kpis { display: grid; grid-template-columns: 1.24fr 1fr .93fr; gap: .48cqw; }
+    .sales-kpis p, .sales-breakdown { margin: 0; padding: .55cqw .62cqw; background: #fff; border: 1px solid #e0e3e5; border-radius: .3cqw; }
+    .sales-kpis p { font-size: .91cqw; line-height: 1.26; }
+    .sales-kpis p:first-child strong { color: #087586; }
+    .sales-kpis strong { display: block; margin-top: .28cqw; color: #20252b; font-size: 1.42cqw; line-height: 1.12; white-space: nowrap; }
+    .sales-breakdown h3 { margin: 0 0 .52cqw; font-size: 1.06cqw; line-height: 1.24; font-weight: 650; }
+    .sales-breakdown table { width: 100%; border-collapse: collapse; font-size: .95cqw; line-height: 1.26; font-variant-numeric: tabular-nums; }
+    .sales-breakdown :is(th,td) { padding: .33cqw .35cqw; border-bottom: 1px solid #e6e8ea; }
+    .sales-breakdown th { color: #39434a; font-weight: 630; }
+    .sales-breakdown th:first-child { text-align: left; }
+    .sales-breakdown table td, .sales-breakdown thead th:not(:first-child) { text-align: right; white-space: nowrap; }
+    .sales-breakdown thead { background: #fafafa; }
+    .sales-breakdown tbody tr:nth-child(even) { background: #fafafa; }
+    .sales-breakdown tfoot { background: #f0f7f8; font-weight: 650; }
     .deck[data-page="chat"] .reply .sales-match { margin-top: .23cqw; font-size: 1.06cqw; font-weight: 650; color: #0c6466; }
     @media (prefers-reduced-motion: no-preference) {
       .sales-source:not([hidden]) { animation: chat-appear .35s ease-out both; }
@@ -584,7 +600,7 @@
       <div class="sales-demo-topics">
         <article>
           <h3>Анализ продаж</h3>
-          <p>Что в ноябре выросло по сравнению с октябрём?</p>
+          <p>Что изменилось в продажах за месяц?</p>
           <button type="button" class="sales-demo-action" id="sales-open-chat">Показать диалог</button>
         </article>
         <article><h3>План-факт</h3><p>Где отклонение от плана больше 5%?</p></article>
@@ -600,7 +616,7 @@
           <h2 id="chat-title">ИИ-ассистент</h2>
         </header>
         <div class="conversation">
-          <div class="greeting" id="greeting">Что хотите узнать о продажах?</div>
+          <div class="greeting" id="greeting">Чем могу помочь?</div>
           <div class="thread" id="thread" hidden>
             <div class="question-bubble" id="question-bubble"></div>
             <div class="assistant-message">
@@ -611,9 +627,10 @@
                   <p><strong id="answer-lead"></strong></p><p id="answer-detail"></p>
                   <div class="sales-answer" id="sales-answer" hidden>
                     <table id="sales-answer-table">
-                      <caption>Октябрь → ноябрь 2025. Три группы с наибольшим изменением продаж</caption>
-                      <thead><tr><th scope="col">Номенклатурная группа</th><th scope="col">Направление</th><th scope="col">Продажи с НДС, млн BYN</th><th scope="col">Вес, т</th></tr></thead>
-                      <tfoot><tr><th colspan="2" scope="row">Итого</th><td><span id="sales-table-before"></span> → <strong id="sales-table-total"></strong></td><td id="sales-table-volume"></td></tr></tfoot>
+                      <caption>Продажи с НДС, млн BYN. Изменение рассчитано до округления.</caption>
+                      <thead><tr><th scope="col">Товарная группа</th><th scope="col">Август</th><th scope="col">Сентябрь</th><th scope="col">Изменение</th></tr></thead>
+                      <tbody id="sales-answer-rows"></tbody>
+                      <tfoot><tr><th scope="row">Итого</th><td id="sales-table-before"></td><td id="sales-table-total"></td><td id="sales-table-change"></td></tr></tfoot>
                     </table>
                     <button class="sales-demo-action" id="sales-check" type="button">Сверить итог с дашбордом</button>
                     <p class="sales-match" id="sales-match" role="status" hidden>Итог по продажам совпадает с дашбордом</p>
@@ -633,19 +650,42 @@
         </div>
       </div>
       <aside class="sales-source" id="sales-source" aria-labelledby="sales-source-title" hidden>
-        <header><img id="sales-superset-logo" alt="Apache Superset" width="239" height="62"><span>Данные из Superset</span></header>
-        <div class="sales-source-body">
-          <h2 id="sales-source-title">Анализ продаж</h2>
-          <div class="sales-filters" aria-label="Фильтры"><span>Ноябрь 2025</span><span>Сравнение с октябрём 2025</span><span>Все направления</span></div>
-          <div class="sales-kpis">
-            <p>Продажи с НДС за ноябрь<strong id="sales-source-total"></strong></p>
-            <p>Вес продаж за ноябрь<strong id="sales-source-volume"></strong></p>
-          </div>
-          <section class="sales-breakdown" aria-labelledby="sales-breakdown-title">
-            <h3 id="sales-breakdown-title">Продажи с НДС по группам, млн BYN</h3>
-            <div class="sales-legend"><span>Октябрь 2025</span><span>Ноябрь 2025</span></div>
-            <div id="sales-group-chart"></div>
+        <header class="sales-topbar"><img id="sales-superset-logo" alt="Apache Superset" width="239" height="62"><strong>Дашборды</strong><span>Диаграммы</span><span>Датасеты</span></header>
+        <div class="sales-dashboard">
+          <section class="sales-filters" aria-labelledby="sales-filters-title">
+            <h3 id="sales-filters-title">Фильтры и элементы управления</h3>
+            <dl>
+              <div><dt>Год</dt><dd>2026</dd></div>
+              <div><dt>Месяц</dt><dd>Сентябрь</dd></div>
+              <div><dt>Направление продаж</dt><dd>Все</dd></div>
+            </dl>
           </section>
+          <div class="sales-canvas">
+            <div class="sales-source-titlebar"><h2 id="sales-source-title">[Демо] Анализ продаж</h2></div>
+            <div class="sales-source-tabs"><span>Структура продаж</span><span>Динамика</span><span>Продажи детально</span></div>
+            <div class="sales-source-body">
+              <div class="sales-kpis">
+                <p>Продажи с НДС, млн BYN<strong id="sales-source-total"></strong></p>
+                <p>Вес, т<strong id="sales-source-volume"></strong></p>
+                <p>Средняя цена, BYN/кг<strong id="sales-source-price"></strong></p>
+              </div>
+              <section class="sales-breakdown" aria-labelledby="sales-direction-title">
+                <h3 id="sales-direction-title">Продажи по направлениям</h3>
+                <table>
+                  <thead><tr><th scope="col">Направление</th><th scope="col">Млн BYN</th><th scope="col">Вес, т</th></tr></thead>
+                  <tbody id="sales-direction-rows"></tbody>
+                </table>
+              </section>
+              <section class="sales-breakdown" aria-labelledby="sales-breakdown-title">
+                <h3 id="sales-breakdown-title">Продажи по номенклатурным группам</h3>
+                <table>
+                  <thead><tr><th scope="col">Группа</th><th scope="col">Млн BYN</th><th scope="col">Вес, т</th></tr></thead>
+                  <tbody id="sales-source-rows"></tbody>
+                  <tfoot><tr><th scope="row">Итого</th><td id="sales-source-group-total"></td><td id="sales-source-group-volume"></td></tr></tfoot>
+                </table>
+              </section>
+            </div>
+          </div>
         </div>
       </aside>
     </section>
@@ -870,23 +910,23 @@
     const back = document.getElementById('back');
     const forward = document.getElementById('forward');
     for (const slide of [pairing, dashboardQuestions, monday, salesIntro, chat, schedule, daily]) slide.querySelector('.brand').src = cover.querySelector('.brand').src;
-    // Superset dashboard 27, dataset 136 (rd60_anon.v_sales), October and November 2025.
-    // Saved metrics sum_bu (BYN, including VAT) and ves_kg1 (kg), grouped by L2 and sales direction.
-    const salesRows = [
-      { group: 'Масло животное', channel: 'В пределах РБ', revenue: [3107597.65, 2801536.14], volume: [147371, 132674.2] },
-      { group: 'Масло животное', channel: 'За пределы РБ', revenue: [3616642.78, 8728017.13], volume: [157118, 415379.2] },
-      { group: 'Сухое цельное молоко коровье', channel: 'В пределах РБ', revenue: [317698.58, 290599.05], volume: [16332.4, 14981.4] },
-      { group: 'Сухое цельное молоко коровье', channel: 'За пределы РБ', revenue: [9122653.43, 4749741.52], volume: [734701.8, 393394.4] },
-      { group: 'Молоко сухое обезжиренное', channel: 'В пределах РБ', revenue: [78849.72, 18032.3], volume: [6646, 1395] },
-      { group: 'Молоко сухое обезжиренное', channel: 'За пределы РБ', revenue: [6013203.26, 3462998.13], volume: [739644.4, 444136] },
-      { group: 'Остальные группы', channel: 'В пределах РБ', revenue: [25920499.93, 23536410.59], volume: [5553150.694, 4934538.387] },
-      { group: 'Остальные группы', channel: 'За пределы РБ', revenue: [7531101.54, 7591630.55], volume: [779644.296, 753218.974] }
+    // Superset dashboard 27, dataset 136 (rd60_anon.v_sales), August and September 2026.
+    // Saved metrics sum_bu (BYN including VAT) and ves_kg1 (kg), from charts 457 and 460.
+    const salesGroups = [
+      { label: 'Сухое цельное молоко коровье', revenue: [5868379.41, 10168013.82], volume: [520225.8, 976054] },
+      { label: 'Масло животное', revenue: [11355192.67, 10062683.78], volume: [607732.5, 552632.24] },
+      { label: 'Сухие продукты для детского питания', revenue: [8306453.33, 9561788.99], volume: [494277.65, 584719.35] },
+      { label: 'Остальные группы', revenue: [30827158.45, 32919250.64], volume: [6938355.1208, 7304059.22028] }
+    ];
+    const salesDirections = [
+      { label: 'В пределах РБ', revenue: [32361747.45, 34739288.44], volume: [6398943.8608, 6667466.22628] },
+      { label: 'За пределы РБ', revenue: [23995436.41, 27972448.79], volume: [2161647.21, 2749998.584] }
     ];
     const salesTotals = (rows, metric) => [0, 1].map(period => rows.reduce((total, row) => total + row[metric][period], 0));
-    const salesRevenue = salesTotals(salesRows, 'revenue');
-    const salesVolume = salesTotals(salesRows, 'volume');
+    const salesRevenue = salesTotals(salesGroups, 'revenue');
+    const salesVolume = salesTotals(salesGroups, 'volume');
     const fmt = new Intl.NumberFormat('ru-RU');
-    const question = 'Сравни продажи с НДС и вес в ноябре и октябре 2025 года по товарным группам и направлениям. Где рост, где снижение?';
+    const question = 'Сравни продажи с НДС и вес в сентябре и августе 2026 года. Покажи, какие товарные группы сильнее всего повлияли на итог.';
     const get = id => document.getElementById(id);
     // Sample figures for the November briefing, in thousands of BYN.
     const checkpoints = [
@@ -979,73 +1019,54 @@
     }
     drawTrend();
     drawChannels();
-    const salesGroups = [...new Set(salesRows.map(row => row.group))].map(group => {
-      const revenue = salesTotals(salesRows.filter(row => row.group === group), 'revenue');
-      return {group, revenue, change: revenue[1] - revenue[0]};
-    });
-    const salesTable = get('sales-answer-table');
     const moneyFormat = new Intl.NumberFormat('ru-RU', {minimumFractionDigits: 2, maximumFractionDigits: 2});
     const weightFormat = new Intl.NumberFormat('ru-RU', {maximumFractionDigits: 1});
     const salesMoney = value => moneyFormat.format(value / 1e6);
     const salesTonnes = value => weightFormat.format(value / 1000);
-    const periodPair = (values, format) => values.map(format).join(' → ');
-    for (const {group} of salesGroups) {
-      const entries = salesRows.filter(row => row.group === group);
-      const body = document.createElement('tbody');
-      salesTable.tFoot.before(body);
-      entries.forEach((row, i) => {
-        const tableRow = body.insertRow();
-        if (i === 0) {
-          const label = document.createElement('th');
-          label.scope = 'rowgroup';
-          label.rowSpan = entries.length;
-          label.textContent = group;
-          tableRow.append(label);
-        }
-        for (const value of [row.channel, periodPair(row.revenue, salesMoney), periodPair(row.volume, salesTonnes)]) {
-          tableRow.insertCell().textContent = value;
-        }
-      });
+    const salesDelta = ([august, september]) => september - august;
+    const signedSalesMoney = value => (value < 0 ? '−' : value > 0 ? '+' : '') + salesMoney(Math.abs(value));
+    function addSalesRow(body, label, values) {
+      const row = body.insertRow();
+      const heading = document.createElement('th');
+      heading.scope = 'row';
+      heading.textContent = label;
+      row.append(heading);
+      for (const value of values) row.insertCell().textContent = value;
+      return row;
     }
+    const salesAnswerRows = get('sales-answer-rows');
+    for (const {label, revenue} of salesGroups) {
+      const change = salesDelta(revenue);
+      const row = addSalesRow(salesAnswerRows, label, [...revenue.map(salesMoney), signedSalesMoney(change)]);
+      row.lastElementChild.className = change < 0 ? 'sales-down' : 'sales-up';
+    }
+    for (const [table, rows] of [[get('sales-source-rows'), salesGroups], [get('sales-direction-rows'), salesDirections]]) {
+      for (const {label, revenue, volume} of rows) addSalesRow(table, label, [salesMoney(revenue[1]), salesTonnes(volume[1])]);
+    }
+    const septemberTotal = salesMoney(salesRevenue[1]);
+    const septemberWeight = salesTonnes(salesVolume[1]);
     get('sales-table-before').textContent = salesMoney(salesRevenue[0]);
-    get('sales-table-total').textContent = salesMoney(salesRevenue[1]);
-    get('sales-table-volume').textContent = periodPair(salesVolume, salesTonnes);
-    get('sales-source-total').textContent = salesMoney(salesRevenue[1]) + ' млн BYN';
-    get('sales-source-volume').textContent = salesTonnes(salesVolume[1]) + ' т';
+    get('sales-table-total').textContent = septemberTotal;
+    get('sales-table-change').textContent = signedSalesMoney(salesDelta(salesRevenue));
+    get('sales-source-total').textContent = septemberTotal;
+    get('sales-source-group-total').textContent = septemberTotal;
+    get('sales-source-volume').textContent = septemberWeight;
+    get('sales-source-group-volume').textContent = septemberWeight;
+    get('sales-source-price').textContent = moneyFormat.format(salesRevenue[1] / salesVolume[1]);
     get('sales-superset-logo').src = document.querySelector('.mcp-source img').src;
-    const groupChart = get('sales-group-chart');
-    const maxGroupRevenue = Math.max(...salesGroups.flatMap(group => group.revenue));
-    for (const {group, revenue} of salesGroups) {
-      const row = document.createElement('div');
-      row.className = 'sales-chart-row';
-      const label = document.createElement('span');
-      label.textContent = group;
-      const pair = document.createElement('div');
-      pair.className = 'sales-chart-pair';
-      for (const value of revenue) {
-        const bar = document.createElement('div');
-        bar.className = 'sales-chart-bar';
-        const mark = document.createElement('i');
-        mark.style.setProperty('--sales-width', value / maxGroupRevenue * 100 + '%');
-        bar.append(mark, salesMoney(value));
-        pair.append(bar);
-      }
-      row.append(label, pair);
-      groupChart.append(row);
-    }
     const changePercent = new Intl.NumberFormat('ru-RU', {style: 'percent', maximumFractionDigits: 1});
-    const dropFromOctober = ([october, november]) => changePercent.format((october - november) / october);
-    const rankedSalesGroups = salesGroups.filter(item => item.group !== 'Остальные группы').sort((first, second) => second.change - first.change);
+    const changeFromAugust = totals => changePercent.format(salesDelta(totals) / totals[0]);
+    const rankedSalesGroups = salesGroups.slice(0, -1).sort((first, second) => salesDelta(second.revenue) - salesDelta(first.revenue));
     const bestSalesGroup = rankedSalesGroups[0];
     const worstSalesGroup = rankedSalesGroups[rankedSalesGroups.length - 1];
     const replyLines = [
-      'К октябрю продажи с НДС снизились на ' + dropFromOctober(salesRevenue) + ', а вес продаж на ' + dropFromOctober(salesVolume) + '.',
-      'Больше всего выросли продажи группы «' + bestSalesGroup.group + '» (+' + salesMoney(bestSalesGroup.change)
-        + ' млн BYN). Сильнее всего упали продажи группы «' + worstSalesGroup.group + '» (−' + salesMoney(-worstSalesGroup.change) + ' млн BYN).'
+      'В сентябре продажи с НДС выросли на ' + changeFromAugust(salesRevenue) + ' к августу, а вес продаж на ' + changeFromAugust(salesVolume) + '.',
+      'Самый большой вклад в рост у группы «' + bestSalesGroup.label + '» (' + signedSalesMoney(salesDelta(bestSalesGroup.revenue))
+        + ' млн BYN). Продажи группы «' + worstSalesGroup.label + '» снизились на ' + salesMoney(-salesDelta(worstSalesGroup.revenue)) + ' млн BYN.'
     ];
     const replyParts = [get('answer-lead'), get('answer-detail')];
     const chatScenarios = {
-      chat: {greeting: 'Что хотите узнать о продажах?', question, reply: replyLines},
+      chat: {greeting: 'Чем могу помочь?', question, reply: replyLines},
       summary: {greeting: 'Какой отчёт подготовить?', question: summaryQuestion, reply: summaryReply}
     };
 
