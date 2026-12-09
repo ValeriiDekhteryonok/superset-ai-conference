@@ -165,8 +165,22 @@
       min-height: 8.3cqw; padding: 1cqw 1.55cqw;
       border: 1px solid #bdd2dc; border-radius: .82cqw; background: #ecf4f8;
     }
-    .monday-mcp h3 { margin: 0; color: #173c5b; font-size: 1.85cqw; line-height: 1.12; letter-spacing: -.025em; }
     .monday-mcp p { margin: .52cqw 0 0; font-size: 1.42cqw; line-height: 1.27; }
+    .monday-mcp-topic { display: none; }
+    .monday:has(.monday-mcp:not([hidden])) :is(.monday-question,.monday-route) { display: none; }
+    .monday:has(.monday-mcp:not([hidden])) .monday-topic { display: none; }
+    .monday:has(.monday-mcp:not([hidden])) .monday-mcp-topic { display: inline; }
+    .monday:has(.monday-mcp:not([hidden])) h2 { font-size: 4.25cqw; letter-spacing: -.05em; color: #122541; }
+    .monday-mcp:not([hidden]) { grid-template-columns: minmax(0,1fr); gap: 2.9cqw; padding: 2.4cqw 3.4cqw; }
+    .monday-mcp:not([hidden]) p { max-width: 67cqw; font-size: 1.9cqw; }
+    .monday-mcp .mcp-exchange { margin: 0 .65cqw 1cqw; gap: 2.6cqw; }
+    .monday-mcp .mcp-agent { font-size: 1.7cqw; }
+    .monday-mcp .mcp-agent .assistant-mark { width: 6.3cqw; }
+    .monday-mcp .mcp-source { padding: 1.6cqw; }
+    .monday-mcp .mcp-source img { width: 14.5cqw; }
+    .monday-mcp .protocol { font-size: 2.6cqw; }
+    .monday-mcp .lane { font-size: 1.5cqw; }
+    .monday-mcp .mcp-link { gap: .75cqw; }
     @media (prefers-reduced-motion: no-preference) {
       .monday:not([hidden]) .monday-routes > :not([hidden]) { animation: monday-route-in .42s ease-out both; }
       @keyframes monday-route-in {
@@ -289,9 +303,9 @@
     #chat[data-compare] .question-bubble { font-size: 1.22cqw; padding: .67cqw .85cqw; }
     #chat[data-compare] .assistant-message { gap: .52cqw; }
     #chat[data-compare] .assistant-message .assistant-mark { width: 1.45cqw; height: 1.45cqw; }
-    #chat[data-compare] .reply p { font-size: 1.19cqw; }
-    #chat[data-compare] .sales-answer table { font-size: 1.19cqw; }
-    #chat[data-compare] .sales-answer caption { font-size: 1.07cqw; }
+    #chat[data-compare] .reply p { font-size: 1.36cqw; }
+    #chat[data-compare] .sales-answer table { font-size: 1.27cqw; }
+    #chat[data-compare] .sales-answer caption { font-size: 1.19cqw; }
     #chat[data-compare] .sales-answer :is(th,td) { padding: .47cqw .43cqw; }
     #chat[data-compare] #sales-table-total { color: #0c6466; text-decoration: underline; text-underline-offset: .15em; }
     .sales-source {
@@ -304,7 +318,6 @@
     .sales-topbar strong { color: #007788; font-weight: 650; }
     .sales-dashboard { display: grid; grid-template-columns: 8.9cqw minmax(0,1fr); min-height: 0; }
     .sales-filters { padding: .98cqw .66cqw; border-right: 1px solid #e2e4e7; background: #fff; }
-    .sales-filters h3 { margin: 0 0 1.04cqw; font-size: 1.02cqw; line-height: 1.24; }
     .sales-filters dl { display: grid; gap: .78cqw; margin: 0; }
     .sales-filters dt { margin-bottom: .28cqw; font-size: .92cqw; font-weight: 580; line-height: 1.22; }
     .sales-filters dd {
@@ -314,9 +327,6 @@
     .sales-filters dd::after { content: ''; width: .3cqw; height: .3cqw; margin: -.14cqw .11cqw 0 0; border: solid #8e969c; border-width: 0 1px 1px 0; transform: rotate(45deg); }
     .sales-source-titlebar { padding: .9cqw .85cqw .67cqw; background: #fff; }
     .sales-source-titlebar h2 { margin: 0; font-size: 1.46cqw; font-weight: 650; line-height: 1.16; }
-    .sales-source-tabs { display: flex; gap: .85cqw; padding: 0 .85cqw; border-bottom: 1px solid #e2e4e7; background: #fff; font-size: .94cqw; }
-    .sales-source-tabs span { display: grid; align-items: center; min-height: 2.12cqw; border-bottom: .16cqw solid transparent; white-space: nowrap; }
-    .sales-source-tabs span:first-child { border-color: #20a7b2; color: #007487; font-weight: 650; }
     .sales-source-body { padding: .64cqw; display: grid; align-content: start; gap: .65cqw; }
     .sales-kpis { display: grid; grid-template-columns: 1.24fr 1fr .93fr; gap: .48cqw; }
     .sales-kpis p, .sales-breakdown { margin: 0; padding: .55cqw .62cqw; background: #fff; border: 1px solid #e0e3e5; border-radius: .3cqw; }
@@ -334,6 +344,21 @@
     .sales-breakdown thead { background: #fafafa; }
     .sales-breakdown tbody tr:nth-child(even) { background: #fafafa; }
     .sales-breakdown tfoot { background: #f0f7f8; font-weight: 650; }
+    #sales-source .sales-dashboard { display: block; }
+    #sales-source .sales-source-titlebar h2 { font-size: 1.85cqw; }
+    #sales-source .sales-filters { padding: .8cqw; border: 0; border-top: 1px solid #e2e4e7; }
+    #sales-source .sales-filters dl { display: flex; flex-wrap: wrap; gap: .55cqw; }
+    #sales-source .sales-filters dl div { display: flex; align-items: center; gap: .48cqw; padding: .4cqw .56cqw; border: 1px solid #c8dce2; border-radius: .28cqw; background: #f4f9fa; }
+    #sales-source .sales-filters :is(dt,dd) { margin: 0; font-size: 1.27cqw; }
+    #sales-source .sales-filters dd { display: block; padding: 0; border: 0; color: #075d70; font-weight: 700; }
+    #sales-source .sales-filters dd::after { content: none; }
+    #sales-source .sales-source-body { padding: .82cqw; gap: .8cqw; }
+    #sales-source .sales-kpis { grid-template-columns: repeat(auto-fit,minmax(9.2cqw,1fr)); gap: .58cqw; }
+    #sales-source .sales-kpis p { padding: .63cqw .75cqw; font-size: 1.23cqw; }
+    #sales-source .sales-kpis strong { font-size: 2.15cqw; }
+    #sales-source .sales-breakdown h3 { font-size: 1.4cqw; }
+    #sales-source .sales-breakdown table { font-size: 1.24cqw; }
+    #sales-source .sales-breakdown :is(th,td) { padding: .46cqw .4cqw; }
     .deck[data-page="chat"] .reply .sales-match { margin-top: .23cqw; font-size: 1.06cqw; font-weight: 650; color: #0c6466; }
     @media (prefers-reduced-motion: no-preference) {
       #sales-source:not([hidden]) { animation: chat-appear .35s ease-out both; }
@@ -355,24 +380,26 @@
       margin: 1.15cqw 0 0; padding: .8cqw 1cqw; border-left: .22cqw solid #ab6117;
       border-radius: .25cqw; background: #fff3e1; color: #713e0e; font-size: 1.35cqw; line-height: 1.35;
     }
-    .check-source .sales-dashboard { grid-template-columns: 11.6cqw minmax(0,1fr); }
-    .check-source .sales-filters { padding: 1.05cqw .85cqw; }
-    .check-source .sales-filters h3, .check-source .sales-filters dt { font-size: 1.1cqw; }
+    .check-source .sales-dashboard { display: block; }
+    .check-source .sales-filters { padding: .82cqw 1cqw; border: 0; border-top: 1px solid #e2e4e7; }
+    .check-source .sales-filters dl { display: flex; align-items: stretch; gap: .9cqw; }
+    .check-source .sales-filters dl div:last-child { flex: 1; }
+    .check-source .sales-filters dt { font-size: 1.22cqw; }
     .check-source .sales-filters dd {
-      font-size: 1.02cqw; padding: .52cqw .46cqw; transition: background-color .3s ease, box-shadow .3s ease;
+      font-size: 1.42cqw; padding: .43cqw .64cqw; transition: background-color .3s ease, box-shadow .3s ease;
     }
+    .check-source #check-filter-direction { font-weight: 700; color: #183c50; }
     .answer-check[data-stage="2"] #check-filter-direction { background: #fff3e1; border-color: #b77832; box-shadow: 0 0 0 .16cqw #d3924440; }
     .answer-check[data-stage="3"] #check-filter-direction { background: #e5f4f4; border-color: #138091; box-shadow: 0 0 0 .16cqw #13809120; }
     .check-source .sales-source-titlebar { padding: 1cqw 1cqw .7cqw; }
     .check-source .sales-source-titlebar h3 { margin: 0; font-size: 1.75cqw; line-height: 1.16; }
-    .check-source .sales-source-tabs { padding-inline: 1cqw; }
     .check-source .sales-source-body { padding: .9cqw; gap: .75cqw; }
-    .check-kpi { padding: .94cqw 1cqw; margin: 0; max-width: none; font-size: 1.15cqw; }
-    .check-kpi strong { display: block; margin-top: .2cqw; color: #087586; font-size: 2.45cqw; line-height: 1.12; }
+    .check-kpi { padding: .75cqw 1cqw; margin: 0; max-width: none; font-size: 1.35cqw; }
+    .check-kpi strong { display: block; margin-top: .2cqw; color: #087586; font-size: 3cqw; line-height: 1.08; }
     .check-chart { padding: .94cqw 1cqw 1.1cqw; }
     .check-chart h4 { margin: 0 0 .85cqw; font-size: 1.21cqw; font-weight: 650; }
     .check-directions { margin: 0; padding: 0; list-style: none; display: grid; gap: .8cqw; }
-    .check-directions li { display: grid; grid-template-columns: 7.7cqw minmax(0,1fr) auto; gap: .55cqw; align-items: center; font-size: 1.1cqw; }
+    .check-directions li { display: grid; grid-template-columns: 9.2cqw minmax(0,1fr) auto; gap: .55cqw; align-items: center; font-size: 1.27cqw; }
     .check-directions strong { font-variant-numeric: tabular-nums; min-width: 3.5cqw; text-align: right; }
     .check-track { height: .63cqw; background: #eaf0f2; border-radius: .19cqw; }
     .check-track i { display: block; height: 100%; background: #298da0; border-radius: inherit; }
@@ -453,6 +480,8 @@
       grid-column: 2; display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); padding: 0 .35cqw;
       gap: .15cqw; text-align: center; font-size: 1.13cqw; line-height: 1.19; color: #455970;
     }
+    #variance:has(.variance-explanation[hidden]) :is(.waterfall-column,.waterfall-labels span):not(:first-child):not(:last-child) { visibility: hidden; }
+    #variance:has(.variance-explanation[hidden]) .waterfall-column::after { visibility: hidden; }
     .signal-table { width: 100%; border-collapse: separate; border-spacing: .25cqw; font-size: 1.41cqw; font-variant-numeric: tabular-nums; }
     .signal-table :is(th,td) { padding: .53cqw .58cqw; text-align: center; }
     .signal-table th:first-child { text-align: left; }
@@ -475,16 +504,18 @@
     .foundation-lines .conference-panel span { font-size: 2.15cqw; color: #546d7e; }
     .foundation-lines .conference-panel strong { color: #0c6466; font-size: 2.08cqw; }
     .foundation-lines .conference-panel.warning strong { color: #a4304e; }
-    .data-stages { grid-template-columns: repeat(5,minmax(0,1fr)); }
-    .data-stages .conference-panel { min-height: 7.9cqw; padding: .92cqw 1cqw; gap: .38cqw; }
-    .data-stages .conference-panel h3 { font-size: 1.52cqw; }
-    .conference-slide .data-stages .conference-panel p { font-size: 1.38cqw; }
+    .summary-chart { margin: 0; }
+    .summary-chart figcaption { color: #455970; font-size: 1.34cqw; }
+    .summary-chart .report-chart { margin-top: .3cqw; }
+    .summary-value { color: #a4304e; font-size: 3.6cqw; line-height: 1.04; letter-spacing: -.045em; }
+    .summary-detail { align-self: start; justify-self: start; color: #075d7b; font-size: 1.4cqw; text-underline-offset: .2em; }
     .conference-close { background: radial-gradient(ellipse at 86% 28%,#245c85,transparent 58%),linear-gradient(142deg,#102540,#153f60); color: #fff; }
     .conference-close .brand { background: #fff; padding: .6cqw; border-radius: .45cqw; width: 12.3cqw; mix-blend-mode: normal; }
     .conference-close > header { align-self: end; }
     .conference-close > header h2 { font-size: 8.3cqw; }
     .conference-close > header p { font-size: 3.1cqw; color: #c9e5ed; }
-    .conference-contact { align-self: end; justify-self: start; color: white; font-size: 2.1cqw; text-underline-offset: .24em; }
+    .conference-contact { align-self: end; justify-self: start; display: flex; align-items: end; gap: 1.45cqw; color: white; font-size: 2.25cqw; text-underline-offset: .24em; }
+    .conference-contact img { display: block; width: 11.7cqw; aspect-ratio: 1; border-radius: .4cqw; image-rendering: pixelated; }
     .conference-contact:focus-visible { outline: 2px solid currentColor; outline-offset: .32cqw; }
     .deck[data-page="questions"] .navigation { color: white; }
     .deck[data-page="questions"] .navigation button { background: #ffffff19; border-color: #ffffff61; }
@@ -511,6 +542,7 @@
     .guide-cursor svg { display: block; width: 1.8cqw; height: 2.45cqw; overflow: visible;
       filter: drop-shadow(0 .12cqw .13cqw #16334555); transform-origin: top left; }
     .chat-slide:is([data-step="empty"],[data-step="clicking"],[data-step="ready"]) .guide-cursor { opacity: 1; }
+    .chat-slide[data-quick] .guide-cursor { opacity: 0; }
     .chat-slide:is([data-step="ready"],[data-step="thinking"]) .guide-cursor { left: calc(100% - 2.04cqw); bottom: 2.12cqw; }
     .chat-window button:focus-visible { outline: 2px solid #137fab; outline-offset: 3px; }
     @media (prefers-reduced-motion: no-preference) {
@@ -532,9 +564,8 @@
     }
     @keyframes thinking { 0%, 75%, 100% { opacity: .4; } 35% { opacity: 1; transform: translateY(-.1cqw); } }
     @keyframes chat-appear { from { opacity: 0; transform: translateY(.35cqw); } to { opacity: 1; transform: none; } }
-    .summary-link { display: inline-block; margin-top: .75cqw; font-size: 1.52cqw; line-height: 1.4; }
-    .summary-link, .report-toolbar a { color: #0c607a; text-underline-offset: .2em; }
-    .summary-link:hover, .report-toolbar a:hover { color: #063e65; }
+    .report-toolbar a { color: #0c607a; text-underline-offset: .2em; }
+    .summary-detail:hover, .report-toolbar a:hover { color: #063e65; }
     .schedule-slide { padding: 3.8cqw 5.2cqw; }
     .schedule-slide h2 { margin: 1.75cqw 0 1.35cqw; font-size: 4.25cqw; line-height: 1.1; letter-spacing: -.052em; }
     .schedule-form { position: relative; border: 1px solid #cad7df; background: white; border-radius: 1.15cqw; overflow: hidden; }
@@ -722,7 +753,7 @@
     </section>
     <section class="slide monday" id="monday-question" aria-labelledby="monday-title" hidden>
       <img class="brand" alt="Юкола-Инфо" width="523" height="166">
-      <h2 id="monday-title">Вопрос в понедельник утром</h2>
+      <h2 id="monday-title"><span class="monday-topic">Вопрос в понедельник утром</span><span class="monday-mcp-topic">Как агент получает данные</span></h2>
       <p class="monday-question">Почему маржа упала на <strong>2 п.&nbsp;п.</strong><br>
         и какие клиенты сильнее всего повлияли на снижение?</p>
       <div class="monday-routes" aria-live="polite">
@@ -736,10 +767,9 @@
           <ol class="monday-steps" role="list"><li>Вопрос обычным языком</li><li>Первый разбор по клиентам</li></ol>
           <div class="monday-time"><span>Первый ответ</span><strong>за минуты</strong></div>
         </section>
-        <section class="monday-mcp" id="mcp" aria-labelledby="monday-model" hidden>
+        <section class="monday-mcp" id="mcp" aria-labelledby="monday-title" hidden>
           <div>
-            <h3 id="monday-model">Одна модель данных</h3>
-            <p>Дашборд и агент используют единые определения метрик, справочники и правила доступа.</p>
+            <p>Через MCP агент отправляет запрос в Superset и получает данные для ответа. Агент и дашборд используют одни и те же определения метрик.</p>
           </div>
           <div class="mcp-exchange" role="group" aria-label="Агент отправляет запрос в Superset через MCP и получает данные">
             <div class="mcp-agent">
@@ -812,7 +842,6 @@
                     <button class="sales-demo-action" id="case-check" type="button">Сверить с дашбордом</button>
                   </div>
                 </div>
-                <a class="summary-link" id="report-link" href="#report" hidden>Открыть сводку за ноябрь</a>
               </div>
             </div>
           </div>
@@ -826,28 +855,16 @@
         </div>
       </div>
       <aside class="sales-source" id="sales-source" aria-labelledby="sales-source-title" hidden>
-        <header class="sales-topbar"><img id="sales-superset-logo" alt="Apache Superset" width="239" height="62"><strong>Дашборды</strong><span>Диаграммы</span><span>Датасеты</span></header>
+        <header class="sales-topbar"><img id="sales-superset-logo" alt="Apache Superset" width="239" height="62"><strong>Дашборд</strong></header>
         <div class="sales-dashboard">
-          <section class="sales-filters" aria-labelledby="sales-filters-title">
-            <h3 id="sales-filters-title">Фильтры и элементы управления</h3>
-            <dl id="demo-dashboard-filters"></dl>
-          </section>
           <div class="sales-canvas">
             <div class="sales-source-titlebar"><h2 id="sales-source-title"></h2></div>
-            <div class="sales-source-tabs" id="demo-dashboard-tabs"></div>
+            <section class="sales-filters" aria-label="Фильтры"><dl id="demo-dashboard-filters"></dl></section>
             <div class="sales-source-body" id="sales-dashboard-body">
               <div class="sales-kpis">
-                <p>Продажи с НДС, млн BYN<strong id="sales-source-total"></strong></p>
+                <p class="dashboard-match">Продажи с НДС, млн BYN<strong id="sales-source-total"></strong></p>
                 <p>Вес, т<strong id="sales-source-volume"></strong></p>
-                <p>Средняя цена, BYN/кг<strong id="sales-source-price"></strong></p>
               </div>
-              <section class="sales-breakdown" aria-labelledby="sales-direction-title">
-                <h3 id="sales-direction-title">Продажи по направлениям</h3>
-                <table>
-                  <thead><tr><th scope="col">Направление</th><th scope="col">Млн BYN</th><th scope="col">Вес, т</th></tr></thead>
-                  <tbody id="sales-direction-rows"></tbody>
-                </table>
-              </section>
               <section class="sales-breakdown" aria-labelledby="sales-breakdown-title">
                 <h3 id="sales-breakdown-title">Продажи по номенклатурным группам</h3>
                 <table>
@@ -891,19 +908,16 @@
           </div>
         </div>
         <aside class="sales-source check-source" aria-labelledby="check-source-title">
-          <header class="sales-topbar"><img id="check-superset-logo" alt="Apache Superset" width="239" height="62"><strong>Дашборды</strong><span>Диаграммы</span><span>Датасеты</span></header>
+          <header class="sales-topbar"><img id="check-superset-logo" alt="Apache Superset" width="239" height="62"><strong>Дашборд</strong></header>
           <div class="sales-dashboard">
-            <section class="sales-filters">
-              <h3>Фильтры и элементы управления</h3>
-              <dl>
-                <div><dt>Год</dt><dd>2026</dd></div>
-                <div><dt>Месяц</dt><dd>Сентябрь</dd></div>
-                <div><dt>Направление продаж</dt><dd id="check-filter-direction"></dd></div>
-              </dl>
-            </section>
             <div class="sales-canvas">
               <div class="sales-source-titlebar"><h3 id="check-source-title">Анализ продаж</h3></div>
-              <div class="sales-source-tabs"><span>Структура продаж</span><span>Динамика</span></div>
+              <section class="sales-filters" aria-label="Фильтры">
+                <dl>
+                  <div><dt>Период</dt><dd>Сентябрь 2026</dd></div>
+                  <div><dt>Направление продаж</dt><dd id="check-filter-direction"></dd></div>
+                </dl>
+              </section>
               <div class="sales-source-body">
                 <p class="sales-breakdown check-kpi">Продажи с НДС, млн BYN<strong id="check-source-total"></strong></p>
                 <section class="sales-breakdown check-chart" aria-labelledby="check-chart-title">
@@ -918,12 +932,12 @@
     </section>
     <section class="slide conference-slide" id="plan-gap" aria-labelledby="plan-gap-title" hidden>
       <img class="brand" alt="Юкола-Инфо" width="523" height="166">
-      <header><h2 id="plan-gap-title">Почему продажи оказались ниже плана?</h2><p>Продажи с НДС за сентябрь 2026 года</p></header>
+      <header><h2 id="plan-gap-title">Почему валовая маржа ниже плана?</h2><p>Маржа по товарной группе. Учебный пример</p></header>
       <div class="conference-body">
         <div class="conference-grid chart-and-copy">
           <section class="conference-panel">
-            <h3>Выполнение плана</h3>
-            <strong class="metric-figure negative" id="plan-gap-attainment"></strong>
+            <h3>Фактическая валовая маржа</h3>
+            <strong class="metric-figure negative" id="plan-gap-fact"></strong>
             <div class="conference-bars" id="plan-gap-bars">
               <div><span>План</span><i aria-hidden="true" style="--fill:100%"></i><strong id="plan-gap-plan"></strong></div>
               <div class="fact"><span>Факт</span><i aria-hidden="true"></i><strong id="plan-gap-actual"></strong></div>
@@ -931,19 +945,19 @@
           </section>
           <section class="conference-panel tint">
             <h3>До плана не хватило</h3>
-            <strong class="metric-figure negative"><span id="plan-gap-loss"></span> <small>млн BYN</small></strong>
-            <p>Дашборд показывает размер отклонения и группы, по которым его стоит разбирать.</p>
+            <strong class="metric-figure negative"><span id="plan-gap-loss"></span> <small>п. п.</small></strong>
+            <p>Расчёт начинается с отклонения между планом и фактом по одной товарной группе.</p>
           </section>
         </div>
         <div class="conference-callout" data-reveal hidden>
-          <p><strong>Вопрос агенту.</strong> Сколько из этого отставания объясняют объём продаж, цены и изменение долей товарных групп?</p>
+          <p><strong>Вопрос агенту.</strong> Какой вклад в отклонение внесли цена сырья, скидки, списания и структура продаж?</p>
         </div>
       </div>
     </section>
 
     <section class="slide conference-slide" id="variance" aria-labelledby="variance-title" hidden>
       <img class="brand" alt="Юкола-Инфо" width="523" height="166">
-      <header><h2 id="variance-title">Из чего сложилось падение маржи</h2><p>Рентабельность товарной группы. Учебный пример факторного анализа</p></header>
+      <header><h2 id="variance-title">Из чего сложилось падение маржи</h2><p>Та же товарная группа. Вклад факторов в процентных пунктах</p></header>
       <div class="conference-body">
         <div class="conference-grid chart-and-copy">
           <section class="conference-panel variance-chart">
@@ -957,7 +971,7 @@
           <section class="conference-panel tint">
             <h3>Вопрос агенту</h3>
             <p>Разложи отклонение маржи по цене сырья, скидкам, списаниям и структуре продаж.</p>
-            <div class="conference-callout" data-reveal hidden>
+            <div class="conference-callout variance-explanation" data-reveal hidden>
               <p><strong>Комментарий к отчёту.</strong> Маржа ниже плана на 2,5 п. п. Основные факторы — сырьё и скидки. Два клиента дали 70% потерь от скидок.</p>
             </div>
           </section>
@@ -968,10 +982,10 @@
 
     <section class="slide conference-slide" id="verify-causes" aria-labelledby="verify-causes-title" hidden>
       <img class="brand" alt="Юкола-Инфо" width="523" height="166">
-      <header><h2 id="verify-causes-title">Как подтвердить причину отклонения?</h2><p>На примере роста цены сырья</p></header>
+      <header><h2 id="verify-causes-title">Как подтвердить причину отклонения?</h2><p>Проверяем вклад цены сырья в том же примере</p></header>
       <div class="conference-body">
         <div class="conference-grid conference-steps">
-          <section class="conference-panel tint"><h3>Что видно в данных</h3><strong class="metric-detail alert">−1,2 п. п.</strong><p>Таков вклад цены сырья в отклонение маржи в учебном примере.</p></section>
+          <section class="conference-panel tint"><h3>Что показал расчёт</h3><strong class="metric-detail alert" id="raw-material-impact"></strong><p>Вклад цены сырья в отклонение маржи.</p></section>
           <section class="conference-panel"><h3>Какую гипотезу проверить</h3><p>Средняя закупочная цена могла вырасти после перехода на более дорогого поставщика.</p></section>
           <section class="conference-panel" data-reveal hidden><h3>Как её проверить</h3><p>Сверить накладные и цены по поставщикам, сравнить одинаковые марки сырья и объёмы партий.</p></section>
         </div>
@@ -1126,10 +1140,10 @@
     </section>
 
     <section class="report-viewer" id="report-viewer" aria-label="Сводка за ноябрь 2026 года" hidden>
-      <div class="report-toolbar"><a id="close-report" href="#summary">← К диалогу</a></div>
+      <div class="report-toolbar"><a id="close-report" href="#summary">← К слайду</a></div>
       <article class="report-paper" aria-labelledby="report-title">
         <header class="report-header">
-          <div class="report-period">Выручка за ноябрь 2026 года</div>
+          <div class="report-period">Учебный пример. Выручка за ноябрь 2026 года</div>
           <h2 id="report-title" tabindex="-1">Рост на <span id="report-growth"></span>. Почему не выполнили план?</h2>
           <p class="lead">К октябрю прибавили <span id="growth-actual"></span> тыс. BYN. Чтобы выполнить ноябрьский план, требовался прирост на <span id="growth-needed"></span> тыс. Торговые сети отстали от своей цели, а опт и онлайн покрыли лишь часть разницы.</p>
           <dl class="report-metrics">
@@ -1258,6 +1272,29 @@
         </div>
       </article>
     </section>
+    <section class="slide conference-slide" id="summary" aria-labelledby="summary-title" hidden>
+      <img class="brand" alt="Юкола-Инфо" width="523" height="166">
+      <header><h2 id="summary-title" tabindex="-1">Месячный отчёт для финансового директора</h2><p>Отдельный учебный пример. Выручка за ноябрь 2026 года</p></header>
+      <div class="conference-body">
+        <div class="conference-grid chart-and-copy">
+          <section class="conference-panel">
+            <h3>Где возникло отставание</h3>
+            <figure class="summary-chart">
+              <figcaption>Отклонение от плана, тыс. BYN</figcaption>
+              <svg id="summary-channel-chart" class="report-chart" viewBox="0 0 540 200" role="img" aria-labelledby="summary-channel-title summary-channel-desc"><title id="summary-channel-title">Отклонения от плана по каналам</title><desc id="summary-channel-desc"></desc></svg>
+            </figure>
+          </section>
+          <section class="conference-panel tint">
+            <h3>Выполнение плана</h3>
+            <strong class="summary-value" id="summary-attainment"></strong>
+            <p id="summary-result"></p>
+            <div class="conference-callout"><p><strong>Действие.</strong> Согласовать дополнительные поставки сетям и учесть в прогнозе заказы с подтверждённой датой отгрузки.</p></div>
+          </section>
+        </div>
+        <a class="summary-detail" id="report-link" href="#report">Открыть полный отчёт за ноябрь</a>
+      </div>
+    </section>
+
     <section class="slide conference-slide" id="data-foundation" aria-labelledby="data-foundation-title" hidden>
       <img class="brand" alt="Юкола-Инфо" width="523" height="166">
       <header><h2 id="data-foundation-title">Качество ответа начинается с данных</h2></header>
@@ -1273,21 +1310,13 @@
 
     <section class="slide conference-slide" id="data-preparation" aria-labelledby="data-preparation-title" hidden>
       <img class="brand" alt="Юкола-Инфо" width="523" height="166">
-      <header><h2 id="data-preparation-title">Что входит в подготовку данных</h2></header>
+      <header><h2 id="data-preparation-title">Три условия для пилота</h2></header>
       <div class="conference-body">
-        <div class="conference-grid data-stages">
-          <section class="conference-panel"><h3>Архитектура</h3><p>Где хранятся и обновляются данные</p></section>
-          <section class="conference-panel"><h3>Словарь метрик</h3><p>Что означает каждый показатель</p></section>
-          <section class="conference-panel"><h3>Справочники</h3><p>Единые коды товаров и клиентов</p></section>
-          <section class="conference-panel"><h3>Интеграция</h3><p>Как связаны учётные системы</p></section>
-          <section class="conference-panel"><h3>Модель данных</h3><p>Связи таблиц и доступные срезы</p></section>
-          <section class="conference-panel"><h3>Расчёты</h3><p>Формулы и единицы измерения</p></section>
-          <section class="conference-panel"><h3>Сверка с учётом</h3><p>Контрольные суммы за период</p></section>
-          <section class="conference-panel"><h3>Качество</h3><p>Проверки пропусков и дублей</p></section>
-          <section class="conference-panel"><h3>Доступ</h3><p>Какие данные видит каждая роль</p></section>
-          <section class="conference-panel"><h3>Задание агенту</h3><p>Термины, правила и примеры запросов</p></section>
+        <div class="conference-grid conference-steps">
+          <section class="conference-panel"><h3>Согласовать метрики</h3><p>Формулы, единицы измерения и единые справочники для дашборда и агента.</p></section>
+          <section class="conference-panel"><h3>Сверить с учётом</h3><p>Проверить итоги за один период и убедиться, что в данных нет пропусков и дублей.</p></section>
+          <section class="conference-panel"><h3>Настроить права</h3><p>Определить, какие данные видит каждая роль и какие ответы требуют проверки.</p></section>
         </div>
-        <div class="conference-callout" data-reveal hidden><p>Подготовка данных занимает основную часть проекта. На этой работе строятся и отчётность, и ответы агента.</p></div>
       </div>
     </section>
 
@@ -1307,7 +1336,7 @@
     <section class="slide conference-slide conference-close" id="questions" aria-labelledby="questions-final-title" hidden>
       <img class="brand" alt="Юкола-Инфо" width="523" height="166">
       <header><h2 id="questions-final-title">Спасибо!</h2><p>Ваши вопросы</p></header>
-      <a class="conference-contact" href="https://1soft.by/" target="_blank" rel="noopener">1soft.by</a>
+      <a class="conference-contact" href="https://1soft.by/" target="_blank" rel="noopener"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQgAAAEIAQAAAACLjVdSAAABQklEQVR4nO1Zyw4DIQhkTP//l6fhoV176U1NR7LpWsKBTmAYLGg/rP0KsBsx28VjtovH/+Lx8g/kmXki+PAo4mFBqoiHgIHDo4mHORBmYNRH4JCegzJtGyLgzYICYmMex0RwlMXePHb3C8eLUSUPVBTxQP8K7xcvEhyXaVsSAX7Th0nzB/y351yxHCxjzkjOF5TQSFjMKySfgOWkTNu6CNCRQG8VsBhEV4+ZpSRlb5hwQJhPUeIj9FiuMYr7CzpxFI3y4ZTlD7fgDzM4bRDxFuYP8DF0WQdF/mj5yi2fg1OzOqiuT1k90peYdXm0E+/H6BdBMV7yoH4/hjFtP6JdlE9tLHEsYZp77jmZtg0RcEYNVg0Bvy2PcyIQlZKThur3Y4yp0olDcr6gq43+xwvLnx5t/XF0pu1GTHbxmO3iMdsaPN5fQYMSHCeeBwAAAABJRU5ErkJggg==" alt="QR-код сайта Юкола-Инфо"><span>1soft.by</span></a>
     </section>
     <nav class="navigation" aria-label="Управление презентацией">
       <span class="count" aria-live="polite"></span>
@@ -1433,11 +1462,9 @@
     const octoberRevenue = 680;
     const growth = november.actual - octoberRevenue;
     const growthRate = (growth / octoberRevenue).toLocaleString('ru-RU', {style: 'percent', maximumFractionDigits: 1});
-    const summaryQuestion = 'Подготовь сводку по выполнению плана выручки за прошлый месяц. Объясни, где возникло отклонение и что стоит сделать в декабре.';
-    const summaryReply = [
-      'В ноябре выполнили ' + attainment + ' плана. До цели не хватило ' + (november.plan - november.actual) + ' тыс. BYN.',
-      'Сети отстали от плана на 40 тыс. BYN. В сводке рассчитано, сколько нужно продать сетям в декабре, если общий план останется прежним.'
-    ];
+    get('summary-attainment').textContent = attainment;
+    get('summary-result').textContent = 'Факт ' + november.actual + ' тыс. BYN при плане ' + november.plan
+      + ' тыс. BYN. Основное отставание пришлось на торговые сети.';
     get('report-growth').textContent = growthRate;
     get('growth-actual').textContent = growth;
     get('growth-needed').textContent = november.plan - octoberRevenue;
@@ -1488,8 +1515,7 @@
       get('trend-desc').textContent = checkpoints.map((p, i) => p.day + ' ноября ' + signed(deltas[i]) + ' тыс. BYN').join('. ');
     }
 
-    function drawChannels() {
-      const svg = get('channel-chart');
+    function drawChannels(svg, description) {
       const rows = [...channels, {label: 'Итого', ...november}];
       const zero = 350, scale = 4.65;
       chartMark(svg, 'line', {x1: zero, x2: zero, y1: 10, y2: 175, stroke: '#8298a1'});
@@ -1503,10 +1529,11 @@
         chartMark(svg, 'text', {x: end + (delta < 0 ? -8 : 8), y: top + 18, 'text-anchor': delta < 0 ? 'end' : 'start', class: 'value'}, signed(delta));
       });
       chartMark(svg, 'text', {x: zero, y: 195, 'text-anchor': 'middle'}, '0');
-      get('channel-desc').textContent = rows.map(r => r.label + ' ' + signed(r.actual - r.plan) + ' тыс. BYN').join('. ');
+      description.textContent = rows.map(r => r.label + ' ' + signed(r.actual - r.plan) + ' тыс. BYN').join('. ');
     }
     drawTrend();
-    drawChannels();
+    drawChannels(get('channel-chart'), get('channel-desc'));
+    drawChannels(get('summary-channel-chart'), get('summary-channel-desc'));
     const moneyFormat = new Intl.NumberFormat('ru-RU', {minimumFractionDigits: 2, maximumFractionDigits: 2});
     const weightFormat = new Intl.NumberFormat('ru-RU', {maximumFractionDigits: 1});
     const salesMoney = value => moneyFormat.format(value / 1e6);
@@ -1528,8 +1555,9 @@
       const row = addSalesRow(salesAnswerRows, label, [...revenue.map(salesMoney), signedSalesMoney(change)]);
       row.lastElementChild.className = change < 0 ? 'sales-down' : 'sales-up';
     }
-    for (const [table, rows] of [[get('sales-source-rows'), salesGroups], [get('sales-direction-rows'), salesDirections]]) {
-      for (const {label, revenue, volume} of rows) addSalesRow(table, label, [salesMoney(revenue[1]), salesTonnes(volume[1])]);
+    const salesSourceRows = get('sales-source-rows');
+    for (const {label, revenue, volume} of salesGroups) {
+      addSalesRow(salesSourceRows, label, [salesMoney(revenue[1]), salesTonnes(volume[1])]);
     }
     const septemberTotal = salesMoney(salesRevenue[1]);
     const septemberWeight = salesTonnes(salesVolume[1]);
@@ -1540,7 +1568,6 @@
     get('sales-source-group-total').textContent = septemberTotal;
     get('sales-source-volume').textContent = septemberWeight;
     get('sales-source-group-volume').textContent = septemberWeight;
-    get('sales-source-price').textContent = moneyFormat.format(salesRevenue[1] / salesVolume[1]);
     get('sales-superset-logo').src = document.querySelector('.mcp-source img').src;
     get('check-superset-logo').src = get('sales-superset-logo').src;
     const domesticSales = salesDirections[0];
@@ -1586,15 +1613,17 @@
     // Superset dashboard 29, dataset 137. September 2026, saved BYN plan and actual metrics.
     const septemberPlan = {plan: 112694550, actual: 62711737.23};
     const septemberAttainment = changePercent.format(septemberPlan.actual / septemberPlan.plan);
-    get('plan-gap-attainment').textContent = septemberAttainment;
-    get('plan-gap-plan').textContent = salesMoney(septemberPlan.plan) + ' млн BYN';
-    get('plan-gap-actual').textContent = salesMoney(septemberPlan.actual) + ' млн BYN';
-    get('plan-gap-loss').textContent = salesMoney(septemberPlan.plan - septemberPlan.actual);
-    get('plan-gap-bars').querySelector('.fact i').style.setProperty('--fill', 100 * septemberPlan.actual / septemberPlan.plan + '%');
     const marginPlan = 31;
     const marginFactors = [['Цена сырья', -1.2], ['Скидки', -0.8], ['Списания и брак', -0.3], ['Структура продаж', -0.2]];
+    const marginActual = marginFactors.reduce((level, [, change]) => level + change, marginPlan);
     const marginScale = value => (value - 26) / (32 - 26) * 100 + '%';
     const marginFormat = new Intl.NumberFormat('ru-RU', {maximumFractionDigits: 1});
+    get('plan-gap-fact').textContent = marginFormat.format(marginActual) + '%';
+    get('plan-gap-plan').textContent = marginFormat.format(marginPlan) + '%';
+    get('plan-gap-actual').textContent = marginFormat.format(marginActual) + '%';
+    get('plan-gap-loss').textContent = marginFormat.format(marginPlan - marginActual);
+    get('plan-gap-bars').querySelector('.fact i').style.setProperty('--fill', 100 * marginActual / marginPlan + '%');
+    get('raw-material-impact').textContent = '−' + marginFormat.format(-marginFactors[0][1]) + ' п. п.';
     const waterfallPlot = get('margin-waterfall-plot');
     const waterfallLabels = get('margin-waterfall-labels');
     function addWaterfallBar(label, start, end, loss) {
@@ -1649,8 +1678,7 @@
         reply: replyLines,
         dashboard: {
           title: '[Демо] Анализ продаж',
-          filters: [['Год', '2026'], ['Месяц', 'Сентябрь'], ['Направление продаж', 'Все']],
-          tabs: ['Структура продаж', 'Динамика', 'Продажи детально']
+          filters: [['Период', 'Сентябрь 2026'], ['Направление', 'Все']]
         }
       },
       plan: {
@@ -1666,8 +1694,7 @@
         rows: planGroups.map(([group, plan, actual]) => [group, salesMoney(plan), salesMoney(actual), signedSalesMoney(actual - plan), signedPercent.format((actual - plan) / plan)]),
         dashboard: {
           title: '[Демо] План - Факт',
-          filters: [['Год', '2026'], ['Месяц', 'Сентябрь'], ['Направление продаж', 'Все']],
-          tabs: ['В стоимостном выражении (BYN)', 'В натуральном выражении (кг)'],
+          filters: [['Период', 'Сентябрь 2026'], ['Направление', 'Все']],
           metrics: [['Выполнение плана', septemberAttainment, true], ['План, млн BYN', salesMoney(septemberPlan.plan)], ['Факт, млн BYN', salesMoney(septemberPlan.actual)]],
           table: {
             title: 'План-факт по товарным группам, млн BYN',
@@ -1688,9 +1715,8 @@
         rows: profitabilityGroups.map(([group, july, august]) => [group, changePercent.format(july), changePercent.format(august), pointsFormat.format((august - july) * 100)]),
         dashboard: {
           title: '[Демо] Рентабельность',
-          filters: [['Год', '2026'], ['Месяц', 'Август'], ['Направление продаж', 'Все']],
-          tabs: ['Обзор', 'Распределение по группам', 'Динамика'],
-          metrics: [['Рентабельность', augustProfitability, true], ['Выручка без НДС, млн BYN', salesMoney(53012709.05)], ['Прибыль, млн BYN', salesMoney(2640361.65)]],
+          filters: [['Период', 'Август 2026'], ['Направление', 'Все']],
+          metrics: [['Общая рентабельность', augustProfitability, true]],
           table: {
             title: 'Рентабельность по номенклатурным группам',
             columns: ['Товарная группа', 'Прибыль, BYN', 'Рентаб., %'],
@@ -1709,11 +1735,9 @@
         columns: ['Контрагент', 'Сумма, руб.'],
         rows: debtors.map((amount, index) => ['Контрагент ' + (index + 1), decimalFormat.format(amount)]),
         dashboard: {
-          title: '[Демо] Просроченная дебиторская задолженность',
-          filters: [['Год, месяц', 'Август 2026'], ['Дата отчёта', '31.08.2026'], ['Контрагент', 'Все']],
-          tabs: [],
-          metrics: [['Вся просрочка, тыс. руб.', weightFormat.format(1267594.42 / 1000)],
-            ['61-90 дней, руб.', decimalFormat.format(overdueBuckets[1])], ['90+ дней, руб.', decimalFormat.format(overdueBuckets[2])]],
+          title: '[Демо] Просроченная дебиторка',
+          filters: [['На дату', '31.08.2026'], ['Контрагент', 'Все']],
+          metrics: [['Просрочка свыше 30 дней, руб.', decimalFormat.format(overdueTotal), true]],
           table: {
             title: 'Возраст просроченной задолженности',
             columns: ['Дни просрочки', 'Сумма, руб.'],
@@ -1741,7 +1765,6 @@
       'cfo-decision', 'reserve', 'decision-boundary', 'proactive', 'schedule', 'daily', 'summary',
       'data-foundation', 'data-preparation', 'takeaways', 'questions'
     ];
-    const summaryChat = {greeting: 'Какой отчёт подготовить?', question: summaryQuestion, reply: summaryReply};
 
     const weeklySales = {plan: 225, actual: 190, gapInRetail: 26};
     get('daily-percent').textContent = Math.round(weeklySales.actual / weeklySales.plan * 100) + '%';
@@ -1809,7 +1832,7 @@
       periodEnd.setUTCDate(periodEnd.getUTCDate() - (periodEnd.getUTCDay() + 6) % 7 - 1);
       const periodStart = new Date(periodEnd);
       periodStart.setUTCDate(periodStart.getUTCDate() - 6);
-      get('daily-data-date').textContent = 'Пример сводки за ' + shortDate.format(periodStart) + ' – ' + longDate.format(periodEnd);
+      get('daily-data-date').textContent = 'Отдельный учебный пример. Данные за ' + shortDate.format(periodStart) + ' – ' + longDate.format(periodEnd);
     }
     updateSchedule();
     updateDailyPreview({firstRun: new Date(sampleDate + 'T00:00:00Z'), time: sampleTime});
@@ -1931,9 +1954,7 @@
       schedulePreview.focus({preventScroll:true});
     });
     const isDemoChat = () => deck.dataset.page === 'chat';
-    const isSummary = () => pages[activeSlide] === 'summary';
-    const currentChat = () => demoTopics[demoSlides.get(pages[activeSlide])?.topic] ?? summaryChat;
-    let summaryOpened = false;
+    const currentChat = () => demoTopics[demoSlides.get(pages[activeSlide])?.topic] ?? demoTopics.sales;
     function setColumnHeadings(row, columns) {
       row.replaceChildren(...columns.map(title => {
         const heading = document.createElement('th');
@@ -1990,13 +2011,6 @@
         filter.append(name, selection);
         filters.append(filter);
       }
-      const tabs = get('demo-dashboard-tabs');
-      tabs.replaceChildren(...dashboard.tabs.map(label => {
-        const tab = document.createElement('span');
-        tab.textContent = label;
-        return tab;
-      }));
-      tabs.hidden = dashboard.tabs.length === 0;
       get('sales-source-title').textContent = dashboard.title;
       const isSales = currentChat() === demoTopics.sales;
       const caseBody = get('case-dashboard-body');
@@ -2014,7 +2028,6 @@
       delete chat.dataset.instant;
       delete chat.dataset.compare;
       chat.dataset.step = 'empty';
-      reportLink.hidden = true;
       salesAnswer.hidden = true;
       caseAnswer.hidden = true;
       salesSource.hidden = true;
@@ -2022,6 +2035,7 @@
       caseCheck.hidden = false;
       salesMatch.hidden = true;
       const scenario = currentChat();
+      chat.toggleAttribute('data-quick', scenario !== demoTopics.sales);
       chatTopic.hidden = !isDemoChat();
       chatTopic.textContent = scenario.title ?? '';
       get('greeting').textContent = scenario.greeting ?? 'Чем могу помочь?';
@@ -2112,21 +2126,20 @@
       reply.removeAttribute('aria-busy');
       const scenario = currentChat();
       replyParts.forEach((part, i) => { part.textContent = scenario.reply[i]; });
-      reportLink.hidden = !isSummary();
       salesAnswer.hidden = !isDemoChat() || scenario !== demoTopics.sales;
       if (isDemoChat() && scenario.rows) showCaseAnswer(scenario);
     }
     function showPage() {
       const reportOpen = location.hash === '#report';
       const mcpOpen = location.hash === '#mcp';
-      const returningToChat = !viewer.hidden && location.hash === '#summary';
+      const returningToSummary = !viewer.hidden && location.hash === '#summary';
       const pageId = reportOpen ? 'summary' : mcpOpen ? 'monday-question' : location.hash.slice(1);
       activeSlide = Math.max(0, pages.indexOf(pageId));
       const page = pages[activeSlide];
       const demoSlide = demoSlides.get(page);
       const view = reportOpen ? 'report' : demoSlide?.view ?? page;
       for (const [id, slide] of conferenceSlides) {
-        slide.hidden = page !== id;
+        slide.hidden = view !== id;
         if (!slide.hidden) for (const step of slide.querySelectorAll('[data-reveal]')) step.hidden = true;
       }
       if (page !== 'schedule' && activeScheduleDemo) {
@@ -2150,7 +2163,7 @@
           card.setAttribute('aria-current', String(card.dataset.demoTopic === demoSlide.topic));
         }
       }
-      chat.hidden = view !== 'chat' && view !== 'summary';
+      chat.hidden = view !== 'chat';
       answerCheck.hidden = page !== 'answer-check';
       if (!answerCheck.hidden) showAnswerCheck(0);
       viewer.hidden = !reportOpen;
@@ -2159,13 +2172,9 @@
       back.disabled = activeSlide === 0;
       forward.hidden = activeSlide === pages.length - 1;
       document.querySelector('.count').textContent = (activeSlide + 1) + ' / ' + pages.length;
-      summaryOpened = returningToChat;
       resetChat();
       cueScheduleStep();
-      if (returningToChat) {
-        finishReply();
-        reportLink.focus({preventScroll:true});
-      }
+      if (returningToSummary) reportLink.focus({preventScroll:true});
       if (reportOpen) get('report-title').focus({preventScroll:true});
     }
     function nextSlide() {
@@ -2212,11 +2221,10 @@
         }
       }
       if (!chat.hidden) {
-        if (chat.dataset.step === 'empty') return typeQuestion();
+        if (chat.dataset.step === 'empty') return chat.hasAttribute('data-quick') ? finishReply() : typeQuestion();
         if (chat.dataset.step === 'ready') return sendQuestion();
         if (chat.dataset.step !== 'answer') return;
         if (isDemoChat() && salesSource.hidden) return showDemoDashboard();
-        if (isSummary() && !summaryOpened) return reportLink.click();
       }
       if (!answerCheck.hidden && Number(answerCheck.dataset.stage) < 3) {
         showAnswerCheck(Number(answerCheck.dataset.stage) + 1);
@@ -2272,14 +2280,16 @@
       }
       if (!viewer.hidden) {
         if (event.target.closest('input[type="radio"]') && event.key.startsWith('Arrow')) return;
-        if (event.key === 'Escape' || previousKey) {
+        if (event.key === 'Escape') {
           event.preventDefault();
           location.hash = 'summary';
-        } else if (nextKey && !event.repeat) {
+        } else if ((nextKey || previousKey) && !event.repeat) {
           event.preventDefault();
+          const atStart = window.scrollY < 2;
           const atEnd = window.scrollY + window.innerHeight >= document.scrollingElement.scrollHeight - 2;
-          if (atEnd) advance();
-          else window.scrollBy({top: window.innerHeight * .8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+          if (nextKey && atEnd) nextSlide();
+          else if (previousKey && atStart) location.hash = 'summary';
+          else window.scrollBy({top: window.innerHeight * (nextKey ? .8 : -.8), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
         }
         return;
       }
