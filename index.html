@@ -427,7 +427,7 @@
     .comparison-value small { color: #334f60; font-size: inherit; }
     .comparison-arrow { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
     .comparison-arrow[hidden] { display: none; }
-    .comparison-arrow path { fill: none; stroke: #087c86; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .comparison-arrow path { fill: none; stroke: #087c86; stroke-width: 2.3; stroke-linecap: round; marker-end: url(#comparison-tip); vector-effect: non-scaling-stroke; }
     @media (prefers-reduced-motion: no-preference) {
       .comparison-arrow:not([hidden]) { animation: compare-in .32s ease-out both; }
       @keyframes compare-in { from { opacity: 0; } to { opacity: 1; } }
@@ -1458,6 +1458,13 @@
         </a>
       </div>
     </section>
+    <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+      <defs>
+        <marker id="comparison-tip" viewBox="0 0 10 10" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" refX="9" refY="5" orient="auto">
+          <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#087c86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </marker>
+      </defs>
+    </svg>
     <div class="deck-progress" aria-hidden="true">
       <span id="chapter-name"></span><div class="deck-progress-track"></div>
     </div>
@@ -2255,22 +2262,48 @@
       const from = source.getBoundingClientRect();
       const to = target.getBoundingClientRect();
       const sidebar = dashboard.querySelector('.sales-filters');
-      const filters = Array.from(sidebar.querySelectorAll('dl > div'), filter => filter.getBoundingClientRect());
-      const targetY = (to.top + to.bottom) / 2;
-      // Cross the sidebar in the closest clear space between or below its filters.
-      const lower = filters.at(-1).bottom + 9;
-      const crossings = filters.slice(1).map((filter, index) => (filters[index].bottom + filter.top) / 2);
-      crossings.push(Math.max(targetY, lower));
-      const crossingY = crossings.reduce((best, y) => Math.abs(y - targetY) < Math.abs(best - targetY) ? y : best) - bounds.top;
-      const startX = from.right - bounds.left + 3;
-      const endX = to.left - bounds.left - 2;
-      const startY = (from.top + from.bottom) / 2 - bounds.top;
-      const entryX = sidebar.getBoundingClientRect().left - bounds.left;
-      const exitX = sidebar.getBoundingClientRect().right - bounds.left;
-      const endY = targetY - bounds.top;
+      const sidebarBox = sidebar.getBoundingClientRect();
+      const controls = Array.from(sidebar.querySelectorAll('h4, dl > div'), control => control.getBoundingClientRect());
+      const startY = (from.top + from.bottom) / 2;
+      const inset = Math.min(to.height / 4, 18);
+      const targetTop = to.top + inset;
+      const targetBottom = to.bottom - inset;
+      const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
+      const preferredY = clamp(startY, targetTop, targetBottom);
+      const clearance = 3;
+      // Prefer a clear horizontal approach to the target before using a bend in the gutter.
+      const lanes = controls.slice(1).map((control, index) => [controls[index].bottom + clearance, control.top - clearance]);
+      lanes.push([controls.at(-1).bottom + clearance, sidebarBox.bottom - clearance]);
+      const nearestLane = (min, max) => {
+        let closest;
+        for (const [top, bottom] of lanes) {
+          const first = Math.max(min, top);
+          const last = Math.min(max, bottom);
+          if (first > last) continue;
+          const y = clamp(preferredY, first, last);
+          if (closest === undefined || Math.abs(y - preferredY) < Math.abs(closest - preferredY)) closest = y;
+        }
+        return closest;
+      };
+      const crossingY = nearestLane(targetTop, targetBottom) ?? nearestLane(sidebarBox.top, sidebarBox.bottom);
+      if (crossingY === undefined) return;
+      const endY = clamp(crossingY, targetTop, targetBottom);
+      const startX = from.right + clearance;
+      const endX = to.left - clearance;
+      const entryX = sidebarBox.left;
       const midX = (startX + entryX) / 2;
+      const x = value => value - bounds.left;
+      const y = value => value - bounds.top;
+      const start = `M ${x(startX)} ${y(startY)} C ${x(midX)} ${y(startY)} ${x(midX)} ${y(crossingY)} ${x(entryX)} ${y(crossingY)}`;
+      let end = `H ${x(endX)}`;
+      if (crossingY !== endY) {
+        const bendStart = Math.max(...controls.map(control => control.right)) + clearance;
+        const bendEnd = endX - Math.min(10, (endX - bendStart) / 2);
+        const bendMid = (bendStart + bendEnd) / 2;
+        end = `H ${x(bendStart)} C ${x(bendMid)} ${y(crossingY)} ${x(bendMid)} ${y(endY)} ${x(bendEnd)} ${y(endY)} H ${x(endX)}`;
+      }
       arrow.querySelector('path').setAttribute('d',
-        `M ${startX} ${startY} C ${midX} ${startY} ${midX} ${crossingY} ${entryX} ${crossingY} H ${exitX} Q ${exitX + 3} ${endY} ${endX} ${endY} m -6 -4 l 6 4 -6 4`);
+        `${start} ${end}`);
     }
     function drawComparisonArrows() {
       drawComparisonArrow(chatArrow, salesSource,
