@@ -322,6 +322,8 @@
     .sales-kpis p, .sales-breakdown { margin: 0; padding: .55cqw .62cqw; background: #fff; border: 1px solid #e0e3e5; border-radius: .3cqw; }
     .sales-kpis p { font-size: .91cqw; line-height: 1.26; }
     .sales-kpis p:first-child strong { color: #087586; }
+    .sales-kpis .dashboard-match { border-color: #9dc5ce; background: #edf6f6; }
+    .sales-kpis .dashboard-match strong { color: #087586; }
     .sales-kpis strong { display: block; margin-top: .28cqw; color: #20252b; font-size: 1.42cqw; line-height: 1.12; white-space: nowrap; }
     .sales-breakdown h3 { margin: 0 0 .52cqw; font-size: 1.06cqw; line-height: 1.24; font-weight: 650; }
     .sales-breakdown table { width: 100%; border-collapse: collapse; font-size: .95cqw; line-height: 1.26; font-variant-numeric: tabular-nums; }
@@ -376,8 +378,8 @@
     @keyframes thinking { 0%, 75%, 100% { opacity: .4; } 35% { opacity: 1; transform: translateY(-.1cqw); } }
     @keyframes chat-appear { from { opacity: 0; transform: translateY(.35cqw); } to { opacity: 1; transform: none; } }
     .summary-link { display: inline-block; margin-top: .75cqw; font-size: 1.52cqw; line-height: 1.4; }
-    .summary-link, .report-source, .report-toolbar a { color: #0c607a; text-underline-offset: .2em; }
-    .summary-link:hover, .report-source:hover, .report-toolbar a:hover { color: #063e65; }
+    .summary-link, .report-toolbar a { color: #0c607a; text-underline-offset: .2em; }
+    .summary-link:hover, .report-toolbar a:hover { color: #063e65; }
     .schedule-slide { padding: 3.8cqw 5.2cqw; }
     .schedule-slide h2 { margin: 1.75cqw 0 1.35cqw; font-size: 4.25cqw; line-height: 1.1; letter-spacing: -.052em; }
     .schedule-form { position: relative; border: 1px solid #cad7df; background: white; border-radius: 1.15cqw; overflow: hidden; }
@@ -487,7 +489,6 @@
       width: 1.9em; height: 1.9em; display: grid; place-items: center; border-radius: 50%; background: #e6f2ef; color: #195e59; font-weight: 650; }
     .report-actions h4 { margin: 0 0 .17em; font-size: 1.1em; color: #183f49; }
     .report-actions p { max-width: 76ch; }
-    .report-foot { border-top: 1px solid #d5e0e5; padding: 1.15em 0 1.45em; font-size: .84em; }
     @media (max-width: 760px) {
       .report-viewer { --gutter: 19px; --paper-width: 95%; }
       .report-section { grid-template-columns: 1fr; gap: 1em; }
@@ -658,7 +659,7 @@
                       <thead><tr id="case-columns"></tr></thead>
                       <tbody id="case-rows"></tbody>
                     </table>
-                    <a class="sales-demo-action" id="case-source" target="_blank" rel="noopener noreferrer">Открыть дашборд в Superset</a>
+                    <button class="sales-demo-action" id="case-check" type="button">Сверить с дашбордом</button>
                   </div>
                 </div>
                 <a class="summary-link" id="report-link" href="#report" hidden>Открыть сводку за ноябрь</a>
@@ -679,16 +680,12 @@
         <div class="sales-dashboard">
           <section class="sales-filters" aria-labelledby="sales-filters-title">
             <h3 id="sales-filters-title">Фильтры и элементы управления</h3>
-            <dl>
-              <div><dt>Год</dt><dd>2026</dd></div>
-              <div><dt>Месяц</dt><dd>Сентябрь</dd></div>
-              <div><dt>Направление продаж</dt><dd>Все</dd></div>
-            </dl>
+            <dl id="demo-dashboard-filters"></dl>
           </section>
           <div class="sales-canvas">
-            <div class="sales-source-titlebar"><h2 id="sales-source-title">[Демо] Анализ продаж</h2></div>
-            <div class="sales-source-tabs"><span>Структура продаж</span><span>Динамика</span><span>Продажи детально</span></div>
-            <div class="sales-source-body">
+            <div class="sales-source-titlebar"><h2 id="sales-source-title"></h2></div>
+            <div class="sales-source-tabs" id="demo-dashboard-tabs"></div>
+            <div class="sales-source-body" id="sales-dashboard-body">
               <div class="sales-kpis">
                 <p>Продажи с НДС, млн BYN<strong id="sales-source-total"></strong></p>
                 <p>Вес, т<strong id="sales-source-volume"></strong></p>
@@ -710,6 +707,7 @@
                 </table>
               </section>
             </div>
+            <div class="sales-source-body" id="case-dashboard-body" hidden></div>
           </div>
         </div>
       </aside>
@@ -775,9 +773,6 @@
               <p>К 14 ноября отставание уже составляло 45 тыс. BYN, а за следующую неделю выросло ещё на 20 тыс. Если в декабре к середине месяца факт снова окажется ниже плана, в тот же день определите с менеджерами, какими заказами и к каким датам можно закрыть разрыв.</p></li>
           </ol>
         </section>
-        <footer class="report-foot">
-          <a class="report-source" href="https://superset-mcp.jukola.local/superset/dashboard/plan_fact_analysis/" target="_blank" rel="noopener noreferrer">Открыть «План-Факт» в Superset</a>
-        </footer>
       </article>
     </section>
     <section class="slide schedule-slide" id="schedule" aria-labelledby="schedule-title" hidden>
@@ -1092,6 +1087,7 @@
     const replyParts = [get('answer-lead'), get('answer-detail')];
     // Superset dashboard 29, dataset 137. September 2026, saved BYN plan and actual metrics.
     const septemberPlan = {plan: 112694550, actual: 62711737.23};
+    const septemberAttainment = changePercent.format(septemberPlan.actual / septemberPlan.plan);
     const planGroups = [
       ['Цельномолочная продукция', 38113320, 19301441.01],
       ['Сухие продукты для детского питания', 17419580, 9561788.99],
@@ -1099,10 +1095,11 @@
     ];
     // Superset dashboard 28, dataset 139, chart 485. July and August 2026, saved profitability metric.
     const profitabilityGroups = [
-      ['Корма растительные (Корм для рыб)', 0.5609807602, 0.1651433692],
-      ['Приправы и пряности', 0.061313854, -0.2706787883],
-      ['Сливки сухие', 0.1112416667, -0.022677603]
+      ['Корма растительные (Корм для рыб)', 0.5609807602, 0.1651433692, 18.43],
+      ['Приправы и пряности', 0.061313854, -0.2706787883, -4824.53],
+      ['Сливки сухие', 0.1112416667, -0.022677603, -43349.29]
     ];
+    const augustProfitability = changePercent.format(0.04980620114149779);
     // Superset dashboard 25, dataset 144, chart 751. Snapshot on August 31, 2026.
     const overdueBuckets = [39937.34, 328.86, 1631.8];
     const debtors = [39660.14, 1473.06, 764.8];
@@ -1114,32 +1111,57 @@
       sales: {
         title: 'Анализ продаж',
         question,
-        reply: replyLines
+        reply: replyLines,
+        dashboard: {
+          title: '[Демо] Анализ продаж',
+          filters: [['Год', '2026'], ['Месяц', 'Сентябрь'], ['Направление продаж', 'Все']],
+          tabs: ['Структура продаж', 'Динамика', 'Продажи детально']
+        }
       },
       plan: {
         title: 'План-факт',
         question: 'Какие товарные группы отклонились от плана продаж больше чем на 5% в сентябре 2026 года? Покажи самые крупные отклонения в BYN.',
         reply: [
-          'План продаж за сентябрь выполнен на ' + changePercent.format(septemberPlan.actual / septemberPlan.plan)
+          'План продаж за сентябрь выполнен на ' + septemberAttainment
             + '. До плана не хватило ' + salesMoney(septemberPlan.plan - septemberPlan.actual) + ' млн BYN.',
           'Отклонение больше 5% у 31 группы с ненулевым планом. Ниже три крупнейших отклонения по сумме.'
         ],
         caption: 'Продажи с НДС, млн BYN',
         columns: ['Товарная группа', 'План', 'Факт', 'Отклонение, млн', 'Отклонение, %'],
         rows: planGroups.map(([group, plan, actual]) => [group, salesMoney(plan), salesMoney(actual), signedSalesMoney(actual - plan), signedPercent.format((actual - plan) / plan)]),
-        source: 'https://superset-mcp.jukola.local/superset/dashboard/plan_fact_analysis/'
+        dashboard: {
+          title: '[Демо] План - Факт',
+          filters: [['Год', '2026'], ['Месяц', 'Сентябрь'], ['Направление продаж', 'Все']],
+          tabs: ['В стоимостном выражении (BYN)', 'В натуральном выражении (кг)'],
+          metrics: [['Выполнение плана', septemberAttainment, true], ['План, млн BYN', salesMoney(septemberPlan.plan)], ['Факт, млн BYN', salesMoney(septemberPlan.actual)]],
+          table: {
+            title: 'План-факт по товарным группам, млн BYN',
+            columns: ['Товарная группа', 'План', 'Факт'],
+            rows: planGroups.map(([group, plan, actual]) => [group, salesMoney(plan), salesMoney(actual)])
+          }
+        }
       },
       profitability: {
         title: 'Рентабельность',
         question: 'У каких товарных групп рентабельность в августе 2026 года снизилась сильнее всего по сравнению с июлем?',
         reply: [
           'В августе рентабельность снизилась у 12 товарных групп с положительной выручкой в обоих месяцах.',
-          'Общая рентабельность выросла с ' + changePercent.format(-0.0046190194) + ' до ' + changePercent.format(0.0498062011) + '.'
+          'Общая рентабельность выросла с ' + changePercent.format(-0.0046190194) + ' до ' + augustProfitability + '.'
         ],
         caption: 'Рентабельность по метрике дашборда',
         columns: ['Товарная группа', 'Июль', 'Август', 'Изм., п. п.'],
         rows: profitabilityGroups.map(([group, july, august]) => [group, changePercent.format(july), changePercent.format(august), pointsFormat.format((august - july) * 100)]),
-        source: 'https://superset-mcp.jukola.local/superset/dashboard/sales_profitability/'
+        dashboard: {
+          title: '[Демо] Рентабельность',
+          filters: [['Год', '2026'], ['Месяц', 'Август'], ['Направление продаж', 'Все']],
+          tabs: ['Обзор', 'Распределение по группам', 'Динамика'],
+          metrics: [['Рентабельность', augustProfitability, true], ['Выручка без НДС, млн BYN', salesMoney(53012709.05)], ['Прибыль, млн BYN', salesMoney(2640361.65)]],
+          table: {
+            title: 'Рентабельность по номенклатурным группам',
+            columns: ['Товарная группа', 'Прибыль, BYN', 'Рентаб., %'],
+            rows: profitabilityGroups.map(([group, , august, profit]) => [group, decimalFormat.format(profit), changePercent.format(august)])
+          }
+        }
       },
       receivables: {
         title: 'Просроченная дебиторка',
@@ -1151,7 +1173,20 @@
         caption: 'Просрочка свыше 30 дней на 31 августа 2026 года',
         columns: ['Контрагент', 'Сумма, руб.'],
         rows: debtors.map((amount, index) => ['Контрагент ' + (index + 1), decimalFormat.format(amount)]),
-        source: 'https://superset-mcp.jukola.local/superset/dashboard/dz/'
+        dashboard: {
+          title: '[Демо] Просроченная дебиторская задолженность',
+          filters: [['Год, месяц', 'Август 2026'], ['Дата отчёта', '31.08.2026'], ['Контрагент', 'Все']],
+          tabs: [],
+          metrics: [['Вся просрочка, тыс. руб.', weightFormat.format(1267594.42 / 1000)],
+            ['61-90 дней, руб.', decimalFormat.format(overdueBuckets[1])], ['90+ дней, руб.', decimalFormat.format(overdueBuckets[2])]],
+          table: {
+            title: 'Возраст просроченной задолженности',
+            columns: ['Дни просрочки', 'Сумма, руб.'],
+            rows: [['1-30', 1225696.42], ['31-60', overdueBuckets[0]], ['61-90', overdueBuckets[1]], ['90+', overdueBuckets[2]]]
+              .map(([range, amount]) => [range, decimalFormat.format(amount)]),
+            total: ['Свыше 30 дней', decimalFormat.format(overdueTotal)]
+          }
+        }
       }
     };
     const demoOrder = Object.keys(demoTopics);
@@ -1175,6 +1210,7 @@
     const salesCheck = get('sales-check');
     const salesMatch = get('sales-match');
     const caseAnswer = get('case-answer');
+    const caseCheck = get('case-check');
     const chatTopic = get('chat-topic');
     const backToTopics = get('chat-back-to-topics');
     let activeTopic = demoOrder[0];
@@ -1362,26 +1398,80 @@
       resetChat();
       salesIntro.querySelector(`[data-demo-topic="${activeTopic}"]`).focus({preventScroll:true});
     }
-    function showCaseAnswer(scenario) {
-      get('case-caption').textContent = scenario.caption;
-      const headings = scenario.columns.map(title => {
+    function setColumnHeadings(row, columns) {
+      row.replaceChildren(...columns.map(title => {
         const heading = document.createElement('th');
         heading.scope = 'col';
         heading.textContent = title;
         return heading;
-      });
-      get('case-columns').replaceChildren(...headings);
+      }));
+    }
+    function showCaseAnswer(scenario) {
+      get('case-caption').textContent = scenario.caption;
+      setColumnHeadings(get('case-columns'), scenario.columns);
       const rows = get('case-rows');
       rows.replaceChildren();
       for (const [label, ...values] of scenario.rows) addSalesRow(rows, label, values);
-      get('case-source').href = scenario.source;
       caseAnswer.hidden = false;
     }
-    function showSalesEvidence() {
+    function renderCaseDashboard(container, {metrics, table}) {
+      const kpis = document.createElement('div');
+      kpis.className = 'sales-kpis';
+      for (const [label, value, highlighted] of metrics) {
+        const card = document.createElement('p');
+        const amount = document.createElement('strong');
+        amount.textContent = value;
+        card.classList.toggle('dashboard-match', Boolean(highlighted));
+        card.append(label, amount);
+        kpis.append(card);
+      }
+      const panel = document.createElement('section');
+      panel.className = 'sales-breakdown';
+      const heading = document.createElement('h3');
+      heading.textContent = table.title;
+      const grid = document.createElement('table');
+      grid.setAttribute('aria-label', table.title);
+      setColumnHeadings(grid.createTHead().insertRow(), table.columns);
+      const body = grid.createTBody();
+      for (const [label, ...values] of table.rows) addSalesRow(body, label, values);
+      if (table.total) {
+        const [label, ...values] = table.total;
+        addSalesRow(grid.createTFoot(), label, values);
+      }
+      panel.append(heading, grid);
+      container.replaceChildren(kpis, panel);
+    }
+    function showDemoDashboard() {
+      const dashboard = currentChat().dashboard;
+      const filters = get('demo-dashboard-filters');
+      filters.replaceChildren();
+      for (const [label, value] of dashboard.filters) {
+        const filter = document.createElement('div');
+        const name = document.createElement('dt');
+        const selection = document.createElement('dd');
+        name.textContent = label;
+        selection.textContent = value;
+        filter.append(name, selection);
+        filters.append(filter);
+      }
+      const tabs = get('demo-dashboard-tabs');
+      tabs.replaceChildren(...dashboard.tabs.map(label => {
+        const tab = document.createElement('span');
+        tab.textContent = label;
+        return tab;
+      }));
+      tabs.hidden = dashboard.tabs.length === 0;
+      get('sales-source-title').textContent = dashboard.title;
+      const isSales = activeTopic === 'sales';
+      const caseBody = get('case-dashboard-body');
+      get('sales-dashboard-body').hidden = !isSales;
+      caseBody.hidden = isSales;
+      if (!isSales) renderCaseDashboard(caseBody, dashboard);
       chat.dataset.compare = '';
       salesSource.hidden = false;
       salesCheck.hidden = true;
-      salesMatch.hidden = false;
+      caseCheck.hidden = true;
+      salesMatch.hidden = !isSales;
     }
     function resetChat() {
       clearTimeout(chatTimer);
@@ -1393,6 +1483,7 @@
       caseAnswer.hidden = true;
       salesSource.hidden = true;
       salesCheck.hidden = false;
+      caseCheck.hidden = false;
       salesMatch.hidden = true;
       const scenario = currentChat();
       chatTopic.hidden = !isDemoChat();
@@ -1579,7 +1670,7 @@
         if (chat.dataset.step === 'ready') return sendQuestion();
         if (chat.dataset.step !== 'answer') return;
         if (isDemoChat()) {
-          if (activeTopic === 'sales' && salesSource.hidden) return showSalesEvidence();
+          if (salesSource.hidden) return showDemoDashboard();
           const nextTopic = demoOrder[demoOrder.indexOf(activeTopic) + 1];
           if (nextTopic) return openDemoChat(nextTopic);
         }
@@ -1606,7 +1697,7 @@
       button.onclick = () => openDemoChat(button.dataset.demoTopic);
     }
     backToTopics.onclick = openDemoTopics;
-    salesCheck.onclick = showSalesEvidence;
+    salesCheck.onclick = caseCheck.onclick = showDemoDashboard;
     deck.addEventListener('click', event => {
       if (event.target.closest('nav, button, a, .report-viewer') || window.getSelection()?.toString()) return;
       if (!schedule.hidden && scheduleForm.contains(event.target)) {
