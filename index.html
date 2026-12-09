@@ -336,7 +336,54 @@
     .sales-breakdown tfoot { background: #f0f7f8; font-weight: 650; }
     .deck[data-page="chat"] .reply .sales-match { margin-top: .23cqw; font-size: 1.06cqw; font-weight: 650; color: #0c6466; }
     @media (prefers-reduced-motion: no-preference) {
-      .sales-source:not([hidden]) { animation: chat-appear .35s ease-out both; }
+      #sales-source:not([hidden]) { animation: chat-appear .35s ease-out both; }
+    }
+    .answer-check { padding: 3.8cqw 5.2cqw 6.8cqw; display: grid; grid-template-rows: auto auto minmax(0,1fr); gap: 1.65cqw; }
+    .answer-check [hidden] { display: none; }
+    .answer-check > h2 { margin: 0; font-size: 4.25cqw; line-height: 1.06; letter-spacing: -.05em; }
+    .check-windows { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.12fr); gap: 1.35cqw; }
+    .check-chat { grid-template-rows: auto minmax(0,1fr); }
+    .check-conversation { display: grid; align-content: start; gap: 1.65cqw; padding: 1.5cqw; }
+    .check-conversation .question-bubble { max-width: 34cqw; font-size: 1.58cqw; }
+    .check-conversation .assistant-copy { flex: 1; }
+    .answer-check[data-stage="0"] .check-conversation .assistant-mark { visibility: hidden; }
+    .check-reply { display: grid; gap: .45cqw; }
+    .check-reply p { margin: 0; font-size: 1.35cqw; line-height: 1.35; }
+    .check-reply strong { font-size: 2.45cqw; line-height: 1.12; color: #122541; }
+    .check-reply .check-success { color: #0c6466; }
+    .check-note {
+      margin: 1.15cqw 0 0; padding: .8cqw 1cqw; border-left: .22cqw solid #ab6117;
+      border-radius: .25cqw; background: #fff3e1; color: #713e0e; font-size: 1.35cqw; line-height: 1.35;
+    }
+    .check-source .sales-dashboard { grid-template-columns: 11.6cqw minmax(0,1fr); }
+    .check-source .sales-filters { padding: 1.05cqw .85cqw; }
+    .check-source .sales-filters h3, .check-source .sales-filters dt { font-size: 1.1cqw; }
+    .check-source .sales-filters dd {
+      font-size: 1.02cqw; padding: .52cqw .46cqw; transition: background-color .3s ease, box-shadow .3s ease;
+    }
+    .answer-check[data-stage="2"] #check-filter-direction { background: #fff3e1; border-color: #b77832; box-shadow: 0 0 0 .16cqw #d3924440; }
+    .answer-check[data-stage="3"] #check-filter-direction { background: #e5f4f4; border-color: #138091; box-shadow: 0 0 0 .16cqw #13809120; }
+    .check-source .sales-source-titlebar { padding: 1cqw 1cqw .7cqw; }
+    .check-source .sales-source-titlebar h3 { margin: 0; font-size: 1.75cqw; line-height: 1.16; }
+    .check-source .sales-source-tabs { padding-inline: 1cqw; }
+    .check-source .sales-source-body { padding: .9cqw; gap: .75cqw; }
+    .check-kpi { padding: .94cqw 1cqw; margin: 0; max-width: none; font-size: 1.15cqw; }
+    .check-kpi strong { display: block; margin-top: .2cqw; color: #087586; font-size: 2.45cqw; line-height: 1.12; }
+    .check-chart { padding: .94cqw 1cqw 1.1cqw; }
+    .check-chart h4 { margin: 0 0 .85cqw; font-size: 1.21cqw; font-weight: 650; }
+    .check-directions { margin: 0; padding: 0; list-style: none; display: grid; gap: .8cqw; }
+    .check-directions li { display: grid; grid-template-columns: 7.7cqw minmax(0,1fr) auto; gap: .55cqw; align-items: center; font-size: 1.1cqw; }
+    .check-directions strong { font-variant-numeric: tabular-nums; min-width: 3.5cqw; text-align: right; }
+    .check-track { height: .63cqw; background: #eaf0f2; border-radius: .19cqw; }
+    .check-track i { display: block; height: 100%; background: #298da0; border-radius: inherit; }
+    .check-directions li:nth-child(2) i { background: #8da3b3; }
+    .answer-check[data-stage="2"] .check-directions li:nth-child(2) i { background: #ba7b37; }
+    @media (prefers-reduced-motion: no-preference) {
+      .check-reply:not([hidden]), .check-note:not([hidden]),
+      .answer-check[data-stage="3"] .check-kpi strong { animation: chat-appear .35s ease-out both; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .check-source .sales-filters dd { transition: none; }
     }
     .composer { position: relative; margin-bottom: 1.95cqw; padding: 1cqw 1.05cqw 1cqw 1.5cqw; border: 1px solid #c8d3dc; border-radius: 1.6cqw;
       display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 1.1cqw; align-items: end;
@@ -707,6 +754,60 @@
         </div>
       </aside>
     </section>
+    <section class="slide answer-check" id="answer-check" aria-labelledby="answer-check-title" hidden>
+      <img class="brand" alt="Юкола-Инфо" width="523" height="166">
+      <h2 id="answer-check-title">Как проверить ответ агента?</h2>
+      <div class="check-windows">
+        <div class="chat-window check-chat">
+          <header class="chat-head">
+            <div class="assistant-mark" aria-hidden="true"><i class="spark large"></i><i class="spark small"></i></div>
+            <h2>ИИ-ассистент</h2>
+          </header>
+          <div class="check-conversation">
+            <div class="question-bubble">Какими были продажи с НДС в пределах Беларуси за сентябрь 2026 года?</div>
+            <div class="assistant-message" aria-live="polite">
+              <div class="assistant-mark" aria-hidden="true"><i class="spark large"></i><i class="spark small"></i></div>
+              <div class="assistant-copy">
+                <div class="check-reply" id="check-first-reply" hidden>
+                  <p>Продажи с НДС за сентябрь</p>
+                  <strong id="check-all-amount"></strong>
+                </div>
+                <p class="check-note" id="check-note" hidden>Выбраны все направления. В сумму вошёл экспорт.</p>
+                <div class="check-reply" id="check-corrected-reply" hidden>
+                  <p>Продажи с НДС в пределах Беларуси за сентябрь</p>
+                  <strong class="check-success" id="check-domestic-amount"></strong>
+                  <p class="check-success">Сумма совпадает с дашбордом при тех же фильтрах.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="sales-source check-source" aria-labelledby="check-source-title">
+          <header class="sales-topbar"><img id="check-superset-logo" alt="Apache Superset" width="239" height="62"><strong>Дашборды</strong><span>Диаграммы</span><span>Датасеты</span></header>
+          <div class="sales-dashboard">
+            <section class="sales-filters">
+              <h3>Фильтры и элементы управления</h3>
+              <dl>
+                <div><dt>Год</dt><dd>2026</dd></div>
+                <div><dt>Месяц</dt><dd>Сентябрь</dd></div>
+                <div><dt>Направление продаж</dt><dd id="check-filter-direction"></dd></div>
+              </dl>
+            </section>
+            <div class="sales-canvas">
+              <div class="sales-source-titlebar"><h3 id="check-source-title">Анализ продаж</h3></div>
+              <div class="sales-source-tabs"><span>Структура продаж</span><span>Динамика</span></div>
+              <div class="sales-source-body">
+                <p class="sales-breakdown check-kpi">Продажи с НДС, млн BYN<strong id="check-source-total"></strong></p>
+                <section class="sales-breakdown check-chart" aria-labelledby="check-chart-title">
+                  <h4 id="check-chart-title">Продажи по направлениям, млн BYN</h4>
+                  <ul class="check-directions" id="check-directions"></ul>
+                </section>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
     <section class="report-viewer" id="report-viewer" aria-label="Сводка за ноябрь 2026 года" hidden>
       <div class="report-toolbar"><a id="close-report" href="#summary">← К диалогу</a></div>
       <article class="report-paper" aria-labelledby="report-title">
@@ -919,11 +1020,12 @@
     const mondaySteps = [...monday.querySelectorAll('.monday-routes > section')];
     const salesIntro = document.getElementById('sales-demo-intro');
     const chat = document.getElementById('chat');
+    const answerCheck = document.getElementById('answer-check');
     const schedule = document.getElementById('schedule');
     const daily = document.getElementById('daily');
     const back = document.getElementById('back');
     const forward = document.getElementById('forward');
-    for (const slide of [pairing, dashboardQuestions, monday, salesIntro, chat, schedule, daily]) slide.querySelector('.brand').src = cover.querySelector('.brand').src;
+    for (const slide of [pairing, dashboardQuestions, monday, salesIntro, chat, answerCheck, schedule, daily]) slide.querySelector('.brand').src = cover.querySelector('.brand').src;
     // Superset dashboard 27, dataset 136 (rd60_anon.v_sales), August and September 2026.
     // Saved metrics sum_bu (BYN including VAT) and ves_kg1 (kg), from charts 457 and 460.
     const salesGroups = [
@@ -1068,6 +1170,36 @@
     get('sales-source-group-volume').textContent = septemberWeight;
     get('sales-source-price').textContent = moneyFormat.format(salesRevenue[1] / salesVolume[1]);
     get('sales-superset-logo').src = document.querySelector('.mcp-source img').src;
+    get('check-superset-logo').src = get('sales-superset-logo').src;
+    const domesticSales = salesDirections[0];
+    const domesticSeptemberTotal = salesMoney(domesticSales.revenue[1]);
+    get('check-all-amount').textContent = septemberTotal + ' млн BYN';
+    get('check-domestic-amount').textContent = domesticSeptemberTotal + ' млн BYN';
+    const checkDirections = get('check-directions');
+    const largestDirection = Math.max(...salesDirections.map(({revenue}) => revenue[1]));
+    for (const {label, revenue} of salesDirections) {
+      const direction = document.createElement('li');
+      const track = document.createElement('span');
+      track.className = 'check-track';
+      track.setAttribute('aria-hidden', 'true');
+      const bar = document.createElement('i');
+      bar.style.width = (100 * revenue[1] / largestDirection) + '%';
+      track.append(bar);
+      const amount = document.createElement('strong');
+      amount.textContent = salesMoney(revenue[1]);
+      direction.append(label, track, amount);
+      checkDirections.append(direction);
+    }
+    function showAnswerCheck(stage) {
+      const corrected = stage === 3;
+      answerCheck.dataset.stage = stage;
+      get('check-first-reply').hidden = stage === 0 || corrected;
+      get('check-note').hidden = stage !== 2;
+      get('check-corrected-reply').hidden = !corrected;
+      get('check-filter-direction').textContent = corrected ? domesticSales.label : 'Все направления';
+      get('check-source-total').textContent = corrected ? domesticSeptemberTotal : septemberTotal;
+      checkDirections.lastElementChild.hidden = corrected;
+    }
     const changePercent = new Intl.NumberFormat('ru-RU', {style: 'percent', maximumFractionDigits: 1});
     const changeFromAugust = totals => changePercent.format(salesDelta(totals) / totals[0]);
     const rankedSalesGroups = salesGroups.slice(0, -1).sort((first, second) => salesDelta(second.revenue) - salesDelta(first.revenue));
@@ -1193,7 +1325,7 @@
     }));
     const pages = [
       'cover', 'dashboard-agent', 'dashboard-questions', 'monday-question',
-      ...demoSlides.keys(), 'summary', 'schedule', 'daily'
+      ...demoSlides.keys(), 'answer-check', 'summary', 'schedule', 'daily'
     ];
     const summaryChat = {greeting: 'Какой отчёт подготовить?', question: summaryQuestion, reply: summaryReply};
 
@@ -1601,6 +1733,8 @@
         }
       }
       chat.hidden = view !== 'chat' && view !== 'summary';
+      answerCheck.hidden = page !== 'answer-check';
+      if (!answerCheck.hidden) showAnswerCheck(0);
       viewer.hidden = !reportOpen;
       deck.dataset.page = view;
       window.scrollTo(0, 0);
@@ -1665,6 +1799,10 @@
         if (chat.dataset.step !== 'answer') return;
         if (isDemoChat() && salesSource.hidden) return showDemoDashboard();
         if (isSummary() && !summaryOpened) return reportLink.click();
+      }
+      if (!answerCheck.hidden && Number(answerCheck.dataset.stage) < 3) {
+        showAnswerCheck(Number(answerCheck.dataset.stage) + 1);
+        return;
       }
       if (!schedule.hidden && schedulePreview.hidden) {
         if (activeScheduleDemo) return;
