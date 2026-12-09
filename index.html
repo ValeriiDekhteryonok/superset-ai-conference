@@ -223,10 +223,11 @@
     .sales-demo-intro h2 { margin: 2.2cqw 0 0; font-size: 4.25cqw; line-height: 1.06; letter-spacing: -.05em; }
     .sales-demo-topics { margin-top: 2.4cqw; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25cqw; }
     .sales-demo-topics article {
-      display: grid; grid-template-rows: auto 1fr auto; gap: .75cqw; padding: 1.7cqw 2cqw; min-height: 11cqw;
+      display: grid; align-content: center; gap: .75cqw; padding: 1.7cqw 2cqw; min-height: 11cqw;
       border: 1px solid #cbd9df; border-radius: .82cqw; background: #fff;
     }
-    .sales-demo-topics article:focus-within, .sales-demo-topics article:hover { border-color: #9dc5ce; background: #edf6f6; }
+    .sales-demo-topics article[aria-current="true"] { border-color: #138091; background: #e5f4f4; box-shadow: inset .32cqw 0 #138091; }
+    .sales-demo-topics article[aria-current="true"] h3 { color: #075d70; }
     .sales-demo-topics h3 { margin: 0; font-size: 2.22cqw; line-height: 1.15; letter-spacing: -.03em; }
     .sales-demo-topics p { margin: 0; max-width: none; font-size: 1.72cqw; }
     .sales-demo-action {
@@ -243,7 +244,6 @@
     .chat-head h2 { margin: 0; font-size: 1.5cqw; font-weight: 650; letter-spacing: -.03em; }
     .chat-head h2:focus { outline: none; }
     .chat-topic { color: #455970; font-size: 1.07cqw; line-height: 1.25; }
-    .chat-topics-button { margin-left: auto; white-space: nowrap; }
     .chat-window .assistant-mark { width: 2.25cqw; height: 2.25cqw; flex: none; margin: 0; }
     .conversation, .composer { width: 67cqw; margin-inline: auto; }
     .conversation { min-height: 0; display: grid; }
@@ -605,22 +605,18 @@
       <img class="brand" alt="Юкола-Инфо" width="523" height="166">
       <h2 id="sales-demo-title">Вопросы к данным обычным языком</h2>
       <div class="sales-demo-topics">
-        <article>
+        <article data-demo-topic="sales">
           <h3>Анализ продаж</h3>
           <p>Что изменилось в продажах за месяц?</p>
-          <button type="button" class="sales-demo-action" data-demo-topic="sales" aria-label="Показать диалог об анализе продаж">Показать диалог</button>
         </article>
-        <article>
+        <article data-demo-topic="plan">
           <h3>План-факт</h3><p>Где отклонение от плана продаж больше 5%?</p>
-          <button type="button" class="sales-demo-action" data-demo-topic="plan" aria-label="Показать диалог о выполнении плана">Показать диалог</button>
         </article>
-        <article>
+        <article data-demo-topic="profitability">
           <h3>Рентабельность</h3><p>У каких товарных групп снизилась рентабельность?</p>
-          <button type="button" class="sales-demo-action" data-demo-topic="profitability" aria-label="Показать диалог о рентабельности">Показать диалог</button>
         </article>
-        <article>
+        <article data-demo-topic="receivables">
           <h3>Просроченная дебиторка</h3><p>У кого самая большая просрочка свыше 30 дней?</p>
-          <button type="button" class="sales-demo-action" data-demo-topic="receivables" aria-label="Показать диалог о просроченной дебиторке">Показать диалог</button>
         </article>
       </div>
     </section>
@@ -631,7 +627,6 @@
           <div class="assistant-mark" aria-hidden="true"><i class="spark large"></i><i class="spark small"></i></div>
           <h2 id="chat-title" tabindex="-1">ИИ-ассистент</h2>
           <span class="chat-topic" id="chat-topic" hidden></span>
-          <button type="button" class="sales-demo-action chat-topics-button" id="chat-back-to-topics" hidden>К вопросам</button>
         </header>
         <div class="conversation">
           <div class="greeting" id="greeting">Чем могу помочь?</div>
@@ -842,7 +837,7 @@
       </article>
     </section>
     <nav class="navigation" aria-label="Управление презентацией">
-      <span class="count" aria-live="polite">1 / 8</span>
+      <span class="count" aria-live="polite"></span>
       <button id="back" type="button" aria-label="Предыдущий слайд" title="Предыдущий слайд" disabled><i class="chevron" aria-hidden="true"></i></button>
       <button id="forward" type="button" aria-label="Следующий слайд" title="Следующий слайд"><i class="chevron" aria-hidden="true"></i></button>
     <button class="fullscreen" id="fullscreen" type="button" aria-label="На весь экран" title="На весь экран" hidden>
@@ -926,7 +921,6 @@
     const chat = document.getElementById('chat');
     const schedule = document.getElementById('schedule');
     const daily = document.getElementById('daily');
-    const pages = ['cover', 'dashboard-agent', 'dashboard-questions', 'monday-question', 'chat', 'summary', 'schedule', 'daily'];
     const back = document.getElementById('back');
     const forward = document.getElementById('forward');
     for (const slide of [pairing, dashboardQuestions, monday, salesIntro, chat, schedule, daily]) slide.querySelector('.brand').src = cover.querySelector('.brand').src;
@@ -1189,7 +1183,18 @@
         }
       }
     };
-    const demoOrder = Object.keys(demoTopics);
+    const demoCards = Array.from(salesIntro.querySelectorAll('[data-demo-topic]'));
+    const demoSlides = new Map(demoCards.flatMap((card, index) => {
+      const { demoTopic: topic } = card.dataset;
+      return [
+        [index === 0 ? 'chat' : `questions-${topic}`, {topic, view: 'sales-demo-intro'}],
+        [`chat-${topic}`, {topic, view: 'chat'}]
+      ];
+    }));
+    const pages = [
+      'cover', 'dashboard-agent', 'dashboard-questions', 'monday-question',
+      ...demoSlides.keys(), 'summary', 'schedule', 'daily'
+    ];
     const summaryChat = {greeting: 'Какой отчёт подготовить?', question: summaryQuestion, reply: summaryReply};
 
     const dailySales = {plan: 45, actual: 38, gapInRetail: 6};
@@ -1212,8 +1217,6 @@
     const caseAnswer = get('case-answer');
     const caseCheck = get('case-check');
     const chatTopic = get('chat-topic');
-    const backToTopics = get('chat-back-to-topics');
-    let activeTopic = demoOrder[0];
     const scheduleForm = get('schedule-form');
     const schedulePrompt = get('schedule-prompt');
     const scheduleDate = get('schedule-date');
@@ -1381,23 +1384,10 @@
       cueScheduleStep();
       schedulePreview.focus({preventScroll:true});
     });
-    const isDemoChat = () => pages[activeSlide] === 'chat';
+    const isDemoChat = () => deck.dataset.page === 'chat';
     const isSummary = () => pages[activeSlide] === 'summary';
-    const currentChat = () => isSummary() ? summaryChat : demoTopics[activeTopic];
+    const currentChat = () => demoTopics[demoSlides.get(pages[activeSlide])?.topic] ?? summaryChat;
     let summaryOpened = false;
-    function openDemoChat(topic) {
-      activeTopic = topic;
-      salesIntro.hidden = true;
-      chat.hidden = false;
-      resetChat();
-      get('chat-title').focus({preventScroll:true});
-    }
-    function openDemoTopics() {
-      salesIntro.hidden = false;
-      chat.hidden = true;
-      resetChat();
-      salesIntro.querySelector(`[data-demo-topic="${activeTopic}"]`).focus({preventScroll:true});
-    }
     function setColumnHeadings(row, columns) {
       row.replaceChildren(...columns.map(title => {
         const heading = document.createElement('th');
@@ -1462,7 +1452,7 @@
       }));
       tabs.hidden = dashboard.tabs.length === 0;
       get('sales-source-title').textContent = dashboard.title;
-      const isSales = activeTopic === 'sales';
+      const isSales = currentChat() === demoTopics.sales;
       const caseBody = get('case-dashboard-body');
       get('sales-dashboard-body').hidden = !isSales;
       caseBody.hidden = isSales;
@@ -1487,7 +1477,6 @@
       salesMatch.hidden = true;
       const scenario = currentChat();
       chatTopic.hidden = !isDemoChat();
-      backToTopics.hidden = !isDemoChat();
       chatTopic.textContent = scenario.title ?? '';
       get('greeting').textContent = scenario.greeting ?? 'Чем могу помочь?';
       get('question-bubble').textContent = scenario.question;
@@ -1578,7 +1567,7 @@
       const scenario = currentChat();
       replyParts.forEach((part, i) => { part.textContent = scenario.reply[i]; });
       reportLink.hidden = !isSummary();
-      salesAnswer.hidden = !isDemoChat() || activeTopic !== 'sales';
+      salesAnswer.hidden = !isDemoChat() || scenario !== demoTopics.sales;
       if (isDemoChat() && scenario.rows) showCaseAnswer(scenario);
     }
     function showPage() {
@@ -1588,6 +1577,8 @@
       const pageId = reportOpen ? 'summary' : mcpOpen ? 'monday-question' : location.hash.slice(1);
       activeSlide = Math.max(0, pages.indexOf(pageId));
       const page = pages[activeSlide];
+      const demoSlide = demoSlides.get(page);
+      const view = reportOpen ? 'report' : demoSlide?.view ?? page;
       if (page !== 'schedule' && activeScheduleDemo) {
         stopScheduleDemo(true);
         updateSchedule();
@@ -1603,11 +1594,15 @@
         updateSchedule();
       }
       daily.hidden = page !== 'daily';
-      if (page === 'chat') activeTopic = demoOrder[0];
-      salesIntro.hidden = page !== 'chat';
-      chat.hidden = reportOpen || page !== 'summary';
+      salesIntro.hidden = view !== 'sales-demo-intro';
+      if (!salesIntro.hidden) {
+        for (const card of demoCards) {
+          card.setAttribute('aria-current', String(card.dataset.demoTopic === demoSlide.topic));
+        }
+      }
+      chat.hidden = view !== 'chat' && view !== 'summary';
       viewer.hidden = !reportOpen;
-      deck.dataset.page = reportOpen ? 'report' : page;
+      deck.dataset.page = view;
       window.scrollTo(0, 0);
       back.disabled = activeSlide === 0;
       forward.hidden = activeSlide === pages.length - 1;
@@ -1664,16 +1659,11 @@
           return;
         }
       }
-      if (!salesIntro.hidden) return openDemoChat(demoOrder[0]);
       if (!chat.hidden) {
         if (chat.dataset.step === 'empty') return typeQuestion();
         if (chat.dataset.step === 'ready') return sendQuestion();
         if (chat.dataset.step !== 'answer') return;
-        if (isDemoChat()) {
-          if (salesSource.hidden) return showDemoDashboard();
-          const nextTopic = demoOrder[demoOrder.indexOf(activeTopic) + 1];
-          if (nextTopic) return openDemoChat(nextTopic);
-        }
+        if (isDemoChat() && salesSource.hidden) return showDemoDashboard();
         if (isSummary() && !summaryOpened) return reportLink.click();
       }
       if (!schedule.hidden && schedulePreview.hidden) {
@@ -1693,10 +1683,6 @@
       if (!finishActiveStep()) nextSlide();
     };
     action.onclick = advance;
-    for (const button of salesIntro.querySelectorAll('[data-demo-topic]')) {
-      button.onclick = () => openDemoChat(button.dataset.demoTopic);
-    }
-    backToTopics.onclick = openDemoTopics;
     salesCheck.onclick = caseCheck.onclick = showDemoDashboard;
     deck.addEventListener('click', event => {
       if (event.target.closest('nav, button, a, .report-viewer') || window.getSelection()?.toString()) return;
