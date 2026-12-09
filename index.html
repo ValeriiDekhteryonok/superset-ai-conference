@@ -313,8 +313,9 @@
     .case-answer .sales-demo-action { font-size: 1.18cqw; }
     .case-answer tbody tr:nth-child(even) { background: #f8fafb; }
     .case-answer tbody th { width: auto; }
-    #chat[data-compare]:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1.09fr) minmax(0, 1fr); gap: 1.45cqw; }
-    #chat[data-compare] .conversation { width: auto; margin-inline: 1cqw; }
+    #chat[data-compare]:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.13fr); gap: 3.1cqw; }
+    #chat[data-compare] .chat-window { grid-template-columns: minmax(0,1fr); }
+    #chat[data-compare] .conversation { width: auto; min-width: 0; margin-inline: 1cqw; }
     #chat[data-compare] .thread { padding-top: 1cqw; }
     #chat[data-compare] .question-bubble { font-size: 1.22cqw; padding: .67cqw .85cqw; }
     #chat[data-compare] .assistant-message { gap: .52cqw; }
@@ -323,6 +324,7 @@
     #chat[data-compare] .sales-answer table { font-size: 1.27cqw; }
     #chat[data-compare] .sales-answer caption { font-size: 1.19cqw; }
     #chat[data-compare] .sales-answer :is(th,td) { padding: .47cqw .43cqw; }
+    #chat[data-compare] .sales-answer thead th { white-space: normal; }
     #chat[data-compare] #sales-table-total { color: #0c6466; text-decoration: underline; text-underline-offset: .15em; }
     .sales-source {
       display: grid; grid-template-rows: auto minmax(0,1fr); overflow: hidden;
@@ -360,24 +362,40 @@
     .sales-breakdown thead { background: #fafafa; }
     .sales-breakdown tbody tr:nth-child(even) { background: #fafafa; }
     .sales-breakdown tfoot { background: #f0f7f8; font-weight: 650; }
-    #sales-source .sales-dashboard { display: block; }
-    #sales-source .sales-source-titlebar h2 { font-size: 1.85cqw; }
-    #sales-source .sales-filters { padding: .8cqw; border: 0; border-top: 1px solid #e2e4e7; }
-    #sales-source .sales-filters dl { display: flex; flex-wrap: wrap; gap: .55cqw; }
-    #sales-source .sales-filters dl div { display: flex; align-items: center; gap: .48cqw; padding: .4cqw .62cqw; border: 1px solid #c8dce2; border-radius: .42cqw; background: #eef7f9; }
-    #sales-source .sales-filters :is(dt,dd) { margin: 0; font-size: 1.27cqw; }
-    #sales-source .sales-filters dd { display: block; padding: 0; border: 0; color: #075d70; font-weight: 700; }
-    #sales-source .sales-filters dd::after { content: none; }
-    #sales-source .sales-source-body { padding: .82cqw; gap: .8cqw; }
-    #sales-source .sales-kpis { grid-template-columns: repeat(auto-fit,minmax(9.2cqw,1fr)); gap: .58cqw; }
-    #sales-source .sales-kpis p { padding: .63cqw .75cqw; font-size: 1.23cqw; }
-    #sales-source .sales-kpis strong { font-size: 2.15cqw; }
-    #sales-source .sales-breakdown h3 { font-size: 1.4cqw; }
-    #sales-source .sales-breakdown table { font-size: 1.24cqw; }
-    #sales-source .sales-breakdown :is(th,td) { padding: .46cqw .4cqw; }
-    .deck[data-page="chat"] .reply .sales-match { margin-top: .23cqw; font-size: 1.06cqw; font-weight: 650; color: #0c6466; }
+    .sales-source .sales-dashboard { display: grid; grid-template-columns: 10.8cqw minmax(0,1fr); background: #f4f5f8; }
+    .sales-source .sales-source-titlebar { padding: .84cqw .86cqw; border-bottom: 1px solid #ccdce9; background: #e4effb; }
+    .sales-source .sales-source-titlebar :is(h2,h3) { margin: 0; font-size: 1.57cqw; line-height: 1.1; color: #154e78; }
+    .sales-source .sales-filters { padding: .82cqw .64cqw; border-right: 1px solid #dfe4eb; background: #fff; }
+    .sales-source .sales-filters h4 { margin: 0 0 .76cqw; color: #21394f; font-size: 1.03cqw; line-height: 1.25; }
+    .sales-source .sales-filters dl { display: grid; gap: .65cqw; }
+    .sales-source .sales-filters dt { margin-bottom: .28cqw; font-size: 1.02cqw; }
+    .sales-source .sales-filters dd { padding: .33cqw .42cqw; font-size: 1.07cqw; overflow-wrap: anywhere; }
+    .sales-source-tabs { display: flex; flex-wrap: wrap; gap: .3cqw .8cqw; padding: .2cqw .8cqw 0; border-bottom: 1px solid #dfe4eb; }
+    .sales-source-tabs span { display: block; padding: .47cqw .17cqw; color: #3d4c5c; font-size: 1cqw; line-height: 1.18; }
+    .sales-source-tabs span:first-child { border-bottom: 2px solid #168293; color: #0c6575; font-weight: 700; }
+    .sales-source .sales-source-body { padding: .7cqw; gap: .72cqw; }
+    .sales-source .sales-kpis { grid-template-columns: repeat(auto-fit,minmax(9cqw,1fr)); gap: .54cqw; }
+    .sales-source .sales-kpis p { padding: .62cqw .64cqw; font-size: 1.1cqw; background: #fff; }
+    .sales-source .sales-kpis strong { margin-top: .46cqw; font-size: 1.65cqw; color: #263d4f; text-align: center; }
+    .sales-source .sales-breakdown h3 { font-size: 1.22cqw; }
+    .sales-source .sales-breakdown table { font-size: 1.1cqw; }
+    .sales-source .sales-breakdown :is(th,td) { padding: .38cqw .34cqw; }
+    .sales-source .dashboard-match { outline: 2px solid #168293; outline-offset: -2px; background: #eaf8f8; }
+    .sales-source .sales-kpis .dashboard-match { background: #f3fbfb; }
+    .deck[data-page="chat"] .reply .comparison-value {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+      gap: .15cqw .64cqw; margin: 0 0 .58cqw; padding: .42cqw .68cqw;
+      border: 1px solid #489eab; border-radius: .45cqw; background: #edf9f8;
+      color: #0d5f6c; font-size: 1.17cqw; line-height: 1.3;
+    }
+    .deck[data-page="chat"] .reply .comparison-value[hidden] { display: none; }
+    .comparison-value strong { white-space: nowrap; font-size: 1.42cqw; font-variant-numeric: tabular-nums; }
+    .comparison-arrow { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+    .comparison-arrow[hidden] { display: none; }
+    .comparison-arrow path { fill: none; stroke: #087c86; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
     @media (prefers-reduced-motion: no-preference) {
-      #sales-source:not([hidden]) { animation: chat-appear .35s ease-out both; }
+      .comparison-arrow:not([hidden]) { animation: compare-in .32s ease-out both; }
+      @keyframes compare-in { from { opacity: 0; } to { opacity: 1; } }
     }
     .answer-check {
       padding: 3.8cqw 5.2cqw 6.8cqw; display: grid; grid-template-rows: auto auto minmax(0,1fr); gap: 1.65cqw;
@@ -385,7 +403,7 @@
     }
     .answer-check [hidden] { display: none; }
     .answer-check > h2 { margin: 0; font-size: 4.25cqw; line-height: 1.06; letter-spacing: -.05em; }
-    .check-windows { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.12fr); gap: 1.35cqw; }
+    .check-windows { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.22fr); gap: 3.1cqw; }
     .check-chat { grid-template-rows: auto minmax(0,1fr); }
     .check-conversation { display: grid; align-content: start; gap: 1.65cqw; padding: 1.5cqw; }
     .check-conversation .question-bubble { max-width: 34cqw; font-size: 1.58cqw; }
@@ -399,31 +417,18 @@
       margin: 1.15cqw 0 0; padding: .8cqw 1cqw; border-left: .22cqw solid #ab6117;
       border-radius: .25cqw; background: #fff3e1; color: #713e0e; font-size: 1.35cqw; line-height: 1.35;
     }
-    .check-source .sales-dashboard { display: block; }
-    .check-source .sales-filters { padding: .82cqw 1cqw; border: 0; border-top: 1px solid #e2e4e7; }
-    .check-source .sales-filters dl { display: flex; align-items: stretch; gap: .9cqw; }
-    .check-source .sales-filters dl div:last-child { flex: 1; }
-    .check-source .sales-filters dt { font-size: 1.22cqw; }
-    .check-source .sales-filters dd {
-      font-size: 1.42cqw; padding: .43cqw .64cqw; transition: background-color .3s ease, box-shadow .3s ease;
-    }
     .check-source #check-filter-direction { font-weight: 700; color: #183c50; }
     .answer-check[data-stage="2"] #check-filter-direction { background: #fff3e1; border-color: #b77832; box-shadow: 0 0 0 .16cqw #d3924440; }
     .answer-check[data-stage="3"] #check-filter-direction { background: #e5f4f4; border-color: #138091; box-shadow: 0 0 0 .16cqw #13809120; }
-    .check-source .sales-source-titlebar { padding: 1cqw 1cqw .7cqw; }
-    .check-source .sales-source-titlebar h3 { margin: 0; font-size: 1.75cqw; line-height: 1.16; }
-    .check-source .sales-source-body { padding: .9cqw; gap: .75cqw; }
+    #check-corrected-reply { padding: .76cqw .9cqw; border: 1px solid #489eab; border-radius: .48cqw; background: #edf9f8; }
     .check-kpi { padding: .75cqw 1cqw; margin: 0; max-width: none; font-size: 1.35cqw; }
     .check-kpi strong { display: block; margin-top: .2cqw; color: #087586; font-size: 3cqw; line-height: 1.08; }
     .check-chart { padding: .94cqw 1cqw 1.1cqw; }
     .check-chart h4 { margin: 0 0 .85cqw; font-size: 1.21cqw; font-weight: 650; }
-    .check-directions { margin: 0; padding: 0; list-style: none; display: grid; gap: .8cqw; }
-    .check-directions li { display: grid; grid-template-columns: 9.2cqw minmax(0,1fr) auto; gap: .55cqw; align-items: center; font-size: 1.27cqw; }
-    .check-directions strong { font-variant-numeric: tabular-nums; min-width: 3.5cqw; text-align: right; }
-    .check-track { height: .63cqw; background: #eaf0f2; border-radius: .19cqw; }
-    .check-track i { display: block; height: 100%; background: #298da0; border-radius: inherit; }
-    .check-directions li:nth-child(2) i { background: #8da3b3; }
-    .answer-check[data-stage="2"] .check-directions li:nth-child(2) i { background: #ba7b37; }
+    .answer-check[data-stage="2"] #check-directions tr:last-child { background: #fff3e1; }
+    .ageing-chart { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .6cqw; justify-items: stretch; margin: .72cqw 0 0; padding: 0; list-style: none; }
+    .ageing-chart li { display: grid; grid-template-rows: 1.15cqw 5.5cqw auto; align-items: end; justify-items: center; gap: .25cqw; color: #42526a; font-size: 1.01cqw; font-variant-numeric: tabular-nums; }
+    .ageing-chart i { width: 35%; height: max(2px,var(--height)); background: #bf7486; border-radius: .16cqw .16cqw 0 0; }
     @media (prefers-reduced-motion: no-preference) {
       .check-reply:not([hidden]), .check-note:not([hidden]),
       .answer-check[data-stage="3"] .check-kpi strong { animation: chat-appear .35s ease-out both; }
@@ -871,6 +876,7 @@
               <div class="assistant-copy">
                 <div class="work-status" id="work-status" role="status">Думает<span class="thinking-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
                 <div class="reply" id="reply" aria-live="polite" aria-atomic="true" hidden>
+                  <p class="comparison-value" id="chat-match-value" hidden><span></span><strong></strong></p>
                   <p><strong id="answer-lead"></strong></p><p id="answer-detail"></p>
                   <div class="sales-answer" id="sales-answer" hidden>
                     <table id="sales-answer-table">
@@ -880,7 +886,6 @@
                       <tfoot><tr><th scope="row">Итого</th><td id="sales-table-before"></td><td id="sales-table-total"></td><td id="sales-table-change"></td></tr></tfoot>
                     </table>
                     <button class="sales-demo-action" id="sales-check" type="button">Сверить итог с дашбордом</button>
-                    <p class="sales-match" id="sales-match" role="status" hidden>Итог по продажам совпадает с дашбордом</p>
                   </div>
                   <div class="sales-answer case-answer" id="case-answer" hidden>
                     <table>
@@ -906,16 +911,20 @@
       <aside class="sales-source" id="sales-source" aria-labelledby="sales-source-title" hidden>
         <header class="sales-topbar"><img id="sales-superset-logo" alt="Apache Superset" width="239" height="62"><strong>Дашборд</strong></header>
         <div class="sales-dashboard">
+          <section class="sales-filters" aria-label="Фильтры">
+            <h4>Фильтры и элементы управления</h4>
+            <dl id="demo-dashboard-filters"></dl>
+          </section>
           <div class="sales-canvas">
             <div class="sales-source-titlebar"><h2 id="sales-source-title"></h2></div>
-            <section class="sales-filters" aria-label="Фильтры"><dl id="demo-dashboard-filters"></dl></section>
+            <div class="sales-source-tabs" id="demo-dashboard-tabs" hidden></div>
             <div class="sales-source-body" id="sales-dashboard-body">
               <div class="sales-kpis">
-                <p class="dashboard-match">Продажи с НДС, млн BYN<strong id="sales-source-total"></strong></p>
-                <p>Вес, т<strong id="sales-source-volume"></strong></p>
+                <p class="dashboard-match">Продажи с НДС (в учете), BYN<strong id="sales-source-total"></strong></p>
+                <p>Вес, кг<strong id="sales-source-volume"></strong></p>
               </div>
               <section class="sales-breakdown" aria-labelledby="sales-breakdown-title">
-                <h3 id="sales-breakdown-title">Продажи по номенклатурным группам</h3>
+                <h3 id="sales-breakdown-title">Продажи — номенклатурная группа, уровень 2</h3>
                 <table>
                   <thead><tr><th scope="col">Группа</th><th scope="col">Млн BYN</th><th scope="col">Вес, т</th></tr></thead>
                   <tbody id="sales-source-rows"></tbody>
@@ -927,6 +936,7 @@
           </div>
         </div>
       </aside>
+      <svg class="comparison-arrow" id="chat-comparison-arrow" aria-hidden="true" hidden><path></path></svg>
     </section>
     <section class="slide answer-check" id="answer-check" aria-labelledby="answer-check-title" hidden>
       <img class="brand" alt="Юкола-Инфо" width="523" height="166">
@@ -959,25 +969,32 @@
         <aside class="sales-source check-source" aria-labelledby="check-source-title">
           <header class="sales-topbar"><img id="check-superset-logo" alt="Apache Superset" width="239" height="62"><strong>Дашборд</strong></header>
           <div class="sales-dashboard">
+            <section class="sales-filters" aria-label="Фильтры">
+              <h4>Фильтры и элементы управления</h4>
+              <dl>
+                <div><dt>Год</dt><dd>2026</dd></div>
+                <div><dt>Месяц</dt><dd>Сентябрь</dd></div>
+                <div><dt>Направление продаж</dt><dd id="check-filter-direction"></dd></div>
+              </dl>
+            </section>
             <div class="sales-canvas">
-              <div class="sales-source-titlebar"><h3 id="check-source-title">Анализ продаж</h3></div>
-              <section class="sales-filters" aria-label="Фильтры">
-                <dl>
-                  <div><dt>Период</dt><dd>Сентябрь 2026</dd></div>
-                  <div><dt>Направление продаж</dt><dd id="check-filter-direction"></dd></div>
-                </dl>
-              </section>
+              <div class="sales-source-titlebar"><h3 id="check-source-title">[Демо] Анализ продаж</h3></div>
+              <div class="sales-source-tabs"><span>Структура продаж</span><span>Динамика</span></div>
               <div class="sales-source-body">
-                <p class="sales-breakdown check-kpi">Продажи с НДС, млн BYN<strong id="check-source-total"></strong></p>
+                <p class="sales-breakdown check-kpi">Продажи с НДС (в учете), BYN<strong id="check-source-total"></strong></p>
                 <section class="sales-breakdown check-chart" aria-labelledby="check-chart-title">
-                  <h4 id="check-chart-title">Продажи по направлениям, млн BYN</h4>
-                  <ul class="check-directions" id="check-directions"></ul>
+                  <h4 id="check-chart-title">Продажи по направлениям</h4>
+                  <table>
+                    <thead><tr><th scope="col">Направление продаж</th><th scope="col">Продажи, BYN</th></tr></thead>
+                    <tbody id="check-directions"></tbody>
+                  </table>
                 </section>
               </div>
             </div>
           </div>
         </aside>
       </div>
+      <svg class="comparison-arrow" id="check-comparison-arrow" aria-hidden="true" hidden><path></path></svg>
     </section>
     <section class="slide conference-slide" id="plan-gap" aria-labelledby="plan-gap-title" hidden>
       <img class="brand" alt="Юкола-Инфо" width="523" height="166">
@@ -1617,34 +1634,24 @@
       addSalesRow(salesSourceRows, label, [salesMoney(revenue[1]), salesTonnes(volume[1])]);
     }
     const septemberTotal = salesMoney(salesRevenue[1]);
+    const septemberRevenueBYN = fmt.format(Math.round(salesRevenue[1]));
     const septemberWeight = salesTonnes(salesVolume[1]);
     get('sales-table-before').textContent = salesMoney(salesRevenue[0]);
     get('sales-table-total').textContent = septemberTotal;
     get('sales-table-change').textContent = signedSalesMoney(salesDelta(salesRevenue));
-    get('sales-source-total').textContent = septemberTotal;
+    get('sales-source-total').textContent = septemberRevenueBYN;
     get('sales-source-group-total').textContent = septemberTotal;
-    get('sales-source-volume').textContent = septemberWeight;
+    get('sales-source-volume').textContent = fmt.format(Math.round(salesVolume[1]));
     get('sales-source-group-volume').textContent = septemberWeight;
     get('sales-superset-logo').src = document.querySelector('.mcp-source img').src;
     get('check-superset-logo').src = get('sales-superset-logo').src;
     const domesticSales = salesDirections[0];
-    const domesticSeptemberTotal = salesMoney(domesticSales.revenue[1]);
-    get('check-all-amount').textContent = septemberTotal + ' млн BYN';
-    get('check-domestic-amount').textContent = domesticSeptemberTotal + ' млн BYN';
+    const domesticSeptemberTotal = fmt.format(Math.round(domesticSales.revenue[1]));
+    get('check-all-amount').textContent = septemberRevenueBYN + ' BYN';
+    get('check-domestic-amount').textContent = domesticSeptemberTotal + ' BYN';
     const checkDirections = get('check-directions');
-    const largestDirection = Math.max(...salesDirections.map(({revenue}) => revenue[1]));
     for (const {label, revenue} of salesDirections) {
-      const direction = document.createElement('li');
-      const track = document.createElement('span');
-      track.className = 'check-track';
-      track.setAttribute('aria-hidden', 'true');
-      const bar = document.createElement('i');
-      bar.style.width = (100 * revenue[1] / largestDirection) + '%';
-      track.append(bar);
-      const amount = document.createElement('strong');
-      amount.textContent = salesMoney(revenue[1]);
-      direction.append(label, track, amount);
-      checkDirections.append(direction);
+      addSalesRow(checkDirections, label, [fmt.format(Math.round(revenue[1]))]);
     }
     function showAnswerCheck(stage) {
       const corrected = stage === 3;
@@ -1653,8 +1660,11 @@
       get('check-note').hidden = stage !== 2;
       get('check-corrected-reply').hidden = !corrected;
       get('check-filter-direction').textContent = corrected ? domesticSales.label : 'Все направления';
-      get('check-source-total').textContent = corrected ? domesticSeptemberTotal : septemberTotal;
+      get('check-source-total').textContent = corrected ? domesticSeptemberTotal : septemberRevenueBYN;
+      get('check-source-total').parentElement.classList.toggle('dashboard-match', corrected);
       checkDirections.lastElementChild.hidden = corrected;
+      get('check-comparison-arrow').toggleAttribute('hidden', !corrected);
+      if (corrected) drawComparisonArrows();
     }
     const changePercent = new Intl.NumberFormat('ru-RU', {style: 'percent', maximumFractionDigits: 1});
     const changeFromAugust = totals => changePercent.format(salesDelta(totals) / totals[0]);
@@ -1669,6 +1679,7 @@
     const replyParts = [get('answer-lead'), get('answer-detail')];
     // Superset dashboard 29, dataset 137. September 2026, saved BYN plan and actual metrics.
     const septemberPlan = {plan: 112694550, actual: 62711737.23};
+    const septemberGap = fmt.format(Math.round(septemberPlan.plan - septemberPlan.actual));
     const septemberAttainment = changePercent.format(septemberPlan.actual / septemberPlan.plan);
     const marginPlan = 31;
     const marginFactors = [['Цена сырья', -1.2], ['Скидки', -0.8], ['Списания и брак', -0.3], ['Структура продаж', -0.2]];
@@ -1733,9 +1744,11 @@
         title: 'Анализ продаж',
         question,
         reply: replyLines,
+        match: ['Продажи с НДС за сентябрь', septemberRevenueBYN + ' BYN'],
         dashboard: {
           title: '[Демо] Анализ продаж',
-          filters: [['Период', 'Сентябрь 2026'], ['Направление', 'Все']]
+          filters: [['Год', '2026'], ['Месяц', 'Сентябрь'], ['Направление продаж', 'Все']],
+          tabs: ['Структура продаж', 'Динамика', 'Продажи детально']
         }
       },
       plan: {
@@ -1747,16 +1760,18 @@
           'Отклонение больше 5% у 31 группы с ненулевым планом. Ниже три крупнейших отклонения по сумме.'
         ],
         caption: 'Продажи с НДС, млн BYN',
+        match: ['Отклонение от плана', '−' + septemberGap + ' BYN'],
         columns: ['Товарная группа', 'План', 'Факт', 'Отклонение, млн', 'Отклонение, %'],
         rows: planGroups.map(([group, plan, actual]) => [group, salesMoney(plan), salesMoney(actual), signedSalesMoney(actual - plan), signedPercent.format((actual - plan) / plan)]),
         dashboard: {
           title: '[Демо] План - Факт',
-          filters: [['Период', 'Сентябрь 2026'], ['Направление', 'Все']],
-          metrics: [['Выполнение плана', septemberAttainment, true], ['План, млн BYN', salesMoney(septemberPlan.plan)], ['Факт, млн BYN', salesMoney(septemberPlan.actual)]],
+          filters: [['Год', '2026'], ['Месяц', 'Сентябрь'], ['Направление продаж', 'Все']],
+          tabs: ['В стоимостном выражении (BYN)', 'Все направления'],
+          metrics: [['Выполнение плана', '−' + septemberGap + ' (' + Math.round(100 * septemberPlan.actual / septemberPlan.plan) + '%) ▼', true]],
           table: {
-            title: 'План-факт по товарным группам, млн BYN',
-            columns: ['Товарная группа', 'План', 'Факт'],
-            rows: planGroups.map(([group, plan, actual]) => [group, salesMoney(plan), salesMoney(actual)])
+            title: 'Выполнение плана — номенклатурная группа, уровень 2',
+            columns: ['Группа, ур. 2', 'Факт, BYN', 'Отклонение, BYN'],
+            rows: planGroups.map(([group, plan, actual]) => [group, fmt.format(Math.round(actual)), signed(Math.round(actual - plan))])
           }
         }
       },
@@ -1768,14 +1783,16 @@
           'Общая рентабельность выросла с ' + changePercent.format(-0.0046190194) + ' до ' + augustProfitability + '.'
         ],
         caption: 'Рентабельность по метрике дашборда',
+        match: ['Общая рентабельность за август', augustProfitability],
         columns: ['Товарная группа', 'Июль', 'Август', 'Изм., п. п.'],
         rows: profitabilityGroups.map(([group, july, august]) => [group, changePercent.format(july), changePercent.format(august), pointsFormat.format((august - july) * 100)]),
         dashboard: {
           title: '[Демо] Рентабельность',
-          filters: [['Период', 'Август 2026'], ['Направление', 'Все']],
-          metrics: [['Общая рентабельность', augustProfitability, true]],
+          filters: [['Год', '2026'], ['Месяц', 'Август'], ['Направление продаж', 'Все']],
+          tabs: ['Обзор', 'Распределение по группам', 'Динамика'],
+          metrics: [['Рентабельность', augustProfitability, true]],
           table: {
-            title: 'Рентабельность по номенклатурным группам',
+            title: 'По номенклатурным группам',
             columns: ['Товарная группа', 'Прибыль, BYN', 'Рентаб., %'],
             rows: profitabilityGroups.map(([group, , august, profit]) => [group, decimalFormat.format(profit), changePercent.format(august)])
           }
@@ -1789,19 +1806,14 @@
           'На крупнейшего должника приходится ' + changePercent.format(debtors[0] / overdueTotal) + ' суммы. Названия обезличены для показа.'
         ],
         caption: 'Просрочка свыше 30 дней на 31 августа 2026 года',
+        match: ['Просрочка свыше 30 дней', fmt.format(overdueTotal) + ' руб.'],
         columns: ['Контрагент', 'Сумма, руб.'],
         rows: debtors.map((amount, index) => ['Контрагент ' + (index + 1), decimalFormat.format(amount)]),
         dashboard: {
-          title: '[Демо] Просроченная дебиторка',
-          filters: [['На дату', '31.08.2026'], ['Контрагент', 'Все']],
-          metrics: [['Просрочка свыше 30 дней, руб.', decimalFormat.format(overdueTotal), true]],
-          table: {
-            title: 'Возраст просроченной задолженности',
-            columns: ['Дни просрочки', 'Сумма, руб.'],
-            rows: [['1-30', 1225696.42], ['31-60', overdueBuckets[0]], ['61-90', overdueBuckets[1]], ['90+', overdueBuckets[2]]]
-              .map(([range, amount]) => [range, decimalFormat.format(amount)]),
-            total: ['Свыше 30 дней', decimalFormat.format(overdueTotal)]
-          }
+          title: '[Демо] Просроченная дебиторская задолженность',
+          filters: [['Год, месяц', '2026_08'], ['Дата отчета', '2026-08-31'], ['Возраст задолженности', '31–60, 61–90, 90+ дней']],
+          metrics: [['ПДЗ, руб.', fmt.format(overdueTotal), true]],
+          ageing: [['31–60', overdueBuckets[0]], ['61–90', overdueBuckets[1]], ['90+', overdueBuckets[2]]]
         }
       }
     };
@@ -1851,7 +1863,9 @@
     const salesAnswer = get('sales-answer');
     const salesSource = get('sales-source');
     const salesCheck = get('sales-check');
-    const salesMatch = get('sales-match');
+    const matchValue = get('chat-match-value');
+    const chatArrow = get('chat-comparison-arrow');
+    const checkArrow = get('check-comparison-arrow');
     const caseAnswer = get('case-answer');
     const caseCheck = get('case-check');
     const chatTopic = get('chat-topic');
@@ -2040,7 +2054,7 @@
       for (const [label, ...values] of scenario.rows) addSalesRow(rows, label, values);
       caseAnswer.hidden = false;
     }
-    function renderCaseDashboard(container, {metrics, table}) {
+    function renderCaseDashboard(container, {metrics, table, ageing}) {
       const kpis = document.createElement('div');
       kpis.className = 'sales-kpis';
       for (const [label, value, highlighted] of metrics) {
@@ -2054,6 +2068,23 @@
       const panel = document.createElement('section');
       panel.className = 'sales-breakdown';
       const heading = document.createElement('h3');
+      if (ageing) {
+        heading.textContent = 'Возраст ПДЗ';
+        const chart = document.createElement('ul');
+        chart.className = 'ageing-chart';
+        const max = Math.max(...ageing.map(([, value]) => value));
+        for (const [bucket, value] of ageing) {
+          const item = document.createElement('li');
+          const bar = document.createElement('i');
+          bar.style.setProperty('--height', value / max * 100 + '%');
+          bar.setAttribute('aria-hidden', 'true');
+          item.append(decimalFormat.format(value), bar, bucket + ' дн.');
+          chart.append(item);
+        }
+        panel.append(heading, chart);
+        container.replaceChildren(kpis, panel);
+        return;
+      }
       heading.textContent = table.title;
       const grid = document.createElement('table');
       grid.setAttribute('aria-label', table.title);
@@ -2068,7 +2099,7 @@
       container.replaceChildren(kpis, panel);
     }
     function showDemoDashboard() {
-      const dashboard = currentChat().dashboard;
+      const {dashboard, match} = currentChat();
       const filters = get('demo-dashboard-filters');
       filters.replaceChildren();
       for (const [label, value] of dashboard.filters) {
@@ -2080,6 +2111,13 @@
         filter.append(name, selection);
         filters.append(filter);
       }
+      const tabs = get('demo-dashboard-tabs');
+      tabs.replaceChildren(...(dashboard.tabs ?? []).map(label => {
+        const tab = document.createElement('span');
+        tab.textContent = label;
+        return tab;
+      }));
+      tabs.hidden = !tabs.childElementCount;
       get('sales-source-title').textContent = dashboard.title;
       const isSales = currentChat() === demoTopics.sales;
       const caseBody = get('case-dashboard-body');
@@ -2090,8 +2128,38 @@
       salesSource.hidden = false;
       salesCheck.hidden = true;
       caseCheck.hidden = true;
-      salesMatch.hidden = !isSales;
+      matchValue.firstElementChild.textContent = match[0];
+      matchValue.lastElementChild.textContent = match[1];
+      matchValue.hidden = false;
+      chatArrow.removeAttribute('hidden');
+      drawComparisonArrows();
     }
+    function drawComparisonArrow(arrow, dashboard, source, target) {
+      if (arrow.hasAttribute('hidden') || !source || !target) return;
+      const bounds = arrow.parentElement.getBoundingClientRect();
+      const from = source.getBoundingClientRect();
+      const to = target.getBoundingClientRect();
+      const sidebar = dashboard.querySelector('.sales-filters').getBoundingClientRect();
+      const [firstFilter, secondFilter] = dashboard.querySelectorAll('.sales-filters dl div');
+      // Route the arrow through the space between filter fields.
+      const crossingY = (firstFilter.getBoundingClientRect().bottom + secondFilter.getBoundingClientRect().top) / 2 - bounds.top;
+      const startX = from.right - bounds.left + 3;
+      const endX = to.left - bounds.left - 2;
+      const startY = (from.top + from.bottom) / 2 - bounds.top;
+      const entryX = sidebar.left - bounds.left;
+      const exitX = sidebar.right - bounds.left;
+      const endY = Math.max(to.top - bounds.top + 10, Math.min(crossingY, to.bottom - bounds.top - 10));
+      const midX = (startX + entryX) / 2;
+      arrow.querySelector('path').setAttribute('d',
+        `M ${startX} ${startY} C ${midX} ${startY} ${midX} ${crossingY} ${entryX} ${crossingY} H ${exitX} Q ${exitX + 3} ${endY} ${endX} ${endY} m -6 -4 l 6 4 -6 4`);
+    }
+    function drawComparisonArrows() {
+      drawComparisonArrow(chatArrow, salesSource,
+        matchValue, salesSource.querySelector('.sales-source-body:not([hidden]) .dashboard-match'));
+      const checkSource = answerCheck.querySelector('.check-source');
+      drawComparisonArrow(checkArrow, checkSource, get('check-corrected-reply'), checkSource.querySelector('.check-kpi'));
+    }
+    new ResizeObserver(drawComparisonArrows).observe(deck);
     function resetChat() {
       clearTimeout(chatTimer);
       delete chat.dataset.instant;
@@ -2102,7 +2170,8 @@
       salesSource.hidden = true;
       salesCheck.hidden = false;
       caseCheck.hidden = false;
-      salesMatch.hidden = true;
+      matchValue.hidden = true;
+      chatArrow.setAttribute('hidden', '');
       const scenario = currentChat();
       chat.toggleAttribute('data-quick', scenario !== demoTopics.sales);
       chatTopic.hidden = !isDemoChat();
