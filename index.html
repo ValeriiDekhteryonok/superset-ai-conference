@@ -1541,7 +1541,7 @@
     <nav class="navigation" aria-label="Управление презентацией">
       <span class="count" aria-live="polite"></span>
       <button id="back" type="button" aria-label="Предыдущий слайд" title="Предыдущий слайд" disabled><i class="chevron" aria-hidden="true"></i></button>
-      <button id="forward" type="button" aria-label="Следующий слайд" title="Следующий слайд"><i class="chevron" aria-hidden="true"></i></button>
+      <button id="forward" type="button" aria-label="Далее" title="Далее"><i class="chevron" aria-hidden="true"></i></button>
     <button class="fullscreen" id="fullscreen" type="button" aria-label="На весь экран" title="На весь экран" hidden>
       <span class="corners" aria-hidden="true"></span>
     </button>
@@ -2551,6 +2551,17 @@
       if (activeSlide + 1 < pages.length) location.hash = pages[activeSlide + 1];
     }
 
+    function stepReport(direction) {
+      const atStart = window.scrollY < 2;
+      const atEnd = window.scrollY + window.innerHeight >= document.scrollingElement.scrollHeight - 2;
+      if (direction > 0 && atEnd) nextSlide();
+      else if (direction < 0 && atStart) location.hash = 'summary';
+      else window.scrollBy({
+        top: window.innerHeight * .8 * direction,
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+      });
+    }
+
     function finishActiveStep() {
       if (checkTransition !== undefined) {
         finishCheckTransition();
@@ -2586,7 +2597,32 @@
       }
     }
 
+    // Complete presenter-triggered reveals without stopping ambient or slide-entry motion.
+    const revealAnimationTargets = [
+      '.monday-routes > section', '.comparison-arrow',
+      '#check-first-reply', '#check-note', '#check-filter-direction', '#check-source-total', '#check-corrected-reply > *',
+      '.schedule-delivery', '.schedule-notification',
+      '[data-reveal]', '#variance [data-factor]', '.signal-table td[data-signal]'
+    ].join(', ');
+
+    function finishStepAnimations() {
+      const slide = deck.querySelector('.slide:not([hidden])');
+      const animations = slide?.getAnimations({subtree: true}).filter(animation =>
+        (animation.pending || animation.playState === 'running') &&
+        Number.isFinite(animation.effect.getComputedTiming().endTime) &&
+        animation.effect.target.matches?.(revealAnimationTargets)
+      ) ?? [];
+      for (const animation of animations) animation.finish();
+      return animations.length > 0;
+    }
+
     function advance() {
+      if (!viewer.hidden) return stepReport(1);
+      if (finishActiveStep()) {
+        finishStepAnimations();
+        return;
+      }
+      if (finishStepAnimations()) return;
       if (!monday.hidden) {
         const nextStep = mondaySteps.find(step => step.hidden);
         if (nextStep) {
@@ -2604,10 +2640,9 @@
       if (!answerCheck.hidden) {
         const stage = Number(answerCheck.dataset.stage);
         if (stage < 2) return showAnswerCheck(stage + 1);
-        if (stage === 2) return checkTransition === undefined ? changeCheckFilter() : finishCheckTransition();
+        if (stage === 2) return changeCheckFilter();
       }
       if (!schedule.hidden && scheduleDelivery.hidden) {
-        if (activeScheduleDemo) return;
         const step = nextScheduleStep();
         if (step === 'save') scheduleForm.requestSubmit();
         else playScheduleStep(step);
@@ -2624,9 +2659,7 @@
       if (!viewer.hidden) location.hash = 'summary';
       else if (activeSlide > 0) location.hash = pages[activeSlide - 1];
     };
-    forward.onclick = () => {
-      if (!finishActiveStep()) nextSlide();
-    };
+    forward.onclick = advance;
     action.onclick = advance;
     salesCheck.onclick = caseCheck.onclick = showDemoDashboard;
     deck.addEventListener('click', event => {
@@ -2661,11 +2694,7 @@
           location.hash = 'summary';
         } else if ((nextKey || previousKey) && !event.repeat) {
           event.preventDefault();
-          const atStart = window.scrollY < 2;
-          const atEnd = window.scrollY + window.innerHeight >= document.scrollingElement.scrollHeight - 2;
-          if (nextKey && atEnd) nextSlide();
-          else if (previousKey && atStart) location.hash = 'summary';
-          else window.scrollBy({top: window.innerHeight * (nextKey ? .8 : -.8), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+          stepReport(nextKey ? 1 : -1);
         }
         return;
       }
@@ -2681,7 +2710,6 @@
       } else if (nextKey || [' ','Enter'].includes(event.key)) {
         if ([' ','Enter'].includes(event.key) && event.target.closest('button,a')) return;
         event.preventDefault();
-        if (nextKey && finishActiveStep()) return;
         advance();
       }
     });
