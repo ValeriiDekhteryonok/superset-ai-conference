@@ -124,28 +124,21 @@
     .dashboard-questions h2 { font-size: 4.05cqw; }
     .questions-lead { max-width: none; margin: 1.15cqw 0 0; font-size: 2.13cqw; line-height: 1.29; }
     .questions-lead strong { color: #173c5b; font-weight: 700; }
-    .questions-examples { display: grid; grid-template-columns: 1.14fr 1fr; gap: 2.65cqw; margin-top: 2.1cqw; }
-    .questions-examples h3 { margin: 0 0 1.05cqw; font-size: 2.2cqw; line-height: 1.12; letter-spacing: -.035em; }
-    .role-questions { margin: 0; border-top: 1px solid #cadbe1; }
-    .role-questions div { display: grid; grid-template-columns: 16.9cqw minmax(0, 1fr); gap: .75cqw; padding: .8cqw 0; border-bottom: 1px solid #dce5e8; }
-    .role-questions dt, .role-questions dd { margin: 0; font-size: 1.51cqw; line-height: 1.22; }
-    .role-questions dt { color: #174958; font-weight: 680; }
-    .role-questions dd { color: #3e566c; }
-    .questions-tail { margin: 0; padding: 1.28cqw 1.55cqw 1.42cqw; border: 1px solid var(--line); border-radius: 1.08cqw; background: #fff; box-shadow: var(--panel-shadow); }
-    .questions-tail h3 { margin-bottom: .85cqw; }
-    .tail-axis { display: block; color: #455970; font-size: 1.21cqw; }
+    .questions-tail { margin: 2.1cqw 0 0; padding: 1.28cqw 1.55cqw 1.42cqw; border: 1px solid var(--line); border-radius: 1.08cqw; background: #fff; box-shadow: var(--panel-shadow); }
+    .questions-tail h3 { margin: 0 0 .58cqw; font-size: 2.2cqw; line-height: 1.12; letter-spacing: -.035em; }
+    .tail-axis { display: block; color: #455970; font-size: 1.36cqw; }
     .tail-bars {
       display: grid; grid-template-columns: repeat(19, minmax(0, 1fr)); align-items: end;
-      gap: .38cqw; height: 8.6cqw; margin-top: .5cqw; padding: 0 .25cqw;
+      gap: .53cqw; height: 10cqw; margin-top: .5cqw; padding: 0 .25cqw;
       border-bottom: 1px solid #aabecb;
       background: repeating-linear-gradient(to top, transparent 0 calc(33.33% - 1px), #e4edf1 calc(33.33% - 1px) 33.33%);
     }
     .tail-bars i { height: var(--frequency); border-radius: .15cqw .15cqw 0 0; background: #5485b2; }
     .tail-bars i:nth-child(-n+4) { background: #278389; }
-    .tail-labels { display: grid; grid-template-columns: 1fr 1.14fr; margin-top: .75cqw; }
-    .tail-labels span { padding-left: .64cqw; border-left: .2cqw solid #278389; font-size: 1.43cqw; line-height: 1.22; color: #455970; }
+    .tail-labels { display: grid; grid-template-columns: 4fr 15fr; margin-top: .8cqw; }
+    .tail-labels span { padding-left: .64cqw; border-left: .2cqw solid #278389; font-size: 1.51cqw; line-height: 1.22; color: #455970; }
     .tail-labels span:last-child { border-color: #5485b2; }
-    .tail-labels strong { display: block; font-size: 1.53cqw; color: #173c5b; }
+    .tail-labels strong { display: block; font-size: 1.7cqw; color: #173c5b; }
     .questions-foot { max-width: none; margin: 1.3cqw 0 0; padding-left: 1cqw; border-left: .24cqw solid #278389; font-size: 1.51cqw; line-height: 1.32; }
     .questions-foot strong { color: #173c5b; font-weight: 700; }
     .monday h2 { margin: 2.25cqw 0 0; color: #175c73; font-size: 2.03cqw; line-height: 1.15; font-weight: 700; }
@@ -862,30 +855,18 @@
       <h2 id="questions-title">Почему в дашборде всегда чего-то не хватает?</h2>
       <p class="questions-lead">Дашборд отвечает на вопросы, <strong>которые мы предусмотрели</strong>.<br>
         Агент отвечает на те, <strong>которые возникли сегодня</strong>.</p>
-      <div class="questions-examples">
-        <section aria-labelledby="role-questions-title">
-          <h3 id="role-questions-title">У каждой роли свои вопросы</h3>
-          <dl class="role-questions">
-            <div><dt>Финансист</dt><dd>Где падает маржа и растёт дебиторка?</dd></div>
-            <div><dt>Коммерческий директор</dt><dd>Какие клиенты и каналы просели?</dd></div>
-            <div><dt>Производство</dt><dd>Где снизился выход и вырос брак?</dd></div>
-            <div><dt>Закупки</dt><dd>У каких поставщиков выросли цены?</dd></div>
-            <div><dt>Казначей</dt><dd>Какие платежи предстоят на неделе?</dd></div>
-          </dl>
-        </section>
-        <figure class="questions-tail" aria-labelledby="questions-tail-title">
-          <h3 id="questions-tail-title">Длинный хвост вопросов</h3>
-          <span class="tail-axis">Частота вопросов</span>
-          <div class="tail-bars" aria-hidden="true">
-            <i style="--frequency:95%"></i><i style="--frequency:73%"></i><i style="--frequency:57%"></i><i style="--frequency:44%"></i>
-            <i style="--frequency:34%"></i><i style="--frequency:28%"></i><i style="--frequency:24%"></i><i style="--frequency:20%"></i>
-            <i style="--frequency:17%"></i><i style="--frequency:15%"></i><i style="--frequency:13%"></i><i style="--frequency:11%"></i>
-            <i style="--frequency:10%"></i><i style="--frequency:9%"></i><i style="--frequency:8%"></i><i style="--frequency:7%"></i>
-            <i style="--frequency:6%"></i><i style="--frequency:5%"></i><i style="--frequency:4%"></i>
-          </div>
-          <figcaption class="tail-labels"><span><strong>Типовые вопросы</strong>Дашборд</span><span><strong>Редкие вопросы</strong>Агент</span></figcaption>
-        </figure>
-      </div>
+      <figure class="questions-tail" aria-labelledby="questions-tail-title">
+        <h3 id="questions-tail-title">Длинный хвост вопросов</h3>
+        <span class="tail-axis">Частота вопросов</span>
+        <div class="tail-bars" aria-hidden="true">
+          <i style="--frequency:95%"></i><i style="--frequency:73%"></i><i style="--frequency:57%"></i><i style="--frequency:44%"></i>
+          <i style="--frequency:34%"></i><i style="--frequency:28%"></i><i style="--frequency:24%"></i><i style="--frequency:20%"></i>
+          <i style="--frequency:17%"></i><i style="--frequency:15%"></i><i style="--frequency:13%"></i><i style="--frequency:11%"></i>
+          <i style="--frequency:10%"></i><i style="--frequency:9%"></i><i style="--frequency:8%"></i><i style="--frequency:7%"></i>
+          <i style="--frequency:6%"></i><i style="--frequency:5%"></i><i style="--frequency:4%"></i>
+        </div>
+        <figcaption class="tail-labels"><span><strong>Типовые вопросы</strong>Дашборд</span><span><strong>Редкие вопросы</strong>Агент</span></figcaption>
+      </figure>
       <p class="questions-foot"><strong>Сотни метрик × десятки срезов × разные роли.</strong> Новый срез требует заявки аналитику и ожидания,<br>
         а вопросы меняются быстрее, чем дорабатывают дашборд.</p>
     </section>
