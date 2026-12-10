@@ -329,6 +329,8 @@
     .sales-answer:has(#sales-products:not([hidden])) {
       grid-template-columns: minmax(0,1fr) minmax(0,1.12fr); align-items: start; column-gap: 1.1cqw;
     }
+    #sales-products tbody th { white-space: nowrap; }
+    #sales-products :is(th,td):nth-child(2) { text-align: left; white-space: normal; }
     .answer-recommendation { margin-top: .85cqw; padding: .78cqw 1.05cqw; border-left: .2cqw solid #138091; background: #eaf3f5; }
     .answer-recommendation strong { display: block; margin-bottom: .28cqw; color: #0c6466; font-size: 1.38cqw; }
     .conference-slide {
@@ -843,7 +845,7 @@
         <p>Зададим их агенту обычным языком и разберём ответы.</p>
       </header>
       <ol class="sales-demo-topics">
-        <li><div><h3>Анализ продаж</h3><p id="sales-demo-question">Кто из наших топ-10 клиентов с сентября по ноябрь 2026 года покупал меньше? Что именно они перестали брать?</p></div></li>
+        <li><div><h3>Анализ продаж</h3><p id="sales-demo-question">Кто из наших топ-10 клиентов стал покупать меньше за последние три месяца? Что именно они перестали брать?</p></div></li>
         <li><div><h3>План-факт</h3><p id="plan-demo-question">По каким статьям мы в плане постоянно ошибаемся в одну сторону? Что поменять в бюджете на следующий год?</p></div></li>
       </ol>
     </section>
@@ -873,7 +875,7 @@
                     </table>
                     <table id="sales-products" hidden>
                       <caption>Примеры товаров без отгрузок в ноябре</caption>
-                      <thead><tr><th scope="col">Клиент и товар</th><th scope="col">Октябрь, кг</th><th scope="col">Ноябрь, кг</th></tr></thead>
+                      <thead><tr><th scope="col">Клиент</th><th scope="col">Товар</th><th scope="col">Октябрь, кг</th><th scope="col">Ноябрь, кг</th></tr></thead>
                       <tbody id="sales-product-rows"></tbody>
                     </table>
                   </div>
@@ -1639,14 +1641,14 @@
       ['Клиент № 10', 255878.56, 236087.39, 207694.07]
     ];
     const pausedProducts = [
-      ['№ 9. Сухое цельное коровье молоко', 27000],
-      ['№ 10. Пирожное с кокосовой начинкой', 302],
-      ['№ 10. Детская кисломолочная смесь, ступень 1', 58.8]
+      ['№ 9', 'Сухое цельное коровье молоко', 27000],
+      ['№ 10', 'Пирожное с кокосовой начинкой', 302],
+      ['№ 10', 'Детская кисломолочная смесь, ступень 1', 58.8]
     ];
     const caseNumber = new Intl.NumberFormat('ru-RU', {maximumFractionDigits: 1});
     const productRows = get('sales-product-rows');
-    for (const [label, octoberKg] of pausedProducts) {
-      addSalesRow(productRows, label, [caseNumber.format(octoberKg), '0']);
+    for (const [client, product, octoberKg] of pausedProducts) {
+      addSalesRow(productRows, client, [product, caseNumber.format(octoberKg), '0']);
     }
 
     // Dataset 137. Product groups at level 2 with positive plan and a shortfall in all nine months.
