@@ -730,16 +730,45 @@
     }
     .report-flow li:last-child { background: #edf9f7; border-color: #a4d3cc; }
     .report-delivery {
-      display: flex; align-items: center; justify-content: space-between; gap: 2cqw;
       padding: 1.15cqw 1.5cqw; border-radius: .78cqw; background: var(--stage); color: #fff;
     }
     .report-delivery h3 { margin: 0; font-size: 2cqw; line-height: 1.18; }
     .conference-slide .report-delivery p { margin: .3cqw 0 0; color: #cae4ed; font-size: 1.38cqw; }
-    .report-delivery a {
-      flex: none; padding: .7cqw .95cqw; border: 1px solid #9ed7d0; border-radius: .45cqw;
-      color: #e5faf9; font-size: 1.55cqw; font-weight: 650; text-underline-offset: .19em;
+    .portal-slide { grid-template-rows: auto minmax(0,1fr); gap: 1.2cqw; padding-top: 2.6cqw; }
+    .portal-slide > .brand { width: 9.6cqw; }
+    .report-browser {
+      display: grid; grid-template-rows: auto minmax(0,1fr); overflow: hidden;
+      border: 1px solid #c3d6d8; border-radius: 1.15cqw; box-shadow: var(--panel-shadow);
+      background: radial-gradient(ellipse at 86% 0%, #f5efe3, transparent 70%), #e9f1ea;
     }
-    .report-delivery a:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+    .report-browser-bar {
+      display: flex; align-items: center; gap: 1.2cqw; padding: .68cqw 1.35cqw;
+      background: #f6f9fa; border-bottom: 1px solid #cbd9db;
+    }
+    .report-browser-controls { display: flex; gap: .35cqw; }
+    .report-browser-controls i { width: .56cqw; aspect-ratio: 1; border-radius: 50%; background: #9eb4bb; }
+    .report-browser-address {
+      flex: 1; padding: .4cqw .85cqw; border: 1px solid #d5e0e0; border-radius: .64cqw;
+      background: #fff; color: #526977; font-size: 1.19cqw; line-height: 1.2;
+    }
+    .report-catalog-content {
+      display: grid; grid-template-rows: auto minmax(0,1fr); gap: 1.35cqw;
+      padding: 1.55cqw 2.35cqw 1.75cqw;
+    }
+    .report-catalog-content h2 { margin: 0; color: #125c48; font-size: 3.65cqw; line-height: 1.05; letter-spacing: -.045em; }
+    .report-catalog-content header p { margin: .48cqw 0 0; max-width: none; color: #426057; font-size: 1.52cqw; }
+    .report-catalog-grid { display: grid; grid-template: repeat(2,minmax(0,1fr)) / repeat(2,minmax(0,1fr)); gap: 1.05cqw; }
+    .report-catalog-card {
+      display: grid; grid-template-rows: auto 1fr auto; gap: .48cqw; padding: 1.12cqw 1.38cqw;
+      border: 1px solid #c9dcd4; border-radius: .83cqw; background: #fff; color: #20372f; text-decoration: none;
+    }
+    .report-catalog-card h3 { margin: 0; font-size: 2cqw; line-height: 1.16; letter-spacing: -.025em; }
+    .report-catalog-card p { margin: 0; max-width: none; color: #466158; font-size: 1.45cqw; line-height: 1.3; }
+    .report-catalog-card[href]:hover { background: #f7fffa; border-color: #73a998; }
+    .report-catalog-card[href]:focus-visible { outline: 2px solid #217c64; outline-offset: 2px; }
+    .report-card-action { justify-self: end; color: #13644e; font-size: 1.4cqw; font-weight: 700; }
+    .report-card-later { grid-template-rows: auto 1fr; border-style: dashed; background: #f6f8f2; color: #53665e; }
+    .report-card-status { align-self: end; color: #576b61; font-size: 1.35cqw; }
     .daily-slide { padding: 3.8cqw 5.2cqw; }
     .daily-slide header { margin-top: 2.1cqw; }
     .daily-slide h2 { margin: .45cqw 0; font-size: 4.25cqw; line-height: 1.08; letter-spacing: -.05em; }
@@ -1397,12 +1426,44 @@
           </ol>
         </div>
         <section class="report-delivery" aria-labelledby="report-delivery-title" data-reveal hidden>
-          <div>
-            <h3 id="report-delivery-title">Сводка появилась на портале</h3>
-            <p>Еженедельный отчёт для финансового директора</p>
-          </div>
-          <a id="schedule-preview" href="#daily">Открыть сводку</a>
+          <h3 id="report-delivery-title">Сводка появилась на портале</h3>
+          <p>Еженедельный отчёт для финансового директора</p>
         </section>
+      </div>
+    </section>
+    <section class="slide conference-slide portal-slide" id="report-catalog" aria-labelledby="report-catalog-title" hidden>
+      <img class="brand" alt="Юкола-Инфо" width="523" height="166">
+      <div class="report-browser">
+        <div class="report-browser-bar" aria-hidden="true">
+          <span class="report-browser-controls"><i></i><i></i><i></i></span>
+          <span class="report-browser-address">reports.company.example</span>
+        </div>
+        <div class="report-catalog-content">
+          <header>
+            <h2 id="report-catalog-title">Каталог отчётов</h2>
+            <p>Выберите отчёт, чтобы открыть свежий выпуск.</p>
+          </header>
+          <div class="report-catalog-grid">
+            <a class="report-catalog-card" href="#daily">
+              <h3>Еженедельная сводка</h3>
+              <p>План продаж, маржа и просрочка за прошлую неделю.</p>
+              <span class="report-card-action">Открыть <span aria-hidden="true">→</span></span>
+            </a>
+            <a class="report-catalog-card" href="#summary">
+              <h3>Месячный отчёт</h3>
+              <p>Выполнение плана и отклонения по каналам за месяц.</p>
+              <span class="report-card-action">Открыть <span aria-hidden="true">→</span></span>
+            </a>
+            <div class="report-catalog-card report-card-later">
+              <h3>Дополнительный отчёт</h3>
+              <span class="report-card-status">Будет добавлен</span>
+            </div>
+            <div class="report-catalog-card report-card-later">
+              <h3>Дополнительный отчёт</h3>
+              <span class="report-card-status">Будет добавлен</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
     <section class="slide daily-slide" id="daily" aria-labelledby="daily-title" hidden>
@@ -1966,7 +2027,7 @@
       'cover', 'dashboard-agent', 'dashboard-questions', 'monday-question', 'data-model',
       'chat', ...chatTopics.keys(), 'answer-check',
       'plan-gap', 'variance', 'verify-causes', 'anomaly-intro', 'anomaly-demo', 'anomaly-patterns',
-      'cfo-decision', 'reserve', 'decision-boundary', 'proactive', 'schedule', 'daily', 'summary',
+      'cfo-decision', 'reserve', 'decision-boundary', 'proactive', 'schedule', 'report-catalog', 'daily', 'summary',
       'data-foundation', 'takeaways', 'questions'
     ];
     const chapters = [
