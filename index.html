@@ -410,6 +410,7 @@
     .sales-source .sales-kpis { grid-template-columns: repeat(auto-fit,minmax(9cqw,1fr)); gap: .54cqw; }
     .sales-source .sales-kpis p { padding: .72cqw .78cqw; font-size: 1.17cqw; background: #fff; }
     .sales-source .sales-kpis strong { margin-top: .53cqw; font-size: 2.02cqw; color: #263d4f; text-align: center; }
+    .sales-kpi-change { display: block; margin-top: .3cqw; font-size: 1.08cqw; text-align: center; }
     .sales-source .sales-breakdown h3 { font-size: 1.32cqw; }
     .sales-source .sales-breakdown table { font-size: 1.18cqw; }
     .sales-source .sales-breakdown :is(th,td) { padding: .43cqw .43cqw; }
@@ -1028,15 +1029,15 @@
             <div class="sales-source-tabs" id="demo-dashboard-tabs" hidden></div>
             <div class="sales-source-body" id="sales-dashboard-body">
               <div class="sales-kpis">
-                <p class="dashboard-match">Продажи с НДС (в учете), BYN<strong id="sales-source-total"></strong></p>
-                <p>Вес, кг<strong id="sales-source-volume"></strong></p>
+                <p class="dashboard-match">Продажи с НДС (в учете), BYN<strong id="sales-source-total"></strong><span class="sales-kpi-change" id="sales-source-revenue-change"></span></p>
+                <p>Вес, кг<strong id="sales-source-volume"></strong><span class="sales-kpi-change" id="sales-source-volume-change"></span></p>
               </div>
               <section class="sales-breakdown" aria-labelledby="sales-breakdown-title">
                 <h3 id="sales-breakdown-title">Продажи — номенклатурная группа, уровень 2</h3>
                 <table>
-                  <thead><tr><th scope="col">Группа</th><th scope="col">Млн BYN</th><th scope="col">Вес, т</th></tr></thead>
+                  <thead><tr><th scope="col">Группа</th><th scope="col">Млн BYN</th><th scope="col">Изм. продаж, %</th><th scope="col">Вес, т</th></tr></thead>
                   <tbody id="sales-source-rows"></tbody>
-                  <tfoot><tr><th scope="row">Итого</th><td id="sales-source-group-total"></td><td id="sales-source-group-volume"></td></tr></tfoot>
+                  <tfoot><tr><th scope="row">Итого</th><td id="sales-source-group-total"></td><td id="sales-source-group-change"></td><td id="sales-source-group-volume"></td></tr></tfoot>
                 </table>
               </section>
             </div>
@@ -1718,14 +1719,15 @@
       return row;
     }
     const salesAnswerRows = get('sales-answer-rows');
-    for (const {label, revenue} of salesGroups) {
-      const change = salesDelta(revenue);
-      const row = addSalesRow(salesAnswerRows, label, [...revenue.map(salesMoney), signedSalesMoney(change), signedPercent.format(salesChangeRate(revenue))]);
-      for (const cell of Array.from(row.cells).slice(-2)) cell.className = change < 0 ? 'sales-down' : 'sales-up';
-    }
     const salesSourceRows = get('sales-source-rows');
     for (const {label, revenue, volume} of salesGroups) {
-      addSalesRow(salesSourceRows, label, [salesMoney(revenue[1]), salesTonnes(volume[1])]);
+      const change = salesDelta(revenue);
+      const rate = signedPercent.format(salesChangeRate(revenue));
+      const changeClass = change < 0 ? 'sales-down' : 'sales-up';
+      const answerRow = addSalesRow(salesAnswerRows, label, [...revenue.map(salesMoney), signedSalesMoney(change), rate]);
+      for (const cell of Array.from(answerRow.cells).slice(-2)) cell.className = changeClass;
+      const sourceRow = addSalesRow(salesSourceRows, label, [salesMoney(revenue[1]), rate, salesTonnes(volume[1])]);
+      sourceRow.cells[2].className = changeClass;
     }
     const septemberTotal = salesMoney(salesRevenue[1]);
     const septemberRevenueBYN = fmt.format(Math.round(salesRevenue[1]));
@@ -1744,8 +1746,17 @@
     addSalesRow(salesCalculationRows, 'Изм., %', [revenueChange, volumeChange]);
     get('sales-source-total').textContent = septemberRevenueBYN;
     get('sales-source-group-total').textContent = septemberTotal;
+    get('sales-source-group-change').textContent = revenueChange;
     get('sales-source-volume').textContent = septemberVolumeKg;
     get('sales-source-group-volume').textContent = septemberWeight;
+    for (const [id, totals, rate] of [
+      ['sales-source-revenue-change', salesRevenue, revenueChange],
+      ['sales-source-volume-change', salesVolume, volumeChange]
+    ]) {
+      const label = get(id);
+      label.textContent = rate + ' к августу';
+      label.classList.add(salesDelta(totals) < 0 ? 'sales-down' : 'sales-up');
+    }
     get('sales-superset-logo').src = document.querySelector('.mcp-source img').src;
     get('check-superset-logo').src = get('sales-superset-logo').src;
     const domesticSales = salesDirections[0];
