@@ -318,27 +318,19 @@
     .deck[data-page="chat"] .chat-slide[data-step="answer"] .composer { display: none; }
     .sales-answer { margin-top: .65cqw; display: grid; gap: .52cqw; }
     .sales-answer table { width: 100%; border-collapse: collapse; font-size: 1.32cqw; line-height: 1.24; font-variant-numeric: tabular-nums; }
-    .sales-answer caption { padding: 0 0 .54cqw; text-align: left; color: #455970; font-size: 1.19cqw; }
+    .sales-answer caption { padding: 0 0 .54cqw; text-align: left; color: #23465d; font-size: 1.32cqw; font-weight: 650; }
     .sales-answer :is(th,td) { padding: .5cqw .63cqw; border-bottom: 1px solid #e1eaef; }
     .sales-answer thead { background: #f3f6f8; color: #23465d; }
     .sales-answer td, .sales-answer thead th:not(:first-child) { text-align: right; white-space: nowrap; }
     .sales-answer th:first-child { text-align: left; }
-    .sales-answer tbody th { width: 49%; color: #23465d; font-weight: 600; }
-    .sales-up { color: #17684f; font-weight: 650; }
+    .sales-answer tbody th { color: #23465d; font-weight: 600; }
+    .sales-answer tbody tr:nth-child(even) { background: #f8fafb; }
     .sales-down { color: #a53c4b; font-weight: 650; }
-    .sales-answer tfoot { background: #e8f4f4; color: #154e59; font-weight: 650; }
-    #sales-answer { grid-template-columns: minmax(0,1.9fr) minmax(0,1fr); align-items: start; gap: .55cqw 1.1cqw; }
-    #sales-answer-table tbody th { width: 43%; }
-    #sales-answer table caption { color: #23465d; font-size: 1.32cqw; font-weight: 650; }
-    .sales-calculation { min-width: 0; }
-    .sales-calculation table { font-size: 1.24cqw; }
-    .sales-calculation :is(th,td) { padding: .5cqw .48cqw; }
-    .sales-calculation thead th:not(:first-child) { white-space: normal; }
-    .sales-calculation tbody th { width: auto; }
-    .sales-calculation tbody tr:nth-child(2) { background: #e8f4f4; color: #154e59; font-weight: 700; }
-    .sales-calculation small { display: block; margin-top: .58cqw; color: #455970; font-size: 1.13cqw; line-height: 1.3; }
-    .case-answer tbody tr:nth-child(even) { background: #f8fafb; }
-    .case-answer tbody th { width: auto; }
+    .sales-answer:has(#sales-products:not([hidden])) {
+      grid-template-columns: minmax(0,1fr) minmax(0,1.12fr); align-items: start; column-gap: 1.1cqw;
+    }
+    .answer-recommendation { margin-top: .85cqw; padding: .78cqw 1.05cqw; border-left: .2cqw solid #138091; background: #eaf3f5; }
+    .answer-recommendation strong { display: block; margin-bottom: .28cqw; color: #0c6466; font-size: 1.38cqw; }
     .conference-slide {
       display: grid; grid-template-rows: auto auto minmax(0, 1fr); align-content: start; gap: 1.65cqw;
       padding: 3.8cqw 5.2cqw 6.4cqw;
@@ -851,8 +843,8 @@
         <p>Зададим их агенту обычным языком и разберём ответы.</p>
       </header>
       <ol class="sales-demo-topics">
-        <li><div><h3>Анализ продаж</h3><p>Что изменилось в продажах за месяц?</p></div></li>
-        <li><div><h3>План-факт</h3><p>Где отклонение от плана продаж больше 5%?</p></div></li>
+        <li><div><h3>Анализ продаж</h3><p id="sales-demo-question">Кто из наших топ-10 клиентов в последние три месяца покупает меньше? Что именно они перестали брать?</p></div></li>
+        <li><div><h3>План-факт</h3><p id="plan-demo-question">По каким статьям мы в плане постоянно ошибаемся в одну сторону? Что поменять в бюджете на следующий год?</p></div></li>
       </ol>
     </section>
     <section class="slide chat-slide" id="chat" aria-labelledby="chat-title" hidden>
@@ -873,28 +865,21 @@
                 <div class="work-status" id="work-status" role="status">Думает<span class="thinking-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
                 <div class="reply" id="reply" aria-live="polite" aria-atomic="true" hidden>
                   <p><strong id="answer-lead"></strong></p><p id="answer-detail"></p>
-                  <div class="sales-answer" id="sales-answer" hidden>
-                    <table id="sales-answer-table">
-                      <caption>Продажи с НДС по группам, млн BYN</caption>
-                      <thead><tr><th scope="col">Товарная группа</th><th scope="col">Август</th><th scope="col">Сентябрь</th><th scope="col">Изм., млн</th><th scope="col">Изм., %</th></tr></thead>
-                      <tbody id="sales-answer-rows"></tbody>
-                      <tfoot><tr><th scope="row">Итого</th><td id="sales-table-before"></td><td id="sales-table-total"></td><td id="sales-table-change"></td><td id="sales-table-rate"></td></tr></tfoot>
-                    </table>
-                    <div class="sales-calculation">
-                      <table>
-                        <caption>Расчёт по итогам</caption>
-                        <thead><tr><th scope="col">Период</th><th scope="col">Продажи с НДС, BYN</th><th scope="col">Вес, кг</th></tr></thead>
-                        <tbody id="sales-calculation-rows"></tbody>
-                      </table>
-                      <small>Изменения рассчитаны до округления.</small>
-                    </div>
-                  </div>
-                  <div class="sales-answer case-answer" id="case-answer" hidden>
+                  <div class="sales-answer" id="case-answer" hidden>
                     <table>
                       <caption id="case-caption"></caption>
                       <thead><tr id="case-columns"></tr></thead>
                       <tbody id="case-rows"></tbody>
                     </table>
+                    <table id="sales-products" hidden>
+                      <caption>Примеры товаров без отгрузок в сентябре</caption>
+                      <thead><tr><th scope="col">Клиент и товар</th><th scope="col">Август, кг</th><th scope="col">Сентябрь, кг</th></tr></thead>
+                      <tbody id="sales-product-rows"></tbody>
+                    </table>
+                  </div>
+                  <div class="answer-recommendation" id="answer-recommendation" hidden>
+                    <strong>Что поменять в бюджете на 2027 год</strong>
+                    <p>Взять за основу фактические объёмы по месяцам и актуальные цены. Рост сверх этой базы закладывать под подтверждённые заказы.</p>
                   </div>
                 </div>
               </div>
@@ -1494,19 +1479,9 @@
     const back = document.getElementById('back');
     const forward = document.getElementById('forward');
     for (const slide of [pairing, dashboardQuestions, monday, salesIntro, chat]) slide.querySelector('.brand').src = cover.querySelector('.brand').src;
-    // Superset dashboard 27, dataset 136 (rd60_anon.v_sales), August and September 2026.
-    // Saved metrics sum_bu (BYN including VAT) and ves_kg1 (kg), from charts 457 and 460.
-    const salesGroups = [
-      { label: 'Сухое цельное молоко коровье', revenue: [5868379.41, 10168013.82], volume: [520225.8, 976054] },
-      { label: 'Масло животное', revenue: [11355192.67, 10062683.78], volume: [607732.5, 552632.24] },
-      { label: 'Сухие продукты для детского питания', revenue: [8306453.33, 9561788.99], volume: [494277.65, 584719.35] },
-      { label: 'Остальные группы', revenue: [30827158.45, 32919250.64], volume: [6938355.1208, 7304059.22028] }
-    ];
-    const salesTotals = (rows, metric) => [0, 1].map(period => rows.reduce((total, row) => total + row[metric][period], 0));
-    const salesRevenue = salesTotals(salesGroups, 'revenue');
-    const salesVolume = salesTotals(salesGroups, 'volume');
+    // Superset dashboard 27, dataset 136. Sales with VAT for August and September 2026.
+    const salesRevenue = [56357183.86, 62711737.23];
     const fmt = new Intl.NumberFormat('ru-RU');
-    const question = 'Сравни продажи с НДС и вес в сентябре и августе 2026 года. Покажи, какие товарные группы сильнее всего повлияли на итог.';
     const get = id => document.getElementById(id);
     const moneyFormat = new Intl.NumberFormat('ru-RU', {minimumFractionDigits: 2, maximumFractionDigits: 2});
     const salesMoney = value => moneyFormat.format(value / 1e6);
@@ -1612,34 +1587,6 @@
       for (const value of values) row.insertCell().textContent = value;
       return row;
     }
-    const salesAnswerRows = get('sales-answer-rows');
-    for (const {label, revenue, volume} of salesGroups) {
-      const change = salesDelta(revenue);
-      const rate = signedPercent.format(salesChangeRate(revenue));
-      const changeClass = change < 0 ? 'sales-down' : 'sales-up';
-      const answerRow = addSalesRow(salesAnswerRows, label, [...revenue.map(salesMoney), signedSalesMoney(change), rate]);
-      for (const cell of Array.from(answerRow.cells).slice(-2)) cell.className = changeClass;
-    }
-    const septemberTotal = salesMoney(salesRevenue[1]);
-    const septemberRevenueBYN = fmt.format(Math.round(salesRevenue[1]));
-    const septemberVolumeKg = fmt.format(Math.round(salesVolume[1]));
-    const revenueChange = signedPercent.format(salesChangeRate(salesRevenue));
-    const volumeChange = signedPercent.format(salesChangeRate(salesVolume));
-    get('sales-table-before').textContent = salesMoney(salesRevenue[0]);
-    get('sales-table-total').textContent = septemberTotal;
-    get('sales-table-change').textContent = signedSalesMoney(salesDelta(salesRevenue));
-    get('sales-table-rate').textContent = revenueChange;
-    const salesCalculationRows = get('sales-calculation-rows');
-    addSalesRow(salesCalculationRows, 'Август', [salesRevenue[0], salesVolume[0]].map(value => fmt.format(Math.round(value))));
-    addSalesRow(salesCalculationRows, 'Сентябрь', [septemberRevenueBYN, septemberVolumeKg]);
-    addSalesRow(salesCalculationRows, 'Разница', [salesRevenue, salesVolume].map(totals => signed(Math.round(salesDelta(totals)))));
-    addSalesRow(salesCalculationRows, 'Изм., %', [revenueChange, volumeChange]);
-    const rankedSalesGroups = salesGroups.slice(0, -1).sort((first, second) => salesDelta(second.revenue) - salesDelta(first.revenue));
-    const bestSalesGroup = rankedSalesGroups[0];
-    const replyLines = [
-      'В сентябре продажи с НДС выросли на ' + changePercent.format(salesChangeRate(salesRevenue)) + ' к августу, а вес увеличился на ' + changePercent.format(salesChangeRate(salesVolume)) + '.',
-      'Самый большой вклад в рост у группы «' + bestSalesGroup.label + '» (' + signedSalesMoney(salesDelta(bestSalesGroup.revenue)) + ' млн BYN).'
-    ];
     const replyParts = [get('answer-lead'), get('answer-detail')];
     const marginPlan = 31;
     const marginFactors = [['Цена сырья', -1.2], ['Скидки', -0.8], ['Списания и брак', -0.3], ['Структура продаж', -0.2]];
@@ -1685,31 +1632,62 @@
       runningMargin += change;
     }
     addWaterfallBar('Факт', 26, runningMargin);
-    const planGroups = [
-      ['Цельномолочная продукция', 38113320, 19301441.01],
-      ['Сухие продукты для детского питания', 17419580, 9561788.99],
-      ['Масло животное', 17506660, 10062683.78]
+    // Dataset 136. Top 10 by sales with VAT over July–September 2026.
+    // Client labels show rank, with monthly shipment weight in kg.
+    const decliningClients = [
+      ['Клиент № 9', 193000, 87000, 20000],
+      ['Клиент № 10', 255878.56, 236087.39, 207694.07]
+    ];
+    const pausedProducts = [
+      ['№ 9. Сухое цельное коровье молоко', 27000],
+      ['№ 10. Пирожное с кокосовой начинкой', 302],
+      ['№ 10. Детская кисломолочная смесь, ступень 1', 58.8]
+    ];
+    const caseNumber = new Intl.NumberFormat('ru-RU', {maximumFractionDigits: 1});
+    const productRows = get('sales-product-rows');
+    for (const [label, augustKg] of pausedProducts) {
+      addSalesRow(productRows, label, [caseNumber.format(augustKg), '0']);
+    }
+
+    // Dataset 137. Product groups at level 2 with positive plan and a shortfall in all nine months.
+    const consistentlyBelowPlan = [
+      ['Сухое цельное молоко козье', 488060, 310269.54],
+      ['Каши быстрого приготовления', 142260, 47973.49]
     ];
     const decimalFormat = new Intl.NumberFormat('ru-RU', {minimumFractionDigits: 2, maximumFractionDigits: 2});
     const pointsFormat = new Intl.NumberFormat('ru-RU', {maximumFractionDigits: 1, signDisplay: 'always'});
-    const planDeviation = (plan, actual) => signedPercent.format((actual - plan) / plan);
     const demoTopics = {
       sales: {
         title: 'Анализ продаж',
-        question,
-        reply: replyLines
+        question: get('sales-demo-question').textContent,
+        reply: [
+          'Клиенты № 9 и № 10 сократили объём покупок и в августе, и в сентябре 2026 года.',
+          'Взял последние три полных месяца в данных. Топ-10 отобрал по продажам с НДС, объём сравнил по весу отгрузок.'
+        ],
+        caption: 'Объём покупок, т',
+        columns: ['Клиент', 'Июль', 'Август', 'Сентябрь', 'К июлю'],
+        rows: decliningClients.map(([label, julyKg, augustKg, septemberKg]) => [
+          label,
+          ...[julyKg, augustKg, septemberKg].map(kg => caseNumber.format(kg / 1000)),
+          signedPercent.format((septemberKg - julyKg) / julyKg)
+        ])
       },
       plan: {
         title: 'План-факт',
-        question: 'Какие товарные группы отклонились от плана продаж больше чем на 5% в сентябре 2026 года? Покажи самые крупные отклонения в BYN.',
+        question: get('plan-demo-question').textContent,
         reply: [
-          'План продаж за сентябрь выполнен на ' + septemberAttainment
-            + '. До плана не хватило ' + salesMoney(septemberPlan.plan - septemberPlan.actual) + ' млн BYN.',
-          'Отклонение больше 5% у 31 группы с ненулевым планом. Ниже три крупнейших отклонения по сумме.'
+          'У двух товарных групп продажи были ниже плана во всех 9 месяцах с января по сентябрь 2026 года.',
+          'Проверил группы с планом продаж на каждый месяц. Для анализа статей расходов нужен бюджет затрат.'
         ],
-        caption: 'Продажи с НДС, млн BYN',
-        columns: ['Товарная группа', 'План', 'Факт', 'Отклонение, млн', 'Отклонение, %'],
-        rows: planGroups.map(([group, plan, actual]) => [group, salesMoney(plan), salesMoney(actual), signedSalesMoney(actual - plan), planDeviation(plan, actual)])
+        caption: 'Продажи с НДС за январь–сентябрь, тыс. BYN',
+        columns: ['Товарная группа', 'План', 'Факт', 'Месяцы ниже плана', 'Отклонение, %'],
+        rows: consistentlyBelowPlan.map(([label, plan, actual]) => [
+          label,
+          caseNumber.format(plan / 1000),
+          caseNumber.format(actual / 1000),
+          '9 из 9',
+          signedPercent.format((actual - plan) / plan)
+        ])
       }
     };
     const chatTopics = new Map(Object.keys(demoTopics).map(topic => [`chat-${topic}`, topic]));
@@ -1803,8 +1781,8 @@
     let activeReport;
     let weeklyScrollTarget;
     const reportLink = get('report-link');
-    const salesAnswer = get('sales-answer');
     const caseAnswer = get('case-answer');
+    const answerRecommendation = get('answer-recommendation');
     const pointerClickDuration = 260;
     const currentChat = () => demoTopics[chatTopics.get(pages[activeSlide])] ?? demoTopics.sales;
     function setColumnHeadings(row, columns) {
@@ -1820,7 +1798,11 @@
       setColumnHeadings(get('case-columns'), scenario.columns);
       const rows = get('case-rows');
       rows.replaceChildren();
-      for (const [label, ...values] of scenario.rows) addSalesRow(rows, label, values);
+      for (const [label, ...values] of scenario.rows) {
+        addSalesRow(rows, label, values).lastElementChild.className = 'sales-down';
+      }
+      get('sales-products').hidden = scenario !== demoTopics.sales;
+      answerRecommendation.hidden = scenario !== demoTopics.plan;
       caseAnswer.hidden = false;
     }
     function resetChat() {
@@ -1828,8 +1810,8 @@
       delete chat.dataset.instant;
       const topic = chatTopics.get(pages[activeSlide]);
       chat.dataset.step = 'empty';
-      salesAnswer.hidden = true;
       caseAnswer.hidden = true;
+      answerRecommendation.hidden = true;
       const scenario = currentChat();
       for (const [name, item] of topicItems) item.setAttribute('aria-current', String(name === topic));
       get('greeting').textContent = scenario.greeting ?? 'Чем могу помочь?';
@@ -1921,8 +1903,7 @@
       const scenario = currentChat();
       revealedChats.add(pages[activeSlide]);
       replyParts.forEach((part, i) => { part.textContent = scenario.reply[i]; });
-      salesAnswer.hidden = scenario !== demoTopics.sales;
-      if (scenario.rows) showCaseAnswer(scenario);
+      showCaseAnswer(scenario);
     }
     function showPage() {
       const slug = location.hash.slice(1).replace(/^questions-/, 'chat-');
