@@ -490,13 +490,18 @@
     .foundation-lines .conference-panel.warning strong { color: #a4304e; }
     .security-options { row-gap: .72cqw; }
     .security-options .conference-panel {
-      grid-row: span 4; grid-template-rows: subgrid; padding-block: 1.28cqw;
-      border-top: .24cqw solid #1b8996;
+      grid-row: span 5; grid-template-rows: subgrid; padding: 1.25cqw 1.5cqw;
     }
-    .security-transfer { padding: .7cqw .92cqw; border-radius: .55cqw; background: #eaf3f5; }
-    .security-options h4 { margin: 0 0 .28cqw; font-size: 1.34cqw; line-height: 1.2; color: #0c6466; }
+    .security-options h3 { font-size: 2.05cqw; }
+    .security-cost {
+      padding: .8cqw .95cqw; border-radius: .6cqw;
+      background: linear-gradient(118deg, #173b58, #125360); color: #fff;
+    }
+    .security-cost strong { display: block; margin-bottom: .28cqw; font-size: 1.66cqw; line-height: 1.14; }
+    .security-options h4 { margin: 0 0 .21cqw; font-size: 1.3cqw; line-height: 1.16; color: #0c6466; }
     .security-options .security-limit h4 { color: #455970; }
-    .security-options .conference-panel p { font-size: 1.52cqw; line-height: 1.3; text-wrap: wrap; }
+    .security-options .conference-panel p { font-size: 1.48cqw; line-height: 1.29; text-wrap: wrap; }
+    .security-options .security-cost p { color: #e1eef4; font-size: 1.35cqw; }
     .conference-slide .conference-body > .pilot-question {
       margin: 0; max-width: none; padding: 1.15cqw 1.45cqw; border-radius: .7cqw;
       background: #143b56; color: #fff; font-size: 2.02cqw; line-height: 1.28; font-weight: 650;
@@ -1352,39 +1357,45 @@
     <section class="slide conference-slide" id="data-security" aria-labelledby="data-security-title" hidden>
       <img class="brand" alt="Юкола-Инфо" width="523" height="166">
       <header>
-        <h2 id="data-security-title">Какие данные получает ИИ?</h2>
+        <h2 id="data-security-title">Безопасность данных и стоимость запуска ИИ</h2>
       </header>
       <div class="conference-body">
         <div class="conference-grid three security-options">
           <section class="conference-panel">
-            <h3>Облако напрямую</h3>
-            <div class="security-transfer">
-              <h4>На сервере провайдера</h4>
-              <p>Вопрос и данные Superset, нужные для ответа.</p>
+            <h3>Готовый облачный ИИ</h3>
+            <div class="security-cost">
+              <strong>Недорогой старт</strong>
+              <p>Подписка или оплата по объёму.</p>
             </div>
+            <div class="security-transfer"><h4>Где обрабатываются данные</h4><p>Провайдер получает вопрос и данные Superset для ответа.</p></div>
             <div><h4>Плюс</h4><p>Быстрый запуск и доступ к сильным моделям.</p></div>
-            <div class="security-limit"><h4>Ограничение</h4><p>Хранение и использование данных зависят от договора с провайдером.</p></div>
+            <div class="security-limit"><h4>Ограничение</h4><p>Условия хранения данных задаёт провайдер.</p></div>
           </section>
           <section class="conference-panel">
-            <h3>Облако через шлюз</h3>
-            <div class="security-transfer">
-              <h4>Только разрешённые поля</h4>
-              <p>В облаке виден «Клиент 17». Шлюз подставляет имя внутри компании.</p>
+            <h3>ИИ с маскировкой данных</h3>
+            <div class="security-cost">
+              <strong>Дороже из-за настройки</strong>
+              <p>Тариф сервиса и настройка шлюза.</p>
             </div>
-            <div><h4>Плюс</h4><p>Сильные модели видят меньше чувствительных данных.</p></div>
-            <div class="security-limit"><h4>Ограничение</h4><p>Нужны правила маскировки и проверка риска раскрытия данных.</p></div>
+            <div class="security-transfer">
+              <h4>Где обрабатываются данные</h4>
+              <p>В облаке модель видит «Клиент 17». Имя подставляем внутри компании.</p>
+            </div>
+            <div><h4>Плюс</h4><p>Сильная модель получает меньше чувствительных данных.</p></div>
+            <div class="security-limit"><h4>Ограничение</h4><p>Нужно проверить, можно ли узнать клиента по другим полям.</p></div>
           </section>
           <section class="conference-panel">
-            <h3>ИИ внутри контура</h3>
-            <div class="security-transfer">
-              <h4>Обработка внутри компании</h4>
-              <p>Модель в закрытом контуре на своих или арендованных GPU.</p>
+            <h3>ИИ внутри компании</h3>
+            <div class="security-cost">
+              <strong>Обычно дороже всего</strong>
+              <p>Аренда GPU и сопровождение.</p>
             </div>
-            <div><h4>Плюс</h4><p>Компания контролирует, кто видит данные и где они хранятся.</p></div>
-            <div class="security-limit"><h4>Ограничение</h4><p>Расходы на GPU и поддержку. Качество проверяем на своих задачах.</p></div>
+            <div class="security-transfer"><h4>Где обрабатываются данные</h4><p>Вопросы и данные остаются внутри контура компании.</p></div>
+            <div><h4>Плюс</h4><p>Компания управляет доступом и хранением данных.</p></div>
+            <div class="security-limit"><h4>Ограничение</h4><p>Качество на сложных задачах зависит от выбранной модели.</p></div>
           </section>
         </div>
-        <div class="conference-callout"><p>Доступ к данным Superset через MCP ограничен правами пользователя или отчёта.</p></div>
+        <div class="conference-callout"><p>Во всех вариантах доступ к данным Superset через MCP ограничен правами пользователя или отчёта.</p></div>
       </div>
     </section>
 
