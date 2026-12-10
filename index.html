@@ -2061,6 +2061,10 @@
         reveal.hidden = false;
         return;
       }
+      if (pages[activeSlide] === 'summary') {
+        location.hash = reportLink.hash;
+        return;
+      }
       nextSlide();
     }
     back.onclick = () => {
