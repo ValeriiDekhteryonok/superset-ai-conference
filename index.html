@@ -273,7 +273,7 @@
     .chat-slide [hidden] { display: none; }
     .chat-slide > .brand { position: absolute; bottom: 1.6cqw; left: 4.65cqw; width: 7.7cqw; }
     .demo-topic-strip {
-      grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)) minmax(0,1.28fr);
+      grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
       gap: .64cqw; margin: 0; padding: 0; list-style: none;
     }
     .demo-topic-strip li {
@@ -782,7 +782,7 @@
     <section class="slide monday" id="monday-question" aria-labelledby="monday-title" hidden>
       <img class="brand" alt="Юкола-Инфо" width="523" height="166">
       <h2 id="monday-title">Вопрос в понедельник утром</h2>
-      <p class="monday-question">Почему маржа упала на <strong>2 п.&nbsp;п.</strong><br>
+      <p class="monday-question">Почему маржа упала на <strong>2,5 п.&nbsp;п.</strong><br>
         и какие клиенты сильнее всего повлияли на снижение?</p>
       <div class="monday-routes" aria-live="polite">
         <section class="monday-route" aria-labelledby="monday-analyst" hidden>
@@ -847,14 +847,12 @@
     <section class="slide sales-demo-intro" id="sales-demo-intro" aria-labelledby="sales-demo-title" hidden>
       <img class="brand" alt="Юкола-Инфо" width="523" height="166">
       <header>
-        <h2 id="sales-demo-title">Четыре вопроса <span>к данным</span></h2>
+        <h2 id="sales-demo-title">Два вопроса <span>к данным</span></h2>
         <p>Зададим их агенту обычным языком и разберём ответы.</p>
       </header>
       <ol class="sales-demo-topics">
         <li><div><h3>Анализ продаж</h3><p>Что изменилось в продажах за месяц?</p></div></li>
         <li><div><h3>План-факт</h3><p>Где отклонение от плана продаж больше 5%?</p></div></li>
-        <li><div><h3>Рентабельность</h3><p>У каких товарных групп снизилась рентабельность?</p></div></li>
-        <li><div><h3>Просроченная дебиторка</h3><p>У кого самая большая просрочка свыше 30 дней?</p></div></li>
       </ol>
     </section>
     <section class="slide chat-slide" id="chat" aria-labelledby="chat-title" hidden>
@@ -1692,20 +1690,9 @@
       ['Сухие продукты для детского питания', 17419580, 9561788.99],
       ['Масло животное', 17506660, 10062683.78]
     ];
-    // Superset dashboard 28, dataset 139, chart 485. July and August 2026, saved profitability metric.
-    const profitabilityGroups = [
-      ['Корма растительные (Корм для рыб)', 0.5609807602, 0.1651433692],
-      ['Приправы и пряности', 0.061313854, -0.2706787883],
-      ['Сливки сухие', 0.1112416667, -0.022677603]
-    ];
-    const augustProfitability = changePercent.format(0.04980620114149779);
-    // Superset dashboard 25, dataset 144, chart 751. Snapshot on August 31, 2026.
-    const debtors = [39660.14, 1473.06, 764.8];
-    const overdueTotal = debtors.reduce((total, value) => total + value, 0);
     const decimalFormat = new Intl.NumberFormat('ru-RU', {minimumFractionDigits: 2, maximumFractionDigits: 2});
     const pointsFormat = new Intl.NumberFormat('ru-RU', {maximumFractionDigits: 1, signDisplay: 'always'});
     const planDeviation = (plan, actual) => signedPercent.format((actual - plan) / plan);
-    const debtorRows = debtors.map((amount, index) => ['Контрагент ' + (index + 1), decimalFormat.format(amount)]);
     const demoTopics = {
       sales: {
         title: 'Анализ продаж',
@@ -1723,28 +1710,6 @@
         caption: 'Продажи с НДС, млн BYN',
         columns: ['Товарная группа', 'План', 'Факт', 'Отклонение, млн', 'Отклонение, %'],
         rows: planGroups.map(([group, plan, actual]) => [group, salesMoney(plan), salesMoney(actual), signedSalesMoney(actual - plan), planDeviation(plan, actual)])
-      },
-      profitability: {
-        title: 'Рентабельность',
-        question: 'У каких товарных групп рентабельность в августе 2026 года снизилась сильнее всего по сравнению с июлем?',
-        reply: [
-          'В августе рентабельность снизилась у 12 товарных групп с положительной выручкой в обоих месяцах.',
-          'Общая рентабельность выросла с ' + changePercent.format(-0.0046190194) + ' до ' + augustProfitability + '.'
-        ],
-        caption: 'Рентабельность по метрике дашборда',
-        columns: ['Товарная группа', 'Июль', 'Август', 'Изм., п. п.'],
-        rows: profitabilityGroups.map(([group, july, august]) => [group, changePercent.format(july), changePercent.format(august), pointsFormat.format((august - july) * 100)])
-      },
-      receivables: {
-        title: 'Просроченная дебиторка',
-        question: 'Сколько задолженности просрочено больше чем на 30 дней на 31 августа 2026 года? Покажи крупнейших должников.',
-        reply: [
-          'На 31 августа просрочка свыше 30 дней составила ' + fmt.format(overdueTotal) + ' руб. по ' + debtors.length + ' контрагентам.',
-          'На крупнейшего должника приходится ' + changePercent.format(debtors[0] / overdueTotal) + ' суммы. Названия обезличены для показа.'
-        ],
-        caption: 'Просрочка свыше 30 дней на 31 августа 2026 года',
-        columns: ['Контрагент', 'Сумма, руб.'],
-        rows: debtorRows
       }
     };
     const chatTopics = new Map(Object.keys(demoTopics).map(topic => [`chat-${topic}`, topic]));
@@ -1965,7 +1930,10 @@
       const returningToCatalog = activeReport === daily && slug === 'report-catalog';
       activeReport = slug === 'daily' ? daily : slug === 'report' ? viewer : undefined;
       weeklyScrollTarget = undefined;
-      const legacyPage = {'data-preparation': 'data-foundation', 'answer-check': 'plan-gap', takeaways: 'questions'}[slug];
+      const legacyPage = {
+        'data-preparation': 'data-foundation', 'answer-check': 'plan-gap', takeaways: 'questions',
+        'chat-profitability': 'plan-gap', 'chat-receivables': 'plan-gap'
+      }[slug];
       const pageId = activeReport === viewer ? 'summary' : mcpOpen ? 'monday-question' : legacyPage ?? slug;
       const previousSlide = activeSlide;
       activeSlide = Math.max(0, pages.indexOf(pageId));
