@@ -1722,8 +1722,8 @@
     const conferenceSlides = new Map(Array.from(document.querySelectorAll('.conference-slide'), slide => [slide.id, slide]));
     for (const slide of conferenceSlides.values()) slide.querySelector('.brand').src = cover.querySelector('.brand').src;
     const pages = [
-      'cover', 'dashboard-agent', 'dashboard-questions', 'monday-question', 'data-model',
-      'chat', ...chatTopics.keys(),
+      'cover', 'dashboard-agent', 'dashboard-questions',
+      'chat', ...chatTopics.keys(), 'monday-question', 'data-model',
       'plan-gap', 'variance', 'verify-causes', 'anomaly-intro', 'anomaly-demo', 'anomaly-patterns',
       'cfo-decision', 'reserve', 'decision-boundary', 'proactive', 'schedule', 'report-catalog', 'daily', 'summary',
       'data-foundation', 'data-security', 'questions'
@@ -1731,6 +1731,7 @@
     const chapters = [
       ['cover', 'ИИ и Apache Superset'],
       ['chat', 'Вопросы к данным'],
+      ['monday-question', 'Подключение к данным'],
       ['plan-gap', 'Причины отклонений'],
       ['anomaly-intro', 'Поиск аномалий'],
       ['cfo-decision', 'Решения финансовой команды'],
