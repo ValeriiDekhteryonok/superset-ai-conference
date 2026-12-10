@@ -410,7 +410,8 @@
     .sales-source .sales-kpis { grid-template-columns: repeat(auto-fit,minmax(9cqw,1fr)); gap: .54cqw; }
     .sales-source .sales-kpis p { padding: .72cqw .78cqw; font-size: 1.17cqw; background: #fff; }
     .sales-source .sales-kpis strong { margin-top: .53cqw; font-size: 2.02cqw; color: #263d4f; text-align: center; }
-    .sales-kpi-change { display: block; margin-top: .3cqw; font-size: 1.08cqw; text-align: center; }
+    #sales-dashboard-body .sales-kpis { grid-template-columns: repeat(2,minmax(0,1.15fr) minmax(0,.85fr)); }
+    #sales-dashboard-body .sales-kpis p { display: grid; grid-template-rows: 1fr auto; padding-inline: .62cqw; }
     .sales-source .sales-breakdown h3 { font-size: 1.32cqw; }
     .sales-source .sales-breakdown table { font-size: 1.18cqw; }
     .sales-source .sales-breakdown :is(th,td) { padding: .43cqw .43cqw; }
@@ -1029,8 +1030,10 @@
             <div class="sales-source-tabs" id="demo-dashboard-tabs" hidden></div>
             <div class="sales-source-body" id="sales-dashboard-body">
               <div class="sales-kpis">
-                <p class="dashboard-match">Продажи с НДС (в учете), BYN<strong id="sales-source-total"></strong><span class="sales-kpi-change" id="sales-source-revenue-change"></span></p>
-                <p>Вес, кг<strong id="sales-source-volume"></strong><span class="sales-kpi-change" id="sales-source-volume-change"></span></p>
+                <p class="dashboard-match">Продажи с НДС, BYN<strong id="sales-source-total"></strong></p>
+                <p>Продажи к августу<strong><span id="sales-source-revenue-change"></span></strong></p>
+                <p>Вес, кг<strong id="sales-source-volume"></strong></p>
+                <p>Вес к августу<strong><span id="sales-source-volume-change"></span></strong></p>
               </div>
               <section class="sales-breakdown" aria-labelledby="sales-breakdown-title">
                 <h3 id="sales-breakdown-title">Продажи — номенклатурная группа, уровень 2</h3>
@@ -1754,7 +1757,7 @@
       ['sales-source-volume-change', salesVolume, volumeChange]
     ]) {
       const label = get(id);
-      label.textContent = rate + ' к августу';
+      label.textContent = rate;
       label.classList.add(salesDelta(totals) < 0 ? 'sales-down' : 'sales-up');
     }
     get('sales-superset-logo').src = document.querySelector('.mcp-source img').src;
