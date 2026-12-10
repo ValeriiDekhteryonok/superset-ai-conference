@@ -700,16 +700,6 @@
     .weekly-table thead { background: #edf4f6; color: #294d5f; }
     .weekly-table .weekly-gap-row { background: #fcf3f2; }
     .weekly-table tfoot { background: #edf5f3; font-weight: 700; }
-    .weekly-mix { display: grid; gap: .85em; }
-    .weekly-mix-row { display: grid; grid-template-columns: max-content minmax(0,1fr); align-items: center; gap: .7em; color: #344f63; font-size: .9em; }
-    .weekly-mix-row > span { white-space: nowrap; font-variant-numeric: tabular-nums; }
-    .weekly-mix-bar { display: flex; overflow: hidden; border-radius: .35em; }
-    .weekly-mix-bar span { display: grid; place-items: center; flex: 1; min-height: 2.35em; background: #2d7c79; color: #fff; font-weight: 650; }
-    .weekly-mix-bar span:first-child { flex: 0 0 var(--promo-share); background: #c58a43; color: #20170d; }
-    .weekly-mix-legend { display: flex; flex-wrap: wrap; gap: .55em 1.1em; padding-top: .2em; color: #3d5868; font-size: .82em; }
-    .weekly-mix-legend span { display: inline-flex; align-items: center; gap: .4em; }
-    .weekly-mix-legend span::before { content: ''; width: .72em; aspect-ratio: 1; border-radius: .15em; background: #2d7c79; }
-    .weekly-mix-legend span:first-child::before { background: #c58a43; }
     .weekly-report .report-decision { min-height: 40vh; }
     .weekly-report .report-sources { padding: 1em 0 1.35em; border-top: 1px solid #d5e0e5; color: #456171; font-size: .85em; }
     @media (max-width: 760px) {
@@ -1118,65 +1108,65 @@
       </div>
     </section>
 
-    <section class="report-viewer" id="report-viewer" aria-label="Сводка за ноябрь 2026 года" hidden>
+    <section class="report-viewer" id="report-viewer" aria-label="Отчёт за сентябрь 2026 года" hidden>
       <div class="report-toolbar"><a id="close-report" href="#summary">← К слайду</a></div>
       <article class="report-paper" aria-labelledby="report-title">
         <header class="report-header">
-          <div class="report-period">Учебный пример. Выручка за ноябрь 2026 года</div>
-          <h2 id="report-title" tabindex="-1">Рост на <span id="report-growth"></span>. Почему не выполнили план?</h2>
-          <p class="lead">К октябрю прибавили <span id="growth-actual"></span> тыс. BYN. Чтобы выполнить ноябрьский план, требовался прирост на <span id="growth-needed"></span> тыс. Торговые сети отстали от своей цели, а опт и онлайн покрыли лишь часть разницы.</p>
+          <div class="report-period">Данные демо-дашбордов Superset. Сентябрь 2026 года</div>
+          <h2 id="report-title" tabindex="-1">Продажи выросли на <span id="report-growth"></span>. Где отстали от плана?</h2>
+          <p class="lead">Продажи с НДС выросли к августу на <span id="growth-actual"></span> млн BYN. План выполнен на <span id="report-lead-attainment"></span>. Отставание сложилось в обоих направлениях, с наибольшим разрывом в пределах РБ.</p>
           <dl class="report-metrics">
-            <div><dt>План на ноябрь</dt><dd id="metric-plan"></dd></div>
-            <div><dt>Фактическая выручка</dt><dd id="metric-actual"></dd></div>
+            <div><dt>План на сентябрь</dt><dd id="metric-plan"></dd></div>
+            <div><dt>Продажи с НДС</dt><dd id="metric-actual"></dd></div>
             <div><dt>Выполнение плана</dt><dd id="metric-percent"></dd></div>
           </dl>
         </header>
         <section class="report-section" aria-labelledby="period-heading">
           <div>
-            <h3 id="period-heading">Когда сократилось отставание?</h3>
-            <p>7 ноября выручка опережала план на 10 тыс. BYN. Через неделю она уже была ниже плана, а к 21 ноября разрыв достиг 65 тыс. BYN.</p>
-            <p>С 22 по 30 ноября продажи принесли 325 тыс. BYN при плане 270 тыс. За эти девять дней отставание сократилось на <strong>55 тыс. BYN</strong>.</p>
+            <h3 id="period-heading">Как менялось отставание?</h3>
+            <p>К 7 сентября накопленный недобор составил <strong>17,48 млн BYN</strong>. К 21 сентября он вырос до <strong>53,17 млн BYN</strong>.</p>
+            <p>С 22 по 30 сентября продажи составили 36,99 млн BYN при плане 33,80 млн. За эти девять дней разрыв сократился на 3,19 млн BYN.</p>
           </div>
           <figure>
-            <figcaption>Отклонение от плана с начала месяца, тыс. BYN</figcaption>
+            <figcaption>Отклонение от плана с начала месяца, млн BYN</figcaption>
             <svg id="trend-chart" class="report-chart" viewBox="0 0 540 208" role="img" aria-labelledby="trend-title trend-desc"><title id="trend-title">Отклонение накопленной выручки от плана</title><desc id="trend-desc"></desc></svg>
           </figure>
         </section>
         <section class="report-section" aria-labelledby="channel-heading">
           <div>
             <h3 id="channel-heading">Где возник недобор?</h3>
-            <p>Продажи торговым сетям принесли 420 тыс. BYN при плане 460 тыс. На этот канал пришёлся весь недобор в <strong>40 тыс. BYN</strong>.</p>
-            <p>Опт превысил план на 20 тыс. BYN, онлайн добавил ещё 10 тыс. Именно поэтому в общем результате видна только четверть отставания сетей.</p>
+            <p>Продажи в пределах РБ составили <strong>34,74 млн BYN</strong> при плане 63,55 млн. Это 28,81 млн BYN недобора.</p>
+            <p>Продажи за пределы РБ составили 27,97 млн BYN при плане 49,15 млн. На это направление пришлось ещё 21,17 млн BYN отставания.</p>
           </div>
           <figure>
-            <figcaption>Вклад каналов в отклонение за ноябрь, тыс. BYN</figcaption>
-            <svg id="channel-chart" class="report-chart" viewBox="0 0 540 200" role="img" aria-labelledby="channel-title channel-desc"><title id="channel-title">Отклонения от плана по каналам</title><desc id="channel-desc"></desc></svg>
+            <figcaption>Вклад направлений в отклонение за сентябрь, млн BYN</figcaption>
+            <svg id="channel-chart" class="report-chart" viewBox="0 0 540 175" role="img" aria-labelledby="channel-title channel-desc"><title id="channel-title">Отклонения от плана по направлениям</title><desc id="channel-desc"></desc></svg>
           </figure>
         </section>
         <section class="scenario" aria-labelledby="scenario-heading">
-          <h3 id="scenario-heading">Сколько нужно продать сетям в следующем месяце?</h3>
-          <p>Возьмём для расчёта декабрьскую цель в <strong id="scenario-plan"></strong>, как в ноябре. Выручка, которую нужно получить от сетей, зависит от результата опта и онлайна.</p>
+          <h3 id="scenario-heading">Сколько нужно продать в пределах РБ?</h3>
+          <p>Для сценарного расчёта возьмём сентябрьский план <strong id="scenario-plan"></strong> как ориентир. Посмотрим, какая сумма потребуется внутри РБ при разных результатах экспорта.</p>
           <div class="scenario-grid">
             <fieldset id="scenario-options">
-              <legend>Продажи опта и онлайна</legend>
+              <legend>Продажи за пределы РБ</legend>
               <div class="scenario-options">
-                <label><input type="radio" name="channel-scenario" value="actual" checked><span>Как в ноябре</span></label>
+                <label><input type="radio" name="channel-scenario" value="actual" checked><span>Как в сентябре</span></label>
                 <label><input type="radio" name="channel-scenario" value="plan"><span>На уровне плана</span></label>
               </div>
             </fieldset>
             <div class="scenario-result" aria-live="polite" aria-atomic="true">
-              Нужно получить от сетей<strong id="network-target"></strong><small id="network-gap"></small>
+              Нужно продать в пределах РБ<strong id="network-target"></strong><small id="network-gap"></small>
             </div>
           </div>
           <p class="scenario-math" id="scenario-math"></p>
         </section>
         <section class="report-decision" aria-labelledby="actions-heading">
-          <h3 id="actions-heading">Что сделать в декабре</h3>
+          <h3 id="actions-heading">Что проверить перед следующим прогнозом</h3>
           <ol class="report-actions">
-            <li><h4>Согласовать дополнительные поставки сетям</h4>
-              <p>Если опт и онлайн принесут 440 тыс. BYN, согласуйте с сетями дополнительные поставки на 40 тыс. BYN к ноябрьскому объёму продаж. Если оба канала подтвердят заказы на 470 тыс., достаточно добрать через сети 10 тыс. В прогноз включайте заказы с согласованной датой отгрузки.</p></li>
-            <li><h4>Сверить продажи с планом 14 декабря</h4>
-              <p>К 14 ноября отставание уже составляло 45 тыс. BYN, а за следующую неделю выросло ещё на 20 тыс. Если в декабре к середине месяца факт снова окажется ниже плана, в тот же день определите с менеджерами, какими заказами и к каким датам можно закрыть разрыв.</p></li>
+            <li><h4>Разобрать отклонения по двум направлениям</h4>
+              <p>В «План - Факте» выделить товарные группы с наибольшим недобором отдельно для продаж внутри РБ и экспорта. Проверить, какая часть связана с весом продаж, а какая со средней ценой.</p></li>
+            <li><h4>Сверять накопленный факт каждую неделю</h4>
+              <p>В сентябре разрыв был заметен уже к 7-му числу. На первой недельной сверке обновить прогноз и обсудить с продажами заказы, по которым готовы подтвердить объём и дату отгрузки.</p></li>
           </ol>
         </section>
       </article>
@@ -1223,7 +1213,7 @@
             </a>
             <a class="report-catalog-card" href="#summary">
               <h3>Месячный отчёт</h3>
-              <p>Выполнение плана и отклонения по каналам за месяц.</p>
+              <p>Выполнение плана и отклонения по направлениям за месяц.</p>
               <span class="report-card-action">Открыть <span aria-hidden="true">→</span></span>
             </a>
             <div class="report-catalog-card report-card-later">
@@ -1238,30 +1228,30 @@
         </div>
       </div>
     </section>
-    <section class="report-viewer weekly-report" id="daily" aria-label="Еженедельная сводка за 7–13 декабря 2026 года" hidden>
+    <section class="report-viewer weekly-report" id="daily" aria-label="Еженедельная сводка за 24–30 августа 2026 года" hidden>
       <div class="report-toolbar"><a id="close-weekly-report" href="#report-catalog">← К каталогу отчётов</a></div>
       <article class="report-paper" aria-labelledby="daily-title">
         <header class="report-header">
-          <div class="report-period">Учебный пример. 7–13 декабря 2026 года</div>
+          <div class="report-period">Данные демо-дашбордов Superset. 24–30 августа 2026 года</div>
           <h2 id="daily-title" tabindex="-1">Еженедельная сводка для CFO</h2>
-          <p class="lead">Торговые сети дали основную часть отставания по продажам. На этой неделе стоит уточнить даты отгрузок сетям, проверить маржу ближайших акций и согласовать оплату двух просроченных счетов.</p>
+          <p class="lead">Продажи с НДС прибавили <span id="weekly-sales-change"></span> к 17–23 августа, а вес продаж снизился на <span id="weekly-weight-drop"></span>. Продажи за пределы РБ превысили план и покрыли часть недобора внутри страны.</p>
           <dl class="report-metrics">
-            <div><dt>Продажи за неделю</dt><dd id="daily-actual"></dd></div>
+            <div><dt>Продажи с НДС за неделю</dt><dd id="daily-actual"></dd></div>
             <div><dt>Выполнение плана</dt><dd id="daily-percent"></dd></div>
-            <div><dt>Валовая маржа</dt><dd>18%</dd></div>
-            <div><dt>Новая просрочка</dt><dd>24 тыс. BYN</dd></div>
+            <div><dt>Рентабельность за июль</dt><dd id="weekly-profitability"></dd></div>
+            <div><dt>Просрочка на 30 августа</dt><dd id="weekly-overdue"></dd></div>
           </dl>
         </header>
         <section class="report-section" aria-labelledby="daily-gap-title" data-report-stop>
           <div>
-            <h3 id="daily-gap-title">Продажи отстали от плана на <span id="daily-gap"></span> тыс. BYN</h3>
-            <p>Торговые сети дали <strong id="daily-retail"></strong> тыс. BYN недобора. На них пришлось <strong id="daily-retail-share"></strong> общего отставания.</p>
-            <p>По заказам сетей проверьте, какие поставки перенесены или отменены и какие суммы можно включить в прогноз следующей недели.</p>
+            <h3 id="daily-gap-title">Продажи отстали от плана на <span id="daily-gap"></span> млн BYN</h3>
+            <p>В пределах РБ недобор составил <strong id="weekly-domestic-gap"></strong> млн BYN. Продажи за пределы РБ дали <strong id="weekly-export-surplus"></strong> млн BYN сверх плана.</p>
+            <p>Проверку стоит начать с товарных групп внутри РБ, чтобы понять, какие позиции дали основную часть недобора.</p>
           </div>
           <figure>
-            <figcaption id="weekly-sales-caption">Продажи по каналам, тыс. BYN</figcaption>
+            <figcaption id="weekly-sales-caption">Продажи с НДС по направлениям, млн BYN</figcaption>
             <table class="weekly-table" aria-labelledby="weekly-sales-caption">
-              <thead><tr><th scope="col">Канал</th><th scope="col">План</th><th scope="col">Факт</th><th scope="col">Отклонение</th></tr></thead>
+              <thead><tr><th scope="col">Направление</th><th scope="col">План</th><th scope="col">Факт</th><th scope="col">Отклонение</th></tr></thead>
               <tbody id="weekly-channel-rows"></tbody>
               <tfoot id="weekly-channel-total"></tfoot>
             </table>
@@ -1269,71 +1259,68 @@
         </section>
         <section class="report-section" aria-labelledby="daily-margin-title" data-report-stop>
           <div>
-            <h3 id="daily-margin-title">Маржа снизилась с 20% до 18%</h3>
-            <p>Доля акций в выручке выросла с <strong>30% до 40%</strong>. В обе недели маржа акционных продаж составила 6%, остальных продаж 26%.</p>
-            <p>В этом примере изменение структуры продаж объясняет всё снижение на 2 п. п.</p>
+            <h3 id="daily-margin-title">Рентабельность улучшилась в июле</h3>
+            <p>За последний закрытый месяц общая рентабельность выросла с <strong id="weekly-profitability-prior"></strong> до <strong id="weekly-profitability-recent"></strong>.</p>
+            <p>Продажи в пределах РБ вышли в плюс. По продажам за пределы РБ прибыль всё ещё отрицательная. Это месячный срез дашборда «Рентабельность».</p>
           </div>
           <figure>
-            <figcaption>Доля в выручке за неделю</figcaption>
-            <div class="weekly-mix">
-              <div class="weekly-mix-row"><span>30.11–06.12</span><div class="weekly-mix-bar" style="--promo-share:30%"><span>30%</span><span>70%</span></div></div>
-              <div class="weekly-mix-row"><span>07.12–13.12</span><div class="weekly-mix-bar" style="--promo-share:40%"><span>40%</span><span>60%</span></div></div>
-              <div class="weekly-mix-legend"><span>Акционные продажи</span><span>Остальные продажи</span></div>
-            </div>
+            <figcaption id="weekly-profit-caption">Рентабельность по направлениям</figcaption>
+            <table class="weekly-table" aria-labelledby="weekly-profit-caption">
+              <thead><tr><th scope="col">Направление</th><th scope="col">Июнь</th><th scope="col">Июль</th><th scope="col">Изм., п. п.</th></tr></thead>
+              <tbody id="weekly-profit-rows"></tbody>
+              <tfoot id="weekly-profit-total"></tfoot>
+            </table>
           </figure>
         </section>
         <section class="report-section" aria-labelledby="daily-debt-title" data-report-stop>
           <div>
-            <h3 id="daily-debt-title">Два счёта перешли в просрочку</h3>
-            <p>У одного покупателя истёк срок оплаты двух счетов на <strong>24 тыс. BYN</strong>. На конец недели просрочка составляла два и три дня.</p>
-            <p>Начните с проверки поступлений и запросите у покупателя дату оплаты остатка.</p>
+            <h3 id="daily-debt-title">Просрочка на конец недели</h3>
+            <p>На 30 августа в просрочке <strong id="weekly-overdue-detail"></strong>. Из этой суммы <strong id="weekly-overdue-older"></strong> приходится на задолженность старше 30 дней.</p>
+            <p>Для платёжного прогноза в первую очередь уточните сроки поступления по задолженности старше 30 дней.</p>
           </div>
           <figure>
-            <figcaption id="weekly-debt-caption">Новая просрочка на 13 декабря</figcaption>
+            <figcaption id="weekly-debt-caption">Возраст просрочки на 30 августа</figcaption>
             <table class="weekly-table" aria-labelledby="weekly-debt-caption">
-              <thead><tr><th scope="col">Счёт</th><th scope="col">Срок оплаты</th><th scope="col">Дни</th><th scope="col">Тыс. BYN</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">Счёт 1</th><td>10 декабря</td><td>3</td><td>14</td></tr>
-                <tr><th scope="row">Счёт 2</th><td>11 декабря</td><td>2</td><td>10</td></tr>
-              </tbody>
-              <tfoot><tr><th scope="row" colspan="3">Итого</th><td>24</td></tr></tfoot>
+              <thead><tr><th scope="col">Срок просрочки</th><th scope="col">Сумма, руб.</th></tr></thead>
+              <tbody id="weekly-debt-rows"></tbody>
+              <tfoot id="weekly-debt-total"></tfoot>
             </table>
           </figure>
         </section>
         <section class="report-decision" aria-labelledby="weekly-actions-title" data-report-stop>
-          <h3 id="weekly-actions-title">Что сделать на этой неделе</h3>
+          <h3 id="weekly-actions-title">Что проверить по итогам недели</h3>
           <ol class="report-actions">
-            <li><h4>Уточнить прогноз по сетям</h4>
-              <p><strong>Продажи и логистика, до 15 декабря.</strong> Сверить недобор с заказами и включить в прогноз поставки с подтверждённой датой отгрузки.</p></li>
-            <li><h4>Пересчитать маржу ближайших акций</h4>
-              <p><strong>Коммерческий отдел, до запуска акций.</strong> Пересчитать валовую маржу по условиям скидок и согласовать предложения, которые опускают её ниже целевого уровня.</p></li>
-            <li><h4>Подтвердить оплату двух счетов</h4>
-              <p><strong>Казначейство и менеджер клиента, 14 декабря.</strong> Сверить поступления, получить дату оплаты и обновить платёжный прогноз по остаткам.</p></li>
+            <li><h4>Разложить недобор внутри РБ по товарным группам</h4>
+              <p><strong>Отдел продаж.</strong> Для групп с наибольшим отклонением проверить объём и среднюю цену. Если часть отгрузок перенеслась, уточнить новые даты.</p></li>
+            <li><h4>Найти убыточные группы в экспорте</h4>
+              <p><strong>Финансовая команда.</strong> В июльском срезе сопоставить прибыль, себестоимость и транспортные расходы по группам. Так можно выбрать позиции для пересмотра цены или условий поставки.</p></li>
+            <li><h4>Обновить прогноз по просрочке старше 30 дней</h4>
+              <p><strong>Казначейство и менеджеры клиентов.</strong> Уточнить ожидаемые даты оплаты и внести подтверждённые суммы в платёжный прогноз.</p></li>
           </ol>
         </section>
-        <footer class="report-sources">Для сверки используйте дашборды Superset «План - Факт», «Рентабельность» и «Просроченная дебиторская задолженность».</footer>
+        <footer class="report-sources">Источники — демо-дашборды Superset «Анализ продаж», «План - Факт», «Рентабельность» и «Просроченная дебиторская задолженность».</footer>
       </article>
     </section>
     <section class="slide conference-slide" id="summary" aria-labelledby="summary-title" hidden>
       <img class="brand" alt="Юкола-Инфо" width="523" height="166">
-      <header><h2 id="summary-title" tabindex="-1">Месячный отчёт для финансового директора</h2><p>Отдельный учебный пример. Выручка за ноябрь 2026 года</p></header>
+      <header><h2 id="summary-title" tabindex="-1">Месячный отчёт для финансового директора</h2><p>Данные демо-дашбордов Superset. Сентябрь 2026 года</p></header>
       <div class="conference-body">
         <div class="conference-grid chart-and-copy">
           <section class="conference-panel">
             <h3>Где возникло отставание</h3>
             <figure class="summary-chart">
-              <figcaption>Отклонение от плана, тыс. BYN</figcaption>
-              <svg id="summary-channel-chart" class="report-chart" viewBox="0 0 540 200" role="img" aria-labelledby="summary-channel-title summary-channel-desc"><title id="summary-channel-title">Отклонения от плана по каналам</title><desc id="summary-channel-desc"></desc></svg>
+              <figcaption>Отклонение от плана, млн BYN</figcaption>
+              <svg id="summary-channel-chart" class="report-chart" viewBox="0 0 540 175" role="img" aria-labelledby="summary-channel-title summary-channel-desc"><title id="summary-channel-title">Отклонения от плана по направлениям</title><desc id="summary-channel-desc"></desc></svg>
             </figure>
           </section>
           <section class="conference-panel tint">
             <h3>Выполнение плана</h3>
             <strong class="summary-value" id="summary-attainment"></strong>
             <p id="summary-result"></p>
-            <div class="conference-callout"><p><strong>Действие.</strong> Согласовать дополнительные поставки сетям и учесть в прогнозе заказы с подтверждённой датой отгрузки.</p></div>
+            <div class="conference-callout"><p>Начать разбор с товарных групп внутри РБ, где недобор оказался больше.</p></div>
           </section>
         </div>
-        <a class="summary-detail" id="report-link" href="#report">Открыть полный отчёт за ноябрь</a>
+        <a class="summary-detail" id="report-link" href="#report">Открыть полный отчёт за сентябрь</a>
       </div>
     </section>
 
@@ -1479,45 +1466,49 @@
     const fmt = new Intl.NumberFormat('ru-RU');
     const question = 'Сравни продажи с НДС и вес в сентябре и августе 2026 года. Покажи, какие товарные группы сильнее всего повлияли на итог.';
     const get = id => document.getElementById(id);
-    // Sample figures for the November briefing, in thousands of BYN.
+    const moneyFormat = new Intl.NumberFormat('ru-RU', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+    const salesMoney = value => moneyFormat.format(value / 1e6);
+    const salesDelta = ([august, september]) => september - august;
+    const salesChangeRate = totals => salesDelta(totals) / totals[0];
+    const changePercent = new Intl.NumberFormat('ru-RU', {style: 'percent', maximumFractionDigits: 1});
+    const signedPercent = new Intl.NumberFormat('ru-RU', {style: 'percent', maximumFractionDigits: 1, signDisplay: 'always'});
+    const signedSalesMoney = value => (value < 0 ? '−' : value > 0 ? '+' : '') + salesMoney(Math.abs(value));
+    // Superset dashboard 29, dataset 137. Cumulative plan and fact in BYN, September 2026.
     const checkpoints = [
-      { day: 7, plan: 210, actual: 220 },
-      { day: 14, plan: 420, actual: 375 },
-      { day: 21, plan: 630, actual: 565 },
-      { day: 30, plan: 900, actual: 890 }
+      { day: 7, plan: 26305400, actual: 8825048.93 },
+      { day: 14, plan: 52597750, actual: 15863929.12 },
+      { day: 21, plan: 78890100, actual: 25720217.41 },
+      { day: 30, plan: 112694550, actual: 62711737.23 }
     ];
-    const channels = [
-      { label: 'Сети', plan: 460, actual: 420 },
-      { label: 'Опт', plan: 290, actual: 310 },
-      { label: 'Онлайн', plan: 150, actual: 160 }
+    const monthlyDirections = [
+      { label: 'В пределах РБ', plan: 63548310, actual: 34739288.44 },
+      { label: 'За пределы РБ', plan: 49146240, actual: 27972448.79 }
     ];
-    const november = checkpoints[checkpoints.length - 1];
-    const attainment = (100 * november.actual / november.plan).toLocaleString('ru-RU', { maximumFractionDigits: 1 }) + '%';
-    const octoberRevenue = 680;
-    const growth = november.actual - octoberRevenue;
-    const growthRate = (growth / octoberRevenue).toLocaleString('ru-RU', {style: 'percent', maximumFractionDigits: 1});
-    get('summary-attainment').textContent = attainment;
-    get('summary-result').textContent = 'Факт ' + november.actual + ' тыс. BYN при плане ' + november.plan
-      + ' тыс. BYN. Основное отставание пришлось на торговые сети.';
+    const septemberPlan = checkpoints.at(-1);
+    const septemberAttainment = changePercent.format(septemberPlan.actual / septemberPlan.plan);
+    const growth = salesDelta(salesRevenue);
+    const growthRate = changePercent.format(salesChangeRate(salesRevenue));
+    get('summary-attainment').textContent = septemberAttainment;
+    get('summary-result').textContent = 'Факт ' + salesMoney(septemberPlan.actual) + ' млн BYN при плане '
+      + salesMoney(septemberPlan.plan) + ' млн BYN. Общий недобор составил ' + salesMoney(septemberPlan.plan - septemberPlan.actual) + ' млн BYN.';
     get('report-growth').textContent = growthRate;
-    get('growth-actual').textContent = growth;
-    get('growth-needed').textContent = november.plan - octoberRevenue;
-    get('metric-plan').textContent = november.plan + ' тыс. BYN';
-    get('metric-actual').textContent = november.actual + ' тыс. BYN';
-    get('metric-percent').textContent = attainment;
-    get('scenario-plan').textContent = november.plan + ' тыс. BYN';
+    get('growth-actual').textContent = salesMoney(growth);
+    get('report-lead-attainment').textContent = septemberAttainment;
+    get('metric-plan').textContent = salesMoney(septemberPlan.plan) + ' млн BYN';
+    get('metric-actual').textContent = salesMoney(septemberPlan.actual) + ' млн BYN';
+    get('metric-percent').textContent = septemberAttainment;
+    get('scenario-plan').textContent = salesMoney(septemberPlan.plan) + ' млн BYN';
 
     const scenarios = get('scenario-options');
     function showScenario() {
       const basis = scenarios.querySelector('input:checked').value;
-      const retail = channels.find(channel => channel.label === 'Сети');
-      const otherRevenue = channels.reduce((sum, channel) => channel === retail ? sum : sum + channel[basis], 0);
-      const target = november.plan - otherRevenue;
-      const extra = target - retail.actual;
-      get('network-target').textContent = fmt.format(target) + ' тыс. BYN';
-      get('network-gap').textContent = 'На ' + fmt.format(extra) + ' тыс. больше ноябрьских продаж сетям (' + retail.actual + ' тыс. BYN).';
-      get('scenario-math').textContent = 'Из общей цели ' + november.plan + ' тыс. BYN опт и онлайн дают '
-        + otherRevenue + ' тыс. Остальные ' + target + ' тыс. приходятся на сети.';
+      const [domestic, exports] = monthlyDirections;
+      const target = septemberPlan.plan - exports[basis];
+      const extra = target - domestic.actual;
+      get('network-target').textContent = salesMoney(target) + ' млн BYN';
+      get('network-gap').textContent = 'На ' + salesMoney(extra) + ' млн BYN больше продаж в пределах РБ за сентябрь.';
+      get('scenario-math').textContent = 'Из общей цели ' + salesMoney(septemberPlan.plan) + ' млн BYN вычитаем '
+        + salesMoney(exports[basis]) + ' млн BYN продаж за пределы РБ.';
     }
     scenarios.addEventListener('change', showScenario);
     showScenario();
@@ -1532,49 +1523,44 @@
 
     function drawTrend() {
       const svg = get('trend-chart');
-      const x = day => 65 + (day - 7) * 437 / 23;
-      const y = delta => 48 - delta * 1.65;
+      const x = day => 74 + (day - 7) * 411 / 23;
+      const y = delta => 23 - delta / 1e6 * 2.45;
       const deltas = checkpoints.map(p => p.actual - p.plan);
-      for (const value of [0, -30, -60]) {
-        chartMark(svg, 'line', {x1: 48, x2: 524, y1: y(value), y2: y(value), stroke: value ? '#dce4e8' : '#8298a1', 'stroke-dasharray': value ? 'none' : '5 4'});
-        chartMark(svg, 'text', {x: 39, y: y(value) + 5, 'text-anchor': 'end'}, signed(value));
+      for (const value of [0, -20, -40, -60]) {
+        const tickY = y(value * 1e6);
+        chartMark(svg, 'line', {x1: 48, x2: 524, y1: tickY, y2: tickY, stroke: value ? '#dce4e8' : '#8298a1', 'stroke-dasharray': value ? 'none' : '5 4'});
+        chartMark(svg, 'text', {x: 39, y: tickY + 5, 'text-anchor': 'end'}, signed(value));
       }
       chartMark(svg, 'polyline', {points: checkpoints.map((p,i) => x(p.day) + ',' + y(deltas[i])).join(' '), fill: 'none', stroke: '#146d78', 'stroke-width': 3.5, 'stroke-linejoin': 'round'});
       checkpoints.forEach((p, i) => {
         const posX = x(p.day), posY = y(deltas[i]);
         chartMark(svg, 'circle', {cx: posX, cy: posY, r: 5.3, fill: '#146d78', stroke: 'white', 'stroke-width': 2});
-        chartMark(svg, 'text', {x: posX, y: posY + (deltas[i] === Math.min(...deltas) ? 24 : -12), 'text-anchor': 'middle', class: 'value'}, signed(deltas[i]));
-        chartMark(svg, 'text', {x: posX, y: 203, 'text-anchor': 'middle'}, p.day + ' ноября');
+        chartMark(svg, 'text', {x: posX, y: posY - 12, 'text-anchor': 'middle', class: 'value'}, signedSalesMoney(deltas[i]));
+        chartMark(svg, 'text', {x: posX, y: 198, 'text-anchor': 'middle'}, p.day + ' сент.');
       });
-      get('trend-desc').textContent = checkpoints.map((p, i) => p.day + ' ноября ' + signed(deltas[i]) + ' тыс. BYN').join('. ');
+      get('trend-desc').textContent = checkpoints.map((p, i) => p.day + ' сентября ' + signedSalesMoney(deltas[i]) + ' млн BYN').join('. ');
     }
 
     function drawChannels(svg, description) {
-      const rows = [...channels, {label: 'Итого', ...november}];
-      const zero = 350, scale = 4.65;
-      chartMark(svg, 'line', {x1: zero, x2: zero, y1: 10, y2: 175, stroke: '#8298a1'});
-      chartMark(svg, 'line', {x1: 5, x2: 524, y1: 129, y2: 129, stroke: '#dce4e8'});
+      const rows = [...monthlyDirections, {label: 'Итого', ...septemberPlan}];
+      const zero = 515;
+      const scale = 313 / (septemberPlan.plan - septemberPlan.actual);
+      chartMark(svg, 'line', {x1: zero, x2: zero, y1: 10, y2: 145, stroke: '#8298a1'});
+      chartMark(svg, 'line', {x1: 5, x2: 524, y1: 96, y2: 96, stroke: '#dce4e8'});
       rows.forEach((row, i) => {
         const delta = row.actual - row.plan;
         const total = i === rows.length - 1;
         const top = 14 + i * 40 + (total ? 9 : 0), end = zero + delta * scale;
         chartMark(svg, 'text', {x: 6, y: top + 18, class: total ? 'value' : ''}, row.label);
         chartMark(svg, 'rect', {x: Math.min(zero,end), y: top, width: Math.abs(end - zero), height: 24, rx: 2, fill: total ? '#435d72' : delta < 0 ? '#b6534c' : '#22847a'});
-        chartMark(svg, 'text', {x: end + (delta < 0 ? -8 : 8), y: top + 18, 'text-anchor': delta < 0 ? 'end' : 'start', class: 'value'}, signed(delta));
+        chartMark(svg, 'text', {x: end - 8, y: top + 18, 'text-anchor': 'end', class: 'value'}, signedSalesMoney(delta));
       });
-      chartMark(svg, 'text', {x: zero, y: 195, 'text-anchor': 'middle'}, '0');
-      description.textContent = rows.map(r => r.label + ' ' + signed(r.actual - r.plan) + ' тыс. BYN').join('. ');
+      chartMark(svg, 'text', {x: zero, y: 164, 'text-anchor': 'middle'}, '0');
+      description.textContent = rows.map(r => r.label + ' ' + signedSalesMoney(r.actual - r.plan) + ' млн BYN').join('. ');
     }
     drawTrend();
     drawChannels(get('channel-chart'), get('channel-desc'));
     drawChannels(get('summary-channel-chart'), get('summary-channel-desc'));
-    const moneyFormat = new Intl.NumberFormat('ru-RU', {minimumFractionDigits: 2, maximumFractionDigits: 2});
-    const salesMoney = value => moneyFormat.format(value / 1e6);
-    const salesDelta = ([august, september]) => september - august;
-    const salesChangeRate = totals => salesDelta(totals) / totals[0];
-    const changePercent = new Intl.NumberFormat('ru-RU', {style: 'percent', maximumFractionDigits: 1});
-    const signedPercent = new Intl.NumberFormat('ru-RU', {style: 'percent', maximumFractionDigits: 1, signDisplay: 'always'});
-    const signedSalesMoney = value => (value < 0 ? '−' : value > 0 ? '+' : '') + salesMoney(Math.abs(value));
     function addSalesRow(body, label, values) {
       const row = body.insertRow();
       const heading = document.createElement('th');
@@ -1613,9 +1599,6 @@
       'Самый большой вклад в рост у группы «' + bestSalesGroup.label + '» (' + signedSalesMoney(salesDelta(bestSalesGroup.revenue)) + ' млн BYN).'
     ];
     const replyParts = [get('answer-lead'), get('answer-detail')];
-    // Superset dashboard 29, dataset 137. September 2026, saved BYN plan and actual metrics.
-    const septemberPlan = {plan: 112694550, actual: 62711737.23};
-    const septemberAttainment = changePercent.format(septemberPlan.actual / septemberPlan.plan);
     const marginPlan = 31;
     const marginFactors = [['Цена сырья', -1.2], ['Скидки', -0.8], ['Списания и брак', -0.3], ['Структура продаж', -0.2]];
     const marginActual = marginFactors.reduce((level, [, change]) => level + change, marginPlan);
@@ -1749,20 +1732,56 @@
     const chapterName = get('chapter-name');
     const progressTrack = document.querySelector('.deck-progress-track');
 
-    const weeklyChannels = [['Торговые сети', 100, 74], ['Опт', 80, 74], ['Онлайн', 45, 42]];
-    const weeklyPlan = weeklyChannels.reduce((total, [, plan]) => total + plan, 0);
-    const weeklyActual = weeklyChannels.reduce((total, [, , actual]) => total + actual, 0);
+    // Superset datasets 136 and 137. Sales with VAT and weight for 17–23 and 24–30 August 2026.
+    const weeklyDirections = [['В пределах РБ', 7472850, 3499846.89], ['За пределы РБ', 4970490, 5495851.84]];
+    const weeklyPlan = weeklyDirections.reduce((total, [, plan]) => total + plan, 0);
+    const weeklyActual = weeklyDirections.reduce((total, [, , actual]) => total + actual, 0);
     const weeklyGap = weeklyPlan - weeklyActual;
-    const weeklyRetailGap = weeklyChannels[0][1] - weeklyChannels[0][2];
     const weeklyRows = get('weekly-channel-rows');
-    for (const [channel, plan, actual] of weeklyChannels) addSalesRow(weeklyRows, channel, [plan, actual, signed(actual - plan)]);
+    for (const [direction, plan, actual] of weeklyDirections) {
+      addSalesRow(weeklyRows, direction, [salesMoney(plan), salesMoney(actual), signedSalesMoney(actual - plan)]);
+    }
     weeklyRows.firstElementChild.classList.add('weekly-gap-row');
-    addSalesRow(get('weekly-channel-total'), 'Итого', [weeklyPlan, weeklyActual, signed(-weeklyGap)]);
+    addSalesRow(get('weekly-channel-total'), 'Итого', [salesMoney(weeklyPlan), salesMoney(weeklyActual), signedSalesMoney(-weeklyGap)]);
+    get('weekly-sales-change').textContent = changePercent.format(salesChangeRate([8940488.60, weeklyActual]));
+    get('weekly-weight-drop').textContent = changePercent.format(-salesChangeRate([1310747.98, 1283630.29]));
     get('daily-percent').textContent = changePercent.format(weeklyActual / weeklyPlan);
-    get('daily-actual').textContent = weeklyActual + ' тыс. BYN';
-    get('daily-gap').textContent = weeklyGap;
-    get('daily-retail').textContent = weeklyRetailGap;
-    get('daily-retail-share').textContent = Math.round(100 * weeklyRetailGap / weeklyGap) + '%';
+    get('daily-actual').textContent = salesMoney(weeklyActual) + ' млн BYN';
+    get('daily-gap').textContent = salesMoney(weeklyGap);
+    get('weekly-domestic-gap').textContent = salesMoney(weeklyDirections[0][1] - weeklyDirections[0][2]);
+    get('weekly-export-surplus').textContent = salesMoney(weeklyDirections[1][2] - weeklyDirections[1][1]);
+
+    // Superset dataset 139. June and July tuples are net revenue and profit, before aggregation.
+    const weeklyProfit = [
+      ['В пределах РБ', [37323360.90, -3233697.50], [30211784.02, 492850.54]],
+      ['За пределы РБ', [24524738.15, -4134418.37], [20463770.29, -726921.91]]
+    ];
+    const profitability = ([revenue, profit]) => profit / revenue;
+    const weeklyProfitValues = (prior, recent) => [
+      changePercent.format(prior), changePercent.format(recent), pointsFormat.format((recent - prior) * 100)
+    ];
+    const weeklyProfitRows = get('weekly-profit-rows');
+    for (const [direction, june, july] of weeklyProfit) {
+      addSalesRow(weeklyProfitRows, direction, weeklyProfitValues(profitability(june), profitability(july)));
+    }
+    const [juneReturn, julyReturn] = [1, 2].map(month => profitability(
+      weeklyProfit.reduce(([revenue, profit], direction) => [revenue + direction[month][0], profit + direction[month][1]], [0, 0])
+    ));
+    addSalesRow(get('weekly-profit-total'), 'Итого', weeklyProfitValues(juneReturn, julyReturn));
+    get('weekly-profitability-prior').textContent = changePercent.format(juneReturn);
+    get('weekly-profitability-recent').textContent = changePercent.format(julyReturn);
+    get('weekly-profitability').textContent = changePercent.format(julyReturn);
+
+    // Superset dataset 144. Saved ageing metrics at the close of 30 August.
+    const weeklyDebt = [['1–30 дней', 279763.51], ['31–60 дней', 39937.34], ['61–90 дней', 328.86], ['Старше 90 дней', 1631.80]];
+    const weeklyDebtTotal = weeklyDebt.reduce((sum, [, value]) => sum + value, 0);
+    const weeklyDebtRows = get('weekly-debt-rows');
+    for (const [bucket, value] of weeklyDebt) addSalesRow(weeklyDebtRows, bucket, [decimalFormat.format(value)]);
+    addSalesRow(get('weekly-debt-total'), 'Итого', [decimalFormat.format(weeklyDebtTotal)]);
+    const weeklyDebtDisplay = decimalFormat.format(weeklyDebtTotal) + ' руб.';
+    get('weekly-overdue').textContent = weeklyDebtDisplay;
+    get('weekly-overdue-detail').textContent = weeklyDebtDisplay;
+    get('weekly-overdue-older').textContent = fmt.format(Math.round(weeklyDebtTotal - weeklyDebt[0][1])) + ' руб.';
 
     const draft = get('draft-text');
     const action = get('chat-action');
