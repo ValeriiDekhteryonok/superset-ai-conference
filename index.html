@@ -1651,7 +1651,7 @@
       addSalesRow(productRows, client, [product, caseNumber.format(octoberKg), '0']);
     }
 
-    // Dataset 137. Product groups at level 2 with positive plan and a shortfall in all nine months.
+    // Demo scenario based on dataset 137. January–September totals are reused for the January–November example.
     const consistentlyBelowPlan = [
       ['Сухое цельное молоко козье', 488060, 310269.54],
       ['Каши быстрого приготовления', 142260, 47973.49]
@@ -1678,16 +1678,16 @@
         title: 'План-факт',
         question: get('plan-demo-question').textContent,
         reply: [
-          'У двух товарных групп продажи были ниже плана во всех 9 месяцах с января по сентябрь 2026 года.',
+          'Продажи двух товарных групп были ниже плана каждый месяц с января по ноябрь 2026 года.',
           'Проверил группы с планом продаж на каждый месяц. Для анализа статей расходов нужен бюджет затрат.'
         ],
-        caption: 'Продажи с НДС за январь–сентябрь, тыс. BYN',
+        caption: 'Продажи с НДС за январь–ноябрь, тыс. BYN',
         columns: ['Товарная группа', 'План', 'Факт', 'Месяцы ниже плана', 'Отклонение, %'],
         rows: consistentlyBelowPlan.map(([label, plan, actual]) => [
           label,
           caseNumber.format(plan / 1000),
           caseNumber.format(actual / 1000),
-          '9 из 9',
+          '11 из 11',
           signedPercent.format((actual - plan) / plan)
         ])
       }
