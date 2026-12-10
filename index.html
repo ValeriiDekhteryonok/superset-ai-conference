@@ -502,10 +502,6 @@
     .security-options .security-limit h4 { color: #455970; }
     .security-options .conference-panel p { font-size: 1.48cqw; line-height: 1.29; text-wrap: wrap; }
     .security-options .security-cost p { color: #e1eef4; font-size: 1.35cqw; }
-    .conference-slide .conference-body > .pilot-question {
-      margin: 0; max-width: none; padding: 1.15cqw 1.45cqw; border-radius: .7cqw;
-      background: #143b56; color: #fff; font-size: 2.02cqw; line-height: 1.28; font-weight: 650;
-    }
     .summary-chart { margin: 0; }
     .summary-chart figcaption { color: #455970; font-size: 1.34cqw; }
     .summary-chart .report-chart { margin-top: .3cqw; }
@@ -1399,20 +1395,6 @@
       </div>
     </section>
 
-    <section class="slide conference-slide" id="takeaways" aria-labelledby="takeaways-title" hidden>
-      <img class="brand" alt="Юкола-Инфо" width="523" height="166">
-      <header><h2 id="takeaways-title">Пилот на просроченной дебиторке</h2><p>Один дашборд и один вопрос финансовой команды</p></header>
-      <div class="conference-body">
-        <p class="pilot-question">У кого самая большая просрочка свыше 30 дней?</p>
-        <div class="conference-grid conference-steps">
-          <section class="conference-panel"><h3>Согласовать расчёт</h3><p>Определить дату среза и сверить суммы просрочки с учётом.</p></section>
-          <section class="conference-panel"><h3>Настроить доступ</h3><p>Дать агенту право читать только данные выбранного дашборда.</p></section>
-          <section class="conference-panel"><h3>Проверить ответ</h3><p>Сверить список должников и суммы с дашбордом при тех же фильтрах.</p></section>
-        </div>
-        <div class="conference-callout" data-reveal hidden><p>Замерьте, сколько времени занимает получение проверенного ответа вручную и с агентом.</p></div>
-      </div>
-    </section>
-
     <section class="slide conference-slide conference-close" id="questions" aria-labelledby="questions-final-title" hidden>
       <img class="brand" alt="Юкола-Инфо" width="523" height="166">
       <div class="closing-content">
@@ -1779,7 +1761,7 @@
       'chat', ...chatTopics.keys(),
       'plan-gap', 'variance', 'verify-causes', 'anomaly-intro', 'anomaly-demo', 'anomaly-patterns',
       'cfo-decision', 'reserve', 'decision-boundary', 'proactive', 'schedule', 'report-catalog', 'daily', 'summary',
-      'data-foundation', 'data-security', 'takeaways', 'questions'
+      'data-foundation', 'data-security', 'questions'
     ];
     const chapters = [
       ['cover', 'ИИ и Apache Superset'],
@@ -1790,7 +1772,6 @@
       ['proactive', 'Сводки и отчёты'],
       ['data-foundation', 'Подготовка данных'],
       ['data-security', 'Безопасность данных'],
-      ['takeaways', 'Пилот'],
       ['questions', 'Вопросы из зала']
     ].map(([page, name]) => ({start: pages.indexOf(page), name}));
     const chapterName = get('chapter-name');
@@ -1984,7 +1965,7 @@
       const returningToCatalog = activeReport === daily && slug === 'report-catalog';
       activeReport = slug === 'daily' ? daily : slug === 'report' ? viewer : undefined;
       weeklyScrollTarget = undefined;
-      const legacyPage = {'data-preparation': 'takeaways', 'answer-check': 'plan-gap'}[slug];
+      const legacyPage = {'data-preparation': 'data-foundation', 'answer-check': 'plan-gap', takeaways: 'questions'}[slug];
       const pageId = activeReport === viewer ? 'summary' : mcpOpen ? 'monday-question' : legacyPage ?? slug;
       const previousSlide = activeSlide;
       activeSlide = Math.max(0, pages.indexOf(pageId));
