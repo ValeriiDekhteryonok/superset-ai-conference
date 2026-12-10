@@ -843,7 +843,7 @@
         <p>Зададим их агенту обычным языком и разберём ответы.</p>
       </header>
       <ol class="sales-demo-topics">
-        <li><div><h3>Анализ продаж</h3><p id="sales-demo-question">Кто из наших топ-10 клиентов в последние три месяца покупает меньше? Что именно они перестали брать?</p></div></li>
+        <li><div><h3>Анализ продаж</h3><p id="sales-demo-question">Кто из наших топ-10 клиентов с сентября по ноябрь 2026 года покупал меньше? Что именно они перестали брать?</p></div></li>
         <li><div><h3>План-факт</h3><p id="plan-demo-question">По каким статьям мы в плане постоянно ошибаемся в одну сторону? Что поменять в бюджете на следующий год?</p></div></li>
       </ol>
     </section>
@@ -872,8 +872,8 @@
                       <tbody id="case-rows"></tbody>
                     </table>
                     <table id="sales-products" hidden>
-                      <caption>Примеры товаров без отгрузок в сентябре</caption>
-                      <thead><tr><th scope="col">Клиент и товар</th><th scope="col">Август, кг</th><th scope="col">Сентябрь, кг</th></tr></thead>
+                      <caption>Примеры без отгрузок 1–11 октября</caption>
+                      <thead><tr><th scope="col">Клиент и товарная группа</th><th scope="col">1–11 сентября, т</th></tr></thead>
                       <tbody id="sales-product-rows"></tbody>
                     </table>
                   </div>
@@ -1632,21 +1632,25 @@
       runningMargin += change;
     }
     addWaterfallBar('Факт', 26, runningMargin);
-    // Dataset 136. Top 10 by sales with VAT over July–September 2026.
-    // Client labels show rank, with monthly shipment weight in kg.
+    // Dataset 136. September 2026 top 10 by sales with VAT. October coverage ends on the 11th.
+    // Client labels show rank, with shipment weight in kg for the first 11 days of each month.
     const decliningClients = [
-      ['Клиент № 9', 193000, 87000, 20000],
-      ['Клиент № 10', 255878.56, 236087.39, 207694.07]
+      ['Клиент № 4', 220000, 120000],
+      ['Клиент № 2', 110000, 40000],
+      ['Клиент № 5', 20000, 0],
+      ['Клиент № 6', 26946.83, 25476.61]
     ];
-    const pausedProducts = [
-      ['№ 9. Сухое цельное коровье молоко', 27000],
-      ['№ 10. Пирожное с кокосовой начинкой', 302],
-      ['№ 10. Детская кисломолочная смесь, ступень 1', 58.8]
+    const groupsWithoutShipments = [
+      ['№ 4. Масло животное', 20000],
+      ['№ 2. Сухое цельное коровье молоко', 20000],
+      ['№ 2. Сухое обезжиренное молоко', 20000],
+      ['№ 2. Сухие сливки', 10000],
+      ['№ 5. Сухое цельное коровье молоко', 20000]
     ];
     const caseNumber = new Intl.NumberFormat('ru-RU', {maximumFractionDigits: 1});
     const productRows = get('sales-product-rows');
-    for (const [label, augustKg] of pausedProducts) {
-      addSalesRow(productRows, label, [caseNumber.format(augustKg), '0']);
+    for (const [label, septemberKg] of groupsWithoutShipments) {
+      addSalesRow(productRows, label, [caseNumber.format(septemberKg / 1000)]);
     }
 
     // Dataset 137. Product groups at level 2 with positive plan and a shortfall in all nine months.
@@ -1661,15 +1665,15 @@
         title: 'Анализ продаж',
         question: get('sales-demo-question').textContent,
         reply: [
-          'Клиенты № 9 и № 10 сократили объём покупок и в августе, и в сентябре 2026 года.',
-          'Взял последние три полных месяца в данных. Топ-10 отобрал по продажам с НДС, объём сравнил по весу отгрузок.'
+          'За первые 11 дней октября объём закупок снизился у 4 клиентов из сентябрьского топ-10.',
+          'Октябрь доступен по 11-е число, данных за ноябрь пока нет. Топ-10 отобрал по продажам с НДС за сентябрь и сравнил вес отгрузок за первые 11 дней двух месяцев.'
         ],
-        caption: 'Объём покупок, т',
-        columns: ['Клиент', 'Июль', 'Август', 'Сентябрь', 'К июлю'],
-        rows: decliningClients.map(([label, julyKg, augustKg, septemberKg]) => [
+        caption: 'Вес отгрузок за первые 11 дней, т',
+        columns: ['Клиент', 'Сентябрь', 'Октябрь', 'Изм., %'],
+        rows: decliningClients.map(([label, septemberKg, octoberKg]) => [
           label,
-          ...[julyKg, augustKg, septemberKg].map(kg => caseNumber.format(kg / 1000)),
-          signedPercent.format((septemberKg - julyKg) / julyKg)
+          ...[septemberKg, octoberKg].map(kg => caseNumber.format(kg / 1000)),
+          signedPercent.format((octoberKg - septemberKg) / septemberKg)
         ])
       },
       plan: {
